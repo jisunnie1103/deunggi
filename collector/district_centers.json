@@ -1,0 +1,2317 @@
+{
+  "generated_on": "2026-11-05",
+  "meaning": "시·군·구 통계 대표 위치; 아파트 개별 거래 위치가 아님",
+  "sources": [
+    "https://github.com/KnellBalm/kr-admin-geojson",
+    "https://nominatim.openstreetmap.org/",
+    "https://www.code.go.kr/stdcode/regCodeL.do"
+  ],
+  "centers": {
+    "11110": [
+      37.5949385,
+      126.9772817
+    ],
+    "11140": [
+      37.5601331,
+      126.9958526
+    ],
+    "11170": [
+      37.531397,
+      126.979935
+    ],
+    "11200": [
+      37.5510376,
+      127.0410633
+    ],
+    "11215": [
+      37.5467475,
+      127.0857354
+    ],
+    "11230": [
+      37.5818877,
+      127.0548969
+    ],
+    "11260": [
+      37.597856,
+      127.092854
+    ],
+    "11290": [
+      37.6056598,
+      127.0176087
+    ],
+    "11305": [
+      37.6434833,
+      127.0111655
+    ],
+    "11320": [
+      37.6691377,
+      127.0323227
+    ],
+    "11350": [
+      37.6525505,
+      127.0750324
+    ],
+    "11380": [
+      37.6192828,
+      126.9270028
+    ],
+    "11410": [
+      37.5778264,
+      126.9390149
+    ],
+    "11440": [
+      37.5592876,
+      126.9082196
+    ],
+    "11470": [
+      37.5248098,
+      126.8555493
+    ],
+    "11500": [
+      37.5612639,
+      126.82283
+    ],
+    "11530": [
+      37.4943964,
+      126.8563151
+    ],
+    "11545": [
+      37.4605643,
+      126.9008754
+    ],
+    "11560": [
+      37.5222941,
+      126.9101875
+    ],
+    "11590": [
+      37.4987876,
+      126.951654
+    ],
+    "11620": [
+      37.4673442,
+      126.9453269
+    ],
+    "11650": [
+      37.4732989,
+      127.0311715
+    ],
+    "11680": [
+      37.4966094,
+      127.0630583
+    ],
+    "11710": [
+      37.5056396,
+      127.1153085
+    ],
+    "11740": [
+      37.55045,
+      127.1469694
+    ],
+    "12110": [
+      34.810225,
+      126.4072754
+    ],
+    "12130": [
+      34.780089,
+      127.6430979
+    ],
+    "12150": [
+      34.9948005,
+      127.3891244
+    ],
+    "12170": [
+      34.988625,
+      126.7204679
+    ],
+    "12190": [
+      35.0286724,
+      127.6493901
+    ],
+    "12210": [
+      35.1173632,
+      126.9494215
+    ],
+    "12240": [
+      35.1357145,
+      126.8507742
+    ],
+    "12270": [
+      35.0940441,
+      126.8566838
+    ],
+    "12300": [
+      35.1931874,
+      126.925499
+    ],
+    "12330": [
+      35.1650395,
+      126.7529163
+    ],
+    "12710": [
+      35.2915775,
+      126.9952365
+    ],
+    "12720": [
+      35.2166558,
+      127.2635215
+    ],
+    "12730": [
+      35.2367928,
+      127.5031034
+    ],
+    "12740": [
+      34.6226236,
+      127.3174619
+    ],
+    "12750": [
+      34.8145269,
+      127.1607789
+    ],
+    "12760": [
+      35.0082553,
+      127.0335301
+    ],
+    "12770": [
+      34.677056,
+      126.921402
+    ],
+    "12780": [
+      34.6205447,
+      126.7721373
+    ],
+    "12790": [
+      34.5589033,
+      126.5119632
+    ],
+    "12800": [
+      34.7994062,
+      126.6299368
+    ],
+    "12810": [
+      34.9533029,
+      126.4259431
+    ],
+    "12820": [
+      35.1126536,
+      126.5355875
+    ],
+    "12830": [
+      35.2779456,
+      126.462628
+    ],
+    "12840": [
+      35.3295868,
+      126.768561
+    ],
+    "12850": [
+      34.3447304,
+      126.6986891
+    ],
+    "12860": [
+      34.4592601,
+      126.242845
+    ],
+    "12870": [
+      35.0699167,
+      126.217387
+    ],
+    "26110": [
+      35.1054021,
+      129.0315978
+    ],
+    "26140": [
+      35.1029953,
+      129.0149154
+    ],
+    "26170": [
+      35.1291996,
+      129.0446248
+    ],
+    "26200": [
+      35.0786772,
+      129.06481
+    ],
+    "26230": [
+      35.1652663,
+      129.0430636
+    ],
+    "26260": [
+      35.2062547,
+      129.0791474
+    ],
+    "26290": [
+      35.1254784,
+      129.0942073
+    ],
+    "26320": [
+      35.2292648,
+      129.023441
+    ],
+    "26350": [
+      35.1937978,
+      129.1536098
+    ],
+    "26380": [
+      35.090012,
+      128.9745037
+    ],
+    "26410": [
+      35.2589173,
+      129.0915607
+    ],
+    "26440": [
+      35.1547583,
+      128.9028259
+    ],
+    "26470": [
+      35.182385,
+      129.0829529
+    ],
+    "26500": [
+      35.1612859,
+      129.1112599
+    ],
+    "26530": [
+      35.1580871,
+      128.9866434
+    ],
+    "26710": [
+      35.2980215,
+      129.2010028
+    ],
+    "27110": [
+      35.866461,
+      128.5936157
+    ],
+    "27140": [
+      35.9344744,
+      128.6856264
+    ],
+    "27170": [
+      35.8749994,
+      128.5497068
+    ],
+    "27200": [
+      35.8351399,
+      128.5853832
+    ],
+    "27230": [
+      35.9289131,
+      128.5771881
+    ],
+    "27260": [
+      35.8338424,
+      128.6612978
+    ],
+    "27290": [
+      35.8275154,
+      128.5292009
+    ],
+    "27710": [
+      35.7323376,
+      128.5093819
+    ],
+    "27720": [
+      36.1701143,
+      128.648161
+    ],
+    "28125": [
+      37.4652463,
+      126.6064148
+    ],
+    "28155": [
+      37.4564531,
+      126.4433445
+    ],
+    "28177": [
+      37.4525859,
+      126.6646451
+    ],
+    "28185": [
+      37.3959615,
+      126.6485651
+    ],
+    "28200": [
+      37.431237,
+      126.726614
+    ],
+    "28237": [
+      37.4966644,
+      126.7212236
+    ],
+    "28245": [
+      37.5572872,
+      126.7347137
+    ],
+    "28275": [
+      37.545,
+      126.676
+    ],
+    "28290": [
+      37.5972286,
+      126.6601317
+    ],
+    "28710": [
+      37.7059305,
+      126.4437637
+    ],
+    "28720": [
+      37.9536892,
+      124.6749511
+    ],
+    "30110": [
+      36.3239764,
+      127.4751147
+    ],
+    "30140": [
+      36.2808301,
+      127.4110765
+    ],
+    "30170": [
+      36.2802371,
+      127.3451487
+    ],
+    "30200": [
+      36.3767991,
+      127.3332686
+    ],
+    "30230": [
+      36.4121363,
+      127.4401697
+    ],
+    "31110": [
+      35.5710906,
+      129.3082359
+    ],
+    "31140": [
+      35.5161104,
+      129.3280994
+    ],
+    "31170": [
+      35.5255204,
+      129.4260977
+    ],
+    "31200": [
+      35.6100536,
+      129.3798352
+    ],
+    "31710": [
+      35.546203,
+      129.1874982
+    ],
+    "36110": [
+      36.5607116,
+      127.2587332
+    ],
+    "41111": [
+      37.3139541,
+      127.003437
+    ],
+    "41113": [
+      37.2605496,
+      126.9797919
+    ],
+    "41115": [
+      37.2774627,
+      127.0162694
+    ],
+    "41117": [
+      37.275059,
+      127.0567419
+    ],
+    "41131": [
+      37.435187,
+      127.1042264
+    ],
+    "41133": [
+      37.4334147,
+      127.1639465
+    ],
+    "41135": [
+      37.3792792,
+      127.1060421
+    ],
+    "41150": [
+      37.7362045,
+      127.0684514
+    ],
+    "41171": [
+      37.4041546,
+      126.9113653
+    ],
+    "41173": [
+      37.400434,
+      126.9554809
+    ],
+    "41192": [
+      37.5026615,
+      126.7825684
+    ],
+    "41194": [
+      37.4743723,
+      126.7903773
+    ],
+    "41196": [
+      37.52473,
+      126.79332
+    ],
+    "41210": [
+      37.4451843,
+      126.8647146
+    ],
+    "41220": [
+      37.0118602,
+      126.9877406
+    ],
+    "41250": [
+      37.9165223,
+      127.0779226
+    ],
+    "41271": [
+      37.316045,
+      126.8708178
+    ],
+    "41273": [
+      37.3245182,
+      126.7943208
+    ],
+    "41281": [
+      37.6558545,
+      126.8786581
+    ],
+    "41285": [
+      37.6797211,
+      126.7973385
+    ],
+    "41287": [
+      37.6803124,
+      126.7279433
+    ],
+    "41290": [
+      37.4338229,
+      127.0026413
+    ],
+    "41310": [
+      37.5991861,
+      127.1312436
+    ],
+    "41360": [
+      37.6625481,
+      127.2436581
+    ],
+    "41370": [
+      37.1632427,
+      127.051386
+    ],
+    "41390": [
+      37.3862276,
+      126.7839862
+    ],
+    "41410": [
+      37.3435148,
+      126.9210625
+    ],
+    "41430": [
+      37.3624059,
+      126.9896319
+    ],
+    "41450": [
+      37.5228278,
+      127.2059136
+    ],
+    "41461": [
+      37.2033878,
+      127.2528904
+    ],
+    "41463": [
+      37.26746,
+      127.1213471
+    ],
+    "41465": [
+      37.3334314,
+      127.0715399
+    ],
+    "41480": [
+      37.8562518,
+      126.8106586
+    ],
+    "41500": [
+      37.2098098,
+      127.4809452
+    ],
+    "41550": [
+      37.0350227,
+      127.3027223
+    ],
+    "41570": [
+      37.6818507,
+      126.6264608
+    ],
+    "41591": [
+      37.1542798,
+      126.7328625
+    ],
+    "41593": [
+      37.2078296,
+      126.9237243
+    ],
+    "41595": [
+      37.2135809,
+      127.0184489
+    ],
+    "41597": [
+      37.1872068,
+      127.0984
+    ],
+    "41610": [
+      37.4031205,
+      127.3011448
+    ],
+    "41630": [
+      37.8086562,
+      127.0011387
+    ],
+    "41650": [
+      37.9699079,
+      127.2504244
+    ],
+    "41670": [
+      37.3024974,
+      127.6156833
+    ],
+    "41800": [
+      38.0895646,
+      127.0229896
+    ],
+    "41820": [
+      37.818537,
+      127.4501791
+    ],
+    "41830": [
+      37.5180144,
+      127.5791954
+    ],
+    "43111": [
+      36.5921661,
+      127.5849715
+    ],
+    "43112": [
+      36.5473083,
+      127.4383956
+    ],
+    "43113": [
+      36.6469608,
+      127.3692811
+    ],
+    "43114": [
+      36.7205698,
+      127.491276
+    ],
+    "43130": [
+      37.0152529,
+      127.8955449
+    ],
+    "43150": [
+      37.0601063,
+      128.1409421
+    ],
+    "43720": [
+      36.4899525,
+      127.7293484
+    ],
+    "43730": [
+      36.3204579,
+      127.6565934
+    ],
+    "43740": [
+      36.1596748,
+      127.8142122
+    ],
+    "43745": [
+      36.7864944,
+      127.6045526
+    ],
+    "43750": [
+      36.8710441,
+      127.4403931
+    ],
+    "43760": [
+      36.7697007,
+      127.829568
+    ],
+    "43770": [
+      36.9762606,
+      127.6141519
+    ],
+    "43800": [
+      36.9945201,
+      128.387895
+    ],
+    "44131": [
+      36.7641065,
+      127.2209497
+    ],
+    "44133": [
+      36.8927409,
+      127.1618296
+    ],
+    "44150": [
+      36.4799168,
+      127.0751412
+    ],
+    "44180": [
+      36.3437498,
+      126.6029968
+    ],
+    "44200": [
+      36.807338,
+      126.9801214
+    ],
+    "44210": [
+      36.7835797,
+      126.4639753
+    ],
+    "44230": [
+      36.1909101,
+      127.1576852
+    ],
+    "44250": [
+      36.2915728,
+      127.2344053
+    ],
+    "44270": [
+      36.9021867,
+      126.6542383
+    ],
+    "44710": [
+      36.1190187,
+      127.4782816
+    ],
+    "44760": [
+      36.2464008,
+      126.8569383
+    ],
+    "44770": [
+      36.1070734,
+      126.7044366
+    ],
+    "44790": [
+      36.4305873,
+      126.8530968
+    ],
+    "44800": [
+      36.5700893,
+      126.6259101
+    ],
+    "44810": [
+      36.670653,
+      126.7842487
+    ],
+    "44825": [
+      36.7727783,
+      126.2579636
+    ],
+    "47111": [
+      35.9584129,
+      129.4376468
+    ],
+    "47113": [
+      36.1650636,
+      129.2340312
+    ],
+    "47130": [
+      35.826684,
+      129.2358794
+    ],
+    "47150": [
+      36.0605426,
+      128.0778394
+    ],
+    "47170": [
+      36.5803108,
+      128.7800774
+    ],
+    "47190": [
+      36.2073452,
+      128.3554559
+    ],
+    "47210": [
+      36.8705487,
+      128.5976601
+    ],
+    "47230": [
+      36.0158157,
+      128.9425914
+    ],
+    "47250": [
+      36.4295557,
+      128.0669754
+    ],
+    "47280": [
+      36.690835,
+      128.1487043
+    ],
+    "47290": [
+      35.8341133,
+      128.8090523
+    ],
+    "47730": [
+      36.362027,
+      128.6148424
+    ],
+    "47750": [
+      36.3570349,
+      129.057411
+    ],
+    "47760": [
+      36.6964749,
+      129.1450593
+    ],
+    "47770": [
+      36.4825007,
+      129.3173692
+    ],
+    "47820": [
+      35.672932,
+      128.7865676
+    ],
+    "47830": [
+      35.7369887,
+      128.3064875
+    ],
+    "47840": [
+      35.9072625,
+      128.2334148
+    ],
+    "47850": [
+      36.0155365,
+      128.4625938
+    ],
+    "47900": [
+      36.6539435,
+      128.4224805
+    ],
+    "47920": [
+      36.9341617,
+      128.9129319
+    ],
+    "47930": [
+      36.904052,
+      129.3122811
+    ],
+    "47940": [
+      37.5023555,
+      130.8610603
+    ],
+    "48121": [
+      35.3116238,
+      128.6490191
+    ],
+    "48123": [
+      35.1988726,
+      128.6716123
+    ],
+    "48125": [
+      35.1367176,
+      128.4844983
+    ],
+    "48127": [
+      35.2322375,
+      128.5364553
+    ],
+    "48129": [
+      35.1307253,
+      128.7370566
+    ],
+    "48170": [
+      35.2051464,
+      128.1297477
+    ],
+    "48220": [
+      34.9005645,
+      128.3952446
+    ],
+    "48240": [
+      35.0381685,
+      128.1094071
+    ],
+    "48250": [
+      35.2721437,
+      128.8451968
+    ],
+    "48270": [
+      35.4984922,
+      128.7896258
+    ],
+    "48310": [
+      34.8667737,
+      128.6250752
+    ],
+    "48330": [
+      35.4019189,
+      129.0410133
+    ],
+    "48720": [
+      35.3924575,
+      128.2771292
+    ],
+    "48730": [
+      35.2910088,
+      128.4309396
+    ],
+    "48740": [
+      35.5082833,
+      128.4930247
+    ],
+    "48820": [
+      35.016587,
+      128.2908709
+    ],
+    "48840": [
+      34.8099195,
+      127.9270365
+    ],
+    "48850": [
+      35.138203,
+      127.7789181
+    ],
+    "48860": [
+      35.3686243,
+      127.8843663
+    ],
+    "48870": [
+      35.5517248,
+      127.7220828
+    ],
+    "48880": [
+      35.732615,
+      127.9041316
+    ],
+    "48890": [
+      35.576663,
+      128.1415307
+    ],
+    "50110": [
+      33.4379586,
+      126.5284545
+    ],
+    "50130": [
+      33.3251636,
+      126.5817114
+    ],
+    "51110": [
+      37.8898224,
+      127.7399581
+    ],
+    "51130": [
+      37.3082796,
+      127.9295368
+    ],
+    "51150": [
+      37.7092275,
+      128.8322384
+    ],
+    "51170": [
+      37.5066885,
+      129.0556361
+    ],
+    "51190": [
+      37.1723705,
+      128.9800844
+    ],
+    "51210": [
+      38.1760235,
+      128.5194625
+    ],
+    "51230": [
+      37.2775245,
+      129.121755
+    ],
+    "51720": [
+      37.7448679,
+      128.0745263
+    ],
+    "51730": [
+      37.5091671,
+      128.0770819
+    ],
+    "51750": [
+      37.2040395,
+      128.4999165
+    ],
+    "51760": [
+      37.5569903,
+      128.4827781
+    ],
+    "51770": [
+      37.3787684,
+      128.739067
+    ],
+    "51780": [
+      38.238165,
+      127.3970401
+    ],
+    "51790": [
+      38.138417,
+      127.6851931
+    ],
+    "51800": [
+      38.1752792,
+      128.0001087
+    ],
+    "51810": [
+      38.0647792,
+      128.2647286
+    ],
+    "51820": [
+      38.3614787,
+      128.411606
+    ],
+    "51830": [
+      38.0045614,
+      128.595049
+    ],
+    "52111": [
+      35.7912364,
+      127.1207483
+    ],
+    "52113": [
+      35.8583073,
+      127.1117868
+    ],
+    "52130": [
+      35.9524685,
+      126.7417803
+    ],
+    "52140": [
+      36.0231303,
+      126.9895006
+    ],
+    "52180": [
+      35.6026564,
+      126.9058647
+    ],
+    "52190": [
+      35.4225189,
+      127.4419636
+    ],
+    "52210": [
+      35.8068537,
+      126.8960816
+    ],
+    "52710": [
+      35.9227602,
+      127.2230445
+    ],
+    "52720": [
+      35.8289222,
+      127.4300725
+    ],
+    "52730": [
+      35.939383,
+      127.7129756
+    ],
+    "52740": [
+      35.6575482,
+      127.5443612
+    ],
+    "52750": [
+      35.5982146,
+      127.2366851
+    ],
+    "52770": [
+      35.4336317,
+      127.0900598
+    ],
+    "52790": [
+      35.4481504,
+      126.6161581
+    ],
+    "52800": [
+      35.680167,
+      126.6556554
+    ]
+  },
+  "provenance": {
+    "11110": {
+      "name": "서울특별시 종로구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 종로구"
+    },
+    "11140": {
+      "name": "서울특별시 중구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 중구"
+    },
+    "11170": {
+      "name": "서울특별시 용산구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 용산구"
+    },
+    "11200": {
+      "name": "서울특별시 성동구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 성동구"
+    },
+    "11215": {
+      "name": "서울특별시 광진구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 광진구"
+    },
+    "11230": {
+      "name": "서울특별시 동대문구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 동대문구"
+    },
+    "11260": {
+      "name": "서울특별시 중랑구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 중랑구"
+    },
+    "11290": {
+      "name": "서울특별시 성북구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 성북구"
+    },
+    "11305": {
+      "name": "서울특별시 강북구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 강북구"
+    },
+    "11320": {
+      "name": "서울특별시 도봉구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 도봉구"
+    },
+    "11350": {
+      "name": "서울특별시 노원구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 노원구"
+    },
+    "11380": {
+      "name": "서울특별시 은평구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 은평구"
+    },
+    "11410": {
+      "name": "서울특별시 서대문구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 서대문구"
+    },
+    "11440": {
+      "name": "서울특별시 마포구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 마포구"
+    },
+    "11470": {
+      "name": "서울특별시 양천구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 양천구"
+    },
+    "11500": {
+      "name": "서울특별시 강서구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 강서구"
+    },
+    "11530": {
+      "name": "서울특별시 구로구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 구로구"
+    },
+    "11545": {
+      "name": "서울특별시 금천구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 금천구"
+    },
+    "11560": {
+      "name": "서울특별시 영등포구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 영등포구"
+    },
+    "11590": {
+      "name": "서울특별시 동작구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 동작구"
+    },
+    "11620": {
+      "name": "서울특별시 관악구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 관악구"
+    },
+    "11650": {
+      "name": "서울특별시 서초구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 서초구"
+    },
+    "11680": {
+      "name": "서울특별시 강남구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 강남구"
+    },
+    "11710": {
+      "name": "서울특별시 송파구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 송파구"
+    },
+    "11740": {
+      "name": "서울특별시 강동구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "서울특별시 강동구"
+    },
+    "12110": {
+      "name": "전남광주통합특별시 목포시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 목포시"
+    },
+    "12130": {
+      "name": "전남광주통합특별시 여수시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 여수시"
+    },
+    "12150": {
+      "name": "전남광주통합특별시 순천시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 순천시"
+    },
+    "12170": {
+      "name": "전남광주통합특별시 나주시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 나주시"
+    },
+    "12190": {
+      "name": "전남광주통합특별시 광양시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 광양시"
+    },
+    "12210": {
+      "name": "전남광주통합특별시 동구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "광주광역시 동구"
+    },
+    "12240": {
+      "name": "전남광주통합특별시 서구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "광주광역시 서구"
+    },
+    "12270": {
+      "name": "전남광주통합특별시 남구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "광주광역시 남구"
+    },
+    "12300": {
+      "name": "전남광주통합특별시 북구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "광주광역시 북구"
+    },
+    "12330": {
+      "name": "전남광주통합특별시 광산구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "광주광역시 광산구"
+    },
+    "12710": {
+      "name": "전남광주통합특별시 담양군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 담양군"
+    },
+    "12720": {
+      "name": "전남광주통합특별시 곡성군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 곡성군"
+    },
+    "12730": {
+      "name": "전남광주통합특별시 구례군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 구례군"
+    },
+    "12740": {
+      "name": "전남광주통합특별시 고흥군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 고흥군"
+    },
+    "12750": {
+      "name": "전남광주통합특별시 보성군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 보성군"
+    },
+    "12760": {
+      "name": "전남광주통합특별시 화순군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 화순군"
+    },
+    "12770": {
+      "name": "전남광주통합특별시 장흥군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 장흥군"
+    },
+    "12780": {
+      "name": "전남광주통합특별시 강진군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 강진군"
+    },
+    "12790": {
+      "name": "전남광주통합특별시 해남군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 해남군"
+    },
+    "12800": {
+      "name": "전남광주통합특별시 영암군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 영암군"
+    },
+    "12810": {
+      "name": "전남광주통합특별시 무안군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 무안군"
+    },
+    "12820": {
+      "name": "전남광주통합특별시 함평군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 함평군"
+    },
+    "12830": {
+      "name": "전남광주통합특별시 영광군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 영광군"
+    },
+    "12840": {
+      "name": "전남광주통합특별시 장성군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 장성군"
+    },
+    "12850": {
+      "name": "전남광주통합특별시 완도군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 완도군"
+    },
+    "12860": {
+      "name": "전남광주통합특별시 진도군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 진도군"
+    },
+    "12870": {
+      "name": "전남광주통합특별시 신안군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라남도 신안군"
+    },
+    "26110": {
+      "name": "부산광역시 중구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "부산광역시 중구"
+    },
+    "26140": {
+      "name": "부산광역시 서구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "부산광역시 서구"
+    },
+    "26170": {
+      "name": "부산광역시 동구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "부산광역시 동구"
+    },
+    "26200": {
+      "name": "부산광역시 영도구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "부산광역시 영도구"
+    },
+    "26230": {
+      "name": "부산광역시 부산진구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "부산광역시 부산진구"
+    },
+    "26260": {
+      "name": "부산광역시 동래구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "부산광역시 동래구"
+    },
+    "26290": {
+      "name": "부산광역시 남구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "부산광역시 남구"
+    },
+    "26320": {
+      "name": "부산광역시 북구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "부산광역시 북구"
+    },
+    "26350": {
+      "name": "부산광역시 해운대구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "부산광역시 해운대구"
+    },
+    "26380": {
+      "name": "부산광역시 사하구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "부산광역시 사하구"
+    },
+    "26410": {
+      "name": "부산광역시 금정구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "부산광역시 금정구"
+    },
+    "26440": {
+      "name": "부산광역시 강서구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "부산광역시 강서구"
+    },
+    "26470": {
+      "name": "부산광역시 연제구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "부산광역시 연제구"
+    },
+    "26500": {
+      "name": "부산광역시 수영구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "부산광역시 수영구"
+    },
+    "26530": {
+      "name": "부산광역시 사상구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "부산광역시 사상구"
+    },
+    "26710": {
+      "name": "부산광역시 기장군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "부산광역시 기장군"
+    },
+    "27110": {
+      "name": "대구광역시 중구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "대구광역시 중구"
+    },
+    "27140": {
+      "name": "대구광역시 동구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "대구광역시 동구"
+    },
+    "27170": {
+      "name": "대구광역시 서구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "대구광역시 서구"
+    },
+    "27200": {
+      "name": "대구광역시 남구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "대구광역시 남구"
+    },
+    "27230": {
+      "name": "대구광역시 북구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "대구광역시 북구"
+    },
+    "27260": {
+      "name": "대구광역시 수성구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "대구광역시 수성구"
+    },
+    "27290": {
+      "name": "대구광역시 달서구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "대구광역시 달서구"
+    },
+    "27710": {
+      "name": "대구광역시 달성군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "대구광역시 달성군"
+    },
+    "27720": {
+      "name": "대구광역시 군위군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "대구광역시 군위군"
+    },
+    "28125": {
+      "name": "인천광역시 제물포구",
+      "source": "OpenStreetMap Nominatim 2026-11-05",
+      "matched_name": "제물포구, 인천광역시, 대한민국"
+    },
+    "28155": {
+      "name": "인천광역시 영종구",
+      "source": "OpenStreetMap Nominatim 2026-11-05",
+      "matched_name": "영종구, 인천광역시, 대한민국"
+    },
+    "28177": {
+      "name": "인천광역시 미추홀구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "인천광역시 미추홀구"
+    },
+    "28185": {
+      "name": "인천광역시 연수구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "인천광역시 연수구"
+    },
+    "28200": {
+      "name": "인천광역시 남동구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "인천광역시 남동구"
+    },
+    "28237": {
+      "name": "인천광역시 부평구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "인천광역시 부평구"
+    },
+    "28245": {
+      "name": "인천광역시 계양구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "인천광역시 계양구"
+    },
+    "28275": {
+      "name": "인천광역시 서해구",
+      "source": "OpenStreetMap Nominatim 2026-11-05",
+      "matched_name": "서해구, 인천광역시, 대한민국"
+    },
+    "28290": {
+      "name": "인천광역시 검단구",
+      "source": "OpenStreetMap Nominatim 2026-11-05",
+      "matched_name": "검단구, 인천광역시, 대한민국"
+    },
+    "28710": {
+      "name": "인천광역시 강화군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "인천광역시 강화군"
+    },
+    "28720": {
+      "name": "인천광역시 옹진군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "인천광역시 옹진군"
+    },
+    "30110": {
+      "name": "대전광역시 동구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "대전광역시 동구"
+    },
+    "30140": {
+      "name": "대전광역시 중구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "대전광역시 중구"
+    },
+    "30170": {
+      "name": "대전광역시 서구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "대전광역시 서구"
+    },
+    "30200": {
+      "name": "대전광역시 유성구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "대전광역시 유성구"
+    },
+    "30230": {
+      "name": "대전광역시 대덕구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "대전광역시 대덕구"
+    },
+    "31110": {
+      "name": "울산광역시 중구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "울산광역시 중구"
+    },
+    "31140": {
+      "name": "울산광역시 남구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "울산광역시 남구"
+    },
+    "31170": {
+      "name": "울산광역시 동구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "울산광역시 동구"
+    },
+    "31200": {
+      "name": "울산광역시 북구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "울산광역시 북구"
+    },
+    "31710": {
+      "name": "울산광역시 울주군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "울산광역시 울주군"
+    },
+    "36110": {
+      "name": "세종특별자치시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "세종특별자치시 세종특별자치시"
+    },
+    "41111": {
+      "name": "경기도 수원시 장안구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 수원시 장안구"
+    },
+    "41113": {
+      "name": "경기도 수원시 권선구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 수원시 권선구"
+    },
+    "41115": {
+      "name": "경기도 수원시 팔달구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 수원시 팔달구"
+    },
+    "41117": {
+      "name": "경기도 수원시 영통구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 수원시 영통구"
+    },
+    "41131": {
+      "name": "경기도 성남시 수정구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 성남시 수정구"
+    },
+    "41133": {
+      "name": "경기도 성남시 중원구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 성남시 중원구"
+    },
+    "41135": {
+      "name": "경기도 성남시 분당구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 성남시 분당구"
+    },
+    "41150": {
+      "name": "경기도 의정부시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 의정부시"
+    },
+    "41171": {
+      "name": "경기도 안양시 만안구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 안양시 만안구"
+    },
+    "41173": {
+      "name": "경기도 안양시 동안구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 안양시 동안구"
+    },
+    "41192": {
+      "name": "경기도 부천시 원미구",
+      "source": "OpenStreetMap Nominatim 2026-11-05",
+      "matched_name": "원미구, 부천시, 경기도, 대한민국"
+    },
+    "41194": {
+      "name": "경기도 부천시 소사구",
+      "source": "OpenStreetMap Nominatim 2026-11-05",
+      "matched_name": "소사구, 부천시, 경기도, 대한민국"
+    },
+    "41196": {
+      "name": "경기도 부천시 오정구",
+      "source": "OpenStreetMap Nominatim 2026-11-05",
+      "matched_name": "오정구, 오정동, 부천시, 경기도, 대한민국"
+    },
+    "41210": {
+      "name": "경기도 광명시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 광명시"
+    },
+    "41220": {
+      "name": "경기도 평택시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 평택시"
+    },
+    "41250": {
+      "name": "경기도 동두천시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 동두천시"
+    },
+    "41271": {
+      "name": "경기도 안산시 상록구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 안산시 상록구"
+    },
+    "41273": {
+      "name": "경기도 안산시 단원구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 안산시 단원구"
+    },
+    "41281": {
+      "name": "경기도 고양시 덕양구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 고양시 덕양구"
+    },
+    "41285": {
+      "name": "경기도 고양시 일산동구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 고양시 일산동구"
+    },
+    "41287": {
+      "name": "경기도 고양시 일산서구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 고양시 일산서구"
+    },
+    "41290": {
+      "name": "경기도 과천시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 과천시"
+    },
+    "41310": {
+      "name": "경기도 구리시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 구리시"
+    },
+    "41360": {
+      "name": "경기도 남양주시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 남양주시"
+    },
+    "41370": {
+      "name": "경기도 오산시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 오산시"
+    },
+    "41390": {
+      "name": "경기도 시흥시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 시흥시"
+    },
+    "41410": {
+      "name": "경기도 군포시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 군포시"
+    },
+    "41430": {
+      "name": "경기도 의왕시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 의왕시"
+    },
+    "41450": {
+      "name": "경기도 하남시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 하남시"
+    },
+    "41461": {
+      "name": "경기도 용인시 처인구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 용인시 처인구"
+    },
+    "41463": {
+      "name": "경기도 용인시 기흥구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 용인시 기흥구"
+    },
+    "41465": {
+      "name": "경기도 용인시 수지구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 용인시 수지구"
+    },
+    "41480": {
+      "name": "경기도 파주시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 파주시"
+    },
+    "41500": {
+      "name": "경기도 이천시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 이천시"
+    },
+    "41550": {
+      "name": "경기도 안성시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 안성시"
+    },
+    "41570": {
+      "name": "경기도 김포시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 김포시"
+    },
+    "41591": {
+      "name": "경기도 화성시 만세구",
+      "source": "OpenStreetMap Nominatim 2026-11-05",
+      "matched_name": "만세구, 화성시, 경기도, 대한민국"
+    },
+    "41593": {
+      "name": "경기도 화성시 효행구",
+      "source": "OpenStreetMap Nominatim 2026-11-05",
+      "matched_name": "효행구, 화성시, 경기도, 대한민국"
+    },
+    "41595": {
+      "name": "경기도 화성시 병점구",
+      "source": "OpenStreetMap Nominatim 2026-11-05",
+      "matched_name": "병점구, 화성시, 경기도, 대한민국"
+    },
+    "41597": {
+      "name": "경기도 화성시 동탄구",
+      "source": "OpenStreetMap Nominatim 2026-11-05",
+      "matched_name": "동탄구, 여울동, 동탄신도시, 화성시, 경기도, 대한민국"
+    },
+    "41610": {
+      "name": "경기도 광주시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 광주시"
+    },
+    "41630": {
+      "name": "경기도 양주시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 양주시"
+    },
+    "41650": {
+      "name": "경기도 포천시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 포천시"
+    },
+    "41670": {
+      "name": "경기도 여주시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 여주시"
+    },
+    "41800": {
+      "name": "경기도 연천군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 연천군"
+    },
+    "41820": {
+      "name": "경기도 가평군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 가평군"
+    },
+    "41830": {
+      "name": "경기도 양평군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경기도 양평군"
+    },
+    "43111": {
+      "name": "충청북도 청주시 상당구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청북도 청주시 상당구"
+    },
+    "43112": {
+      "name": "충청북도 청주시 서원구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청북도 청주시 서원구"
+    },
+    "43113": {
+      "name": "충청북도 청주시 흥덕구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청북도 청주시 흥덕구"
+    },
+    "43114": {
+      "name": "충청북도 청주시 청원구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청북도 청주시 청원구"
+    },
+    "43130": {
+      "name": "충청북도 충주시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청북도 충주시"
+    },
+    "43150": {
+      "name": "충청북도 제천시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청북도 제천시"
+    },
+    "43720": {
+      "name": "충청북도 보은군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청북도 보은군"
+    },
+    "43730": {
+      "name": "충청북도 옥천군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청북도 옥천군"
+    },
+    "43740": {
+      "name": "충청북도 영동군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청북도 영동군"
+    },
+    "43745": {
+      "name": "충청북도 증평군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청북도 증평군"
+    },
+    "43750": {
+      "name": "충청북도 진천군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청북도 진천군"
+    },
+    "43760": {
+      "name": "충청북도 괴산군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청북도 괴산군"
+    },
+    "43770": {
+      "name": "충청북도 음성군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청북도 음성군"
+    },
+    "43800": {
+      "name": "충청북도 단양군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청북도 단양군"
+    },
+    "44131": {
+      "name": "충청남도 천안시 동남구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청남도 천안시 동남구"
+    },
+    "44133": {
+      "name": "충청남도 천안시 서북구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청남도 천안시 서북구"
+    },
+    "44150": {
+      "name": "충청남도 공주시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청남도 공주시"
+    },
+    "44180": {
+      "name": "충청남도 보령시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청남도 보령시"
+    },
+    "44200": {
+      "name": "충청남도 아산시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청남도 아산시"
+    },
+    "44210": {
+      "name": "충청남도 서산시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청남도 서산시"
+    },
+    "44230": {
+      "name": "충청남도 논산시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청남도 논산시"
+    },
+    "44250": {
+      "name": "충청남도 계룡시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청남도 계룡시"
+    },
+    "44270": {
+      "name": "충청남도 당진시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청남도 당진시"
+    },
+    "44710": {
+      "name": "충청남도 금산군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청남도 금산군"
+    },
+    "44760": {
+      "name": "충청남도 부여군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청남도 부여군"
+    },
+    "44770": {
+      "name": "충청남도 서천군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청남도 서천군"
+    },
+    "44790": {
+      "name": "충청남도 청양군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청남도 청양군"
+    },
+    "44800": {
+      "name": "충청남도 홍성군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청남도 홍성군"
+    },
+    "44810": {
+      "name": "충청남도 예산군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청남도 예산군"
+    },
+    "44825": {
+      "name": "충청남도 태안군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "충청남도 태안군"
+    },
+    "47111": {
+      "name": "경상북도 포항시 남구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 포항시 남구"
+    },
+    "47113": {
+      "name": "경상북도 포항시 북구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 포항시 북구"
+    },
+    "47130": {
+      "name": "경상북도 경주시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 경주시"
+    },
+    "47150": {
+      "name": "경상북도 김천시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 김천시"
+    },
+    "47170": {
+      "name": "경상북도 안동시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 안동시"
+    },
+    "47190": {
+      "name": "경상북도 구미시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 구미시"
+    },
+    "47210": {
+      "name": "경상북도 영주시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 영주시"
+    },
+    "47230": {
+      "name": "경상북도 영천시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 영천시"
+    },
+    "47250": {
+      "name": "경상북도 상주시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 상주시"
+    },
+    "47280": {
+      "name": "경상북도 문경시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 문경시"
+    },
+    "47290": {
+      "name": "경상북도 경산시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 경산시"
+    },
+    "47730": {
+      "name": "경상북도 의성군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 의성군"
+    },
+    "47750": {
+      "name": "경상북도 청송군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 청송군"
+    },
+    "47760": {
+      "name": "경상북도 영양군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 영양군"
+    },
+    "47770": {
+      "name": "경상북도 영덕군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 영덕군"
+    },
+    "47820": {
+      "name": "경상북도 청도군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 청도군"
+    },
+    "47830": {
+      "name": "경상북도 고령군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 고령군"
+    },
+    "47840": {
+      "name": "경상북도 성주군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 성주군"
+    },
+    "47850": {
+      "name": "경상북도 칠곡군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 칠곡군"
+    },
+    "47900": {
+      "name": "경상북도 예천군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 예천군"
+    },
+    "47920": {
+      "name": "경상북도 봉화군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 봉화군"
+    },
+    "47930": {
+      "name": "경상북도 울진군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 울진군"
+    },
+    "47940": {
+      "name": "경상북도 울릉군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상북도 울릉군"
+    },
+    "48121": {
+      "name": "경상남도 창원시 의창구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 창원시 의창구"
+    },
+    "48123": {
+      "name": "경상남도 창원시 성산구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 창원시 성산구"
+    },
+    "48125": {
+      "name": "경상남도 창원시 마산합포구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 창원시 마산합포구"
+    },
+    "48127": {
+      "name": "경상남도 창원시 마산회원구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 창원시 마산회원구"
+    },
+    "48129": {
+      "name": "경상남도 창원시 진해구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 창원시 진해구"
+    },
+    "48170": {
+      "name": "경상남도 진주시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 진주시"
+    },
+    "48220": {
+      "name": "경상남도 통영시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 통영시"
+    },
+    "48240": {
+      "name": "경상남도 사천시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 사천시"
+    },
+    "48250": {
+      "name": "경상남도 김해시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 김해시"
+    },
+    "48270": {
+      "name": "경상남도 밀양시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 밀양시"
+    },
+    "48310": {
+      "name": "경상남도 거제시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 거제시"
+    },
+    "48330": {
+      "name": "경상남도 양산시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 양산시"
+    },
+    "48720": {
+      "name": "경상남도 의령군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 의령군"
+    },
+    "48730": {
+      "name": "경상남도 함안군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 함안군"
+    },
+    "48740": {
+      "name": "경상남도 창녕군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 창녕군"
+    },
+    "48820": {
+      "name": "경상남도 고성군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 고성군"
+    },
+    "48840": {
+      "name": "경상남도 남해군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 남해군"
+    },
+    "48850": {
+      "name": "경상남도 하동군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 하동군"
+    },
+    "48860": {
+      "name": "경상남도 산청군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 산청군"
+    },
+    "48870": {
+      "name": "경상남도 함양군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 함양군"
+    },
+    "48880": {
+      "name": "경상남도 거창군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 거창군"
+    },
+    "48890": {
+      "name": "경상남도 합천군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "경상남도 합천군"
+    },
+    "50110": {
+      "name": "제주특별자치도 제주시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "제주특별자치도 제주시"
+    },
+    "50130": {
+      "name": "제주특별자치도 서귀포시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "제주특별자치도 서귀포시"
+    },
+    "51110": {
+      "name": "강원특별자치도 춘천시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "강원특별자치도 춘천시"
+    },
+    "51130": {
+      "name": "강원특별자치도 원주시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "강원특별자치도 원주시"
+    },
+    "51150": {
+      "name": "강원특별자치도 강릉시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "강원특별자치도 강릉시"
+    },
+    "51170": {
+      "name": "강원특별자치도 동해시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "강원특별자치도 동해시"
+    },
+    "51190": {
+      "name": "강원특별자치도 태백시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "강원특별자치도 태백시"
+    },
+    "51210": {
+      "name": "강원특별자치도 속초시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "강원특별자치도 속초시"
+    },
+    "51230": {
+      "name": "강원특별자치도 삼척시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "강원특별자치도 삼척시"
+    },
+    "51720": {
+      "name": "강원특별자치도 홍천군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "강원특별자치도 홍천군"
+    },
+    "51730": {
+      "name": "강원특별자치도 횡성군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "강원특별자치도 횡성군"
+    },
+    "51750": {
+      "name": "강원특별자치도 영월군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "강원특별자치도 영월군"
+    },
+    "51760": {
+      "name": "강원특별자치도 평창군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "강원특별자치도 평창군"
+    },
+    "51770": {
+      "name": "강원특별자치도 정선군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "강원특별자치도 정선군"
+    },
+    "51780": {
+      "name": "강원특별자치도 철원군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "강원특별자치도 철원군"
+    },
+    "51790": {
+      "name": "강원특별자치도 화천군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "강원특별자치도 화천군"
+    },
+    "51800": {
+      "name": "강원특별자치도 양구군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "강원특별자치도 양구군"
+    },
+    "51810": {
+      "name": "강원특별자치도 인제군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "강원특별자치도 인제군"
+    },
+    "51820": {
+      "name": "강원특별자치도 고성군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "강원특별자치도 고성군"
+    },
+    "51830": {
+      "name": "강원특별자치도 양양군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "강원특별자치도 양양군"
+    },
+    "52111": {
+      "name": "전북특별자치도 전주시 완산구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라북도 전주시 완산구"
+    },
+    "52113": {
+      "name": "전북특별자치도 전주시 덕진구",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라북도 전주시 덕진구"
+    },
+    "52130": {
+      "name": "전북특별자치도 군산시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라북도 군산시"
+    },
+    "52140": {
+      "name": "전북특별자치도 익산시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라북도 익산시"
+    },
+    "52180": {
+      "name": "전북특별자치도 정읍시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라북도 정읍시"
+    },
+    "52190": {
+      "name": "전북특별자치도 남원시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라북도 남원시"
+    },
+    "52210": {
+      "name": "전북특별자치도 김제시",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라북도 김제시"
+    },
+    "52710": {
+      "name": "전북특별자치도 완주군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라북도 완주군"
+    },
+    "52720": {
+      "name": "전북특별자치도 진안군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라북도 진안군"
+    },
+    "52730": {
+      "name": "전북특별자치도 무주군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라북도 무주군"
+    },
+    "52740": {
+      "name": "전북특별자치도 장수군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라북도 장수군"
+    },
+    "52750": {
+      "name": "전북특별자치도 임실군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라북도 임실군"
+    },
+    "52770": {
+      "name": "전북특별자치도 순창군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라북도 순창군"
+    },
+    "52790": {
+      "name": "전북특별자치도 고창군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라북도 고창군"
+    },
+    "52800": {
+      "name": "전북특별자치도 부안군",
+      "source": "VWorld-derived 2023 boundary representative",
+      "matched_name": "전라북도 부안군"
+    }
+  }
+}

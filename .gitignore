@@ -1,0 +1,8 @@
+# Local API credentials and collected source data
+.env
+data/raw/
+__pycache__/
+collector/__pycache__/
+tests/__pycache__/
+data/checkpoints/
+.DS_Store
