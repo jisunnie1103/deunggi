@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
-from collector.fetch_nationwide import collect_month, parse_registry
+from collector.fetch_nationwide import collect_month, expand_months, merge_months, parse_registry, write_month
 from collector.molit_collector import MolitApartmentTradeCollector
 
 
@@ -38,12 +38,14 @@ class NationwideTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_registry('1111000000\t서울특별시 종로구\t존재')
 
-    @patch('collector.fetch_nationwide.time.sleep')
-    def test_failures_are_unknown_not_zero_and_resume_retries_them(self, _sleep):
+    def test_month_range_includes_every_month(self):
+        self.assertEqual(expand_months('202605..202610'), ['202605','202606','202607','202608','202609','202610'])
+
+    def test_failures_are_unknown_not_zero_and_resume_retries_them(self):
         registry = [{'lawd_cd': c, 'province_code': c[:2], 'province': n, 'district': '테스트구', 'full_name': n+' 테스트구'}
                     for c,n in [('11110','서울특별시'),('26110','부산광역시')]]
         client = Mock()
-        client.fetch_month.side_effect = [[], RuntimeError('fail'),RuntimeError('fail'),RuntimeError('fail')]
+        client.fetch_month.side_effect = [[], RuntimeError('fail')]
         with tempfile.TemporaryDirectory() as directory:
             checkpoint = Path(directory)/'checkpoint.json'
             result = collect_month(registry, '202610', client, checkpoint)
@@ -66,6 +68,33 @@ class NationwideTests(unittest.TestCase):
         xml=b'<response><header><resultCode>000</resultCode></header><body><totalCount>2</totalCount><items/></body></response>'
         with self.assertRaisesRegex(RuntimeError, 'pagination'):
             MolitApartmentTradeCollector('test',fetch_bytes=lambda _:xml).fetch_month(lawd_cd='11110',deal_ymd='202610')
+
+    def test_result_code_23_retries_and_22_stops(self):
+        ok = b'<response><header><resultCode>000</resultCode></header><body><totalCount>0</totalCount><items/></body></response>'
+        limited = b'<response><header><resultCode>23</resultCode><resultMsg>LIMITED</resultMsg></header></response>'
+        calls = iter([limited, ok])
+        with patch('collector.molit_collector.time.sleep'):
+            trades, meta = MolitApartmentTradeCollector('test', fetch_bytes=lambda _: next(calls)).fetch_month(lawd_cd='11110', deal_ymd='202610')
+        self.assertEqual(trades, [])
+        self.assertEqual(meta['declared_total_count'], 0)
+        quota = b'<response><header><resultCode>22</resultCode><resultMsg>QUOTA</resultMsg></header></response>'
+        with self.assertRaisesRegex(RuntimeError, 'error 22'):
+            MolitApartmentTradeCollector('test', fetch_bytes=lambda _: quota).fetch_month(lawd_cd='11110', deal_ymd='202610')
+
+    def test_merge_keeps_months_and_removes_exact_duplicates(self):
+        registry = [{'lawd_cd':'11110','province_code':'11','province':'서울특별시','district':'종로구','full_name':'서울특별시 종로구'}]
+        trade = {'lawd_cd':'11110','apartment_name':'가','deal_date':'2026-05-01','price_krw':1,'area_sqm':1.0,'floor':1,'dong':'동','jibun':'1','cancellation_date':None,'cancellation_type':None}
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            for month in ('202605','202606'):
+                client = Mock(); client.fetch_month.return_value = ([trade], {'declared_total_count':1,'rows':1,'pages':1})
+                client.stats.snapshot.return_value = {'api_calls':1,'retries':0,'http_errors':{},'result_codes':{}}
+                payload = collect_month(registry, month, client, output/'checkpoints'/f'{month}.json')
+                write_month(output, payload)
+            merged, exported = merge_months(output, ['202605','202606'])
+            self.assertTrue(exported.exists())
+            self.assertEqual(merged['duplicate_rows_removed'], 1)
+            self.assertEqual(merged['count'], 1)
 
 
 if __name__ == '__main__':
