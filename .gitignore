@@ -1,6 +1,12 @@
 # Local API credentials and collected source data
 .env
 data/raw/
+# Month snapshots are retained locally under data/raw; public month-by-month
+# convenience exports and partial-range merges are generated on demand.
+data/molit_apt_trade_nationwide_??????.json
+data/molit_apt_trade_nationwide_??????.js
+data/molit_apt_trade_nationwide_??????_??????.json
+data/molit_apt_trade_nationwide_??????_??????.js
 __pycache__/
 collector/__pycache__/
 tests/__pycache__/
