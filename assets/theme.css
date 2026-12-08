@@ -356,3 +356,18 @@ input::placeholder { color: var(--ink-3) !important; opacity: 1; }
 .map-insights table.trade-table td:nth-child(4) { grid-area: area; font-size: 14px; color: var(--ink-3); }
 .map-insights table.trade-table td:nth-child(5) { grid-area: floor; font-size: 14px; color: var(--ink-3); text-align: right !important; }
 .map-insights table.trade-table td:last-child { grid-area: badge; }
+
+/* 목록 페이지 이동 (전 페이지 공통 tradePanel) */
+.pagination { border-top: 1px solid var(--line-strong) !important; color: var(--ink-2) !important; }
+.pagination > span b { color: var(--ink); font-weight: 700; }
+.pagination > div { display: flex; gap: 8px; }
+.pagination button.page-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-left: 0 !important;
+  padding: 8px 18px 8px 14px; border-radius: 999px !important; font-weight: 700; font-size: 16px;
+  background: var(--ink) !important; color: var(--on-ink, #fff) !important; border: 1px solid var(--ink) !important; opacity: 1 !important; }
+.pagination button.page-btn.is-next { padding: 8px 14px 8px 18px; }
+.pagination button.page-btn .ui-icon { width: 18px; height: 18px; stroke: var(--brand); stroke-width: 2.4; }
+.pagination button.page-btn:not(:disabled):hover { background: #000 !important; color: #fff !important; }
+.pagination button.page-btn:disabled { background: var(--surface) !important; color: var(--ink-3) !important; border-color: var(--line) !important; cursor: not-allowed; }
+.pagination button.page-btn:disabled .ui-icon { stroke: var(--ink-3); }
+.pagination { gap: 12px; flex-wrap: wrap; }
+@media (max-width: 760px) { .pagination button.page-btn { padding: 8px 14px 8px 10px; font-size: 15px; } .pagination button.page-btn.is-next { padding: 8px 10px 8px 14px; } }
