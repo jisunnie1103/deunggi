@@ -228,3 +228,57 @@ input::placeholder { color: var(--ink-3) !important; opacity: 1; }
 @media (min-width: 721px) { @container stage (max-width: 1000px) { .map-metrics { top: 76px !important; } } }
 @container stage (max-width: 1000px) { .map-title { display: none !important; } }
 @media (max-width: 720px) { .map-metrics { bottom: 126px !important; } }
+
+/* ── 메뉴 아이콘 ── */
+.app-header nav a { display: inline-flex !important; align-items: center; gap: 6px; }
+.nav-icon { width: 17px !important; height: 17px !important; stroke-width: 1.9; opacity: .75; }
+.app-header nav a[aria-current=page] .nav-icon { opacity: 1; color: var(--brand-ink); }
+
+/* ── 모바일 검수 반영 (≤760px) ── */
+@media (max-width: 760px) {
+  /* GNB: 스와이프 대신 3×2 칩으로 전부 보이게 */
+  .app-header { flex-wrap: wrap !important; height: auto !important; min-height: 0 !important; padding: 10px 14px 12px !important; row-gap: 10px !important; }
+  .app-header nav { order: 3; flex: 1 1 100% !important; width: 100%; height: auto !important; display: grid !important; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px !important; overflow: visible !important; mask-image: none !important; -webkit-mask-image: none !important; }
+  .app-header nav a { min-height: 38px !important; height: 38px; padding: 0 6px !important; justify-content: center; border: 1px solid var(--line) !important; border-radius: 999px !important; font-size: 14px !important; white-space: nowrap; background: var(--card); }
+  .app-header nav a::after { display: none !important; }
+  .app-header nav a[aria-current=page] { background: var(--ink) !important; color: var(--on-ink) !important; border-color: var(--ink) !important; }
+  .app-header nav a[aria-current=page] .nav-icon { color: var(--brand); }
+  .nav-icon { width: 15px !important; height: 15px !important; }
+
+  /* 수집 정보 줄바꿈 */
+  .updated br { display: block !important; }
+  .updated br::after { content: none !important; }
+
+  /* 필터: 시·군·구는 한 줄 전체 */
+  .filter-fields label:has(#region) { grid-column: 1 / -1; flex-basis: 100% !important; }
+
+  /* 숫자 카드: 화살표와 라벨 겹침 제거 */
+  .kpi-arrow { display: none !important; }
+  .kpi-label { font-size: 14px !important; gap: 6px; }
+  .kpi-icon { width: 26px; height: 26px; }
+
+  /* 표 → 카드 (가로로 잘리지 않게) */
+  .table-wrap { overflow: visible !important; }
+  table.trade-table, table.compare-table { display: block; border: 0 !important; }
+  table.trade-table thead, table.compare-table thead { display: none; }
+  table.trade-table tbody, table.compare-table tbody { display: grid; gap: 0; }
+  table.trade-table tr { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr) minmax(0,.7fr); grid-template-areas: "name name price" "date area floor" "badge badge badge"; gap: 6px 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  table.trade-table.compact tr { grid-template-areas: "name name price" "date date date" "badge badge badge"; }
+  table.trade-table td { display: block; padding: 0 !important; border: 0 !important; text-align: left !important; min-width: 0; }
+  table.trade-table td:nth-child(1) { grid-area: name; }
+  table.trade-table td:nth-child(2) { grid-area: date; font-size: 14px; color: var(--ink-3); }
+  table.trade-table td:nth-child(3) { grid-area: price; text-align: right !important; font-size: 18px; }
+  table.trade-table:not(.compact) td:nth-child(4) { grid-area: area; font-size: 14px; color: var(--ink-3); }
+  table.trade-table:not(.compact) td:nth-child(5) { grid-area: floor; font-size: 14px; color: var(--ink-3); text-align: right !important; }
+  table.trade-table td:last-child { grid-area: badge; }
+  table.compare-table tr { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); grid-template-areas: "name name name go" "c1 c2 c3 c4"; gap: 6px 8px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  table.compare-table td { display: block; padding: 0 !important; border: 0 !important; text-align: left !important; font-size: 15px; min-width: 0; }
+  table.compare-table td:nth-child(1) { grid-area: name; font-size: 16px; }
+  table.compare-table td:nth-child(6) { grid-area: go; text-align: right !important; }
+  table.compare-table td:nth-child(2)::before, table.compare-table td:nth-child(3)::before, table.compare-table td:nth-child(4)::before, table.compare-table td:nth-child(5)::before { display: block; font-size: 12px; color: var(--ink-3); }
+  table.compare-table td:nth-child(2)::before { content: "거래"; }
+  table.compare-table td:nth-child(3)::before { content: "중위가"; }
+  table.compare-table td:nth-child(4)::before { content: "합계"; }
+  table.compare-table td:nth-child(5)::before { content: "해제"; }
+  .fallback-map p { padding: 0 24px; }
+}
