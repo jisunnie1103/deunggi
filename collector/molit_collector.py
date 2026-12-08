@@ -167,4 +167,23 @@ class MolitApartmentTradeCollector:
 
     @staticmethod
     def _iso_yyyymmdd(value: str) -> str | None:
-        return f"{value[:4]}-{value[4:6]}-{value[6:]}" if len(value) == 8 and value.isdigit() else None
+        """Normalize MOLIT dates. rgstDate/cdealDay arrive as 'YY.MM.DD' (e.g. '26.05.30'),
+        older fields as 'YYYYMMDD'; also accept 'YYYY.MM.DD' / 'YYYY-MM-DD'."""
+        v = (value or "").strip()
+        if not v:
+            return None
+        if len(v) == 8 and v.isdigit():
+            y, m, d = v[:4], v[4:6], v[6:]
+        else:
+            parts = [x for x in v.replace("-", ".").replace("/", ".").split(".") if x.strip()]
+            if len(parts) != 3 or not all(x.strip().isdigit() for x in parts):
+                return None
+            y, m, d = (x.strip() for x in parts)
+            if len(y) == 2:
+                y = "20" + y
+            if len(y) != 4:
+                return None
+        try:
+            return date(int(y), int(m), int(d)).isoformat()
+        except ValueError:
+            return None
