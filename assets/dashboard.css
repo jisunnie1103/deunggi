@@ -295,3 +295,12 @@ footer { font-size: 14px; color: #4f5c72; border-top: 1px solid var(--line); pad
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* 2026-12-08: 시·군·구 선택 안내 (전체 범위에서 개별 거래가 필요한 화면) */
+.pick-region{padding:28px 20px;text-align:left}
+.pick-region h2{font-size:17px;margin:0 0 6px}
+.pick-region p{margin:0 0 14px;color:#5b6472;font-size:14px;line-height:1.6}
+.pick-region-list{display:flex;flex-wrap:wrap;gap:8px}
+.pick-region-list .chip{border:1px solid #c9cfdb;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+.pick-region-list .chip:hover,.pick-region-list .chip:focus-visible{border-color:#5b4bd6;color:#3d2fb3}
+.pick-region-list .chip small{color:#6b7280;margin-left:4px}
