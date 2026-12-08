@@ -9,10 +9,13 @@ assert.deepEqual(JSON.parse(JSON.stringify(context.window.DEUNGGI_LOCAL_DATA)),d
 assert.equal(data.collection_status,'complete');
 assert.equal(data.district_count,256);
 assert.equal(data.collected_district_count,256);
-assert.equal(data.count,250680);
-assert.equal(data.duplicate_rows_removed,2420);
+assert.equal(data.count,252157);
+assert.equal(data.duplicate_rows_removed,2229);
 assert.equal(new Set(data.districts.map(d=>d.lawd_cd)).size,256);
 const rows=data.districts.flatMap(d=>d.trades);
 assert.equal(rows.length,data.count);
 assert(rows.every(r=>'cancellation_date' in r && 'cancellation_type' in r));
+// registry dates must survive parsing (MOLIT sends 'YY.MM.DD'); an all-empty column means the parser regressed
+assert(rows.filter(r=>r.registry_date).length>rows.length*0.5);
+assert(rows.filter(r=>r.cancellation_type&&r.cancellation_type!=='N').every(r=>r.cancellation_date));
 console.log(`PASS: six-month JSON/JS exports agree; ${data.district_count} districts, ${data.count} deduplicated rows, cancellation fields preserved.`);
