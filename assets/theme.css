@@ -3,8 +3,8 @@
   --canvas: #FFFFFF; --card: #FFFFFF; --surface: #F6F3EE; --surface-2: #EFECE6;
   --line: #E6E1D9; --line-strong: #CFC8BD;
   --ink: #1C1A17; --ink-2: #4A453E; --ink-3: #6A645B; --on-ink: #FFFFFF;
-  --brand: #0E7F9C; --brand-ink: #0C6A7E; --brand-soft: #E2EEF2;
-  --accent: #F0A03C; --accent-ink: #8A4A12; --accent-soft: #FDE4C4;
+  --brand: #F0A03C; --brand-ink: #8A4A12; --brand-soft: #FDE4C4; --on-brand: #1C1A17;
+  --accent: #0E7F9C; --accent-ink: #0C6A7E; --accent-soft: #E2EEF2;
   --status-registered: #0B7F56; --status-pending: #6E675D; --status-cancelled: #C8431A;
   --shadow-float: 0 12px 32px rgba(28,26,23,.10); --shadow-pin: 0 3px 10px rgba(28,26,23,.18);
   --blue: var(--brand); --blue-soft: var(--brand-soft); --muted: var(--ink-3); --bg: var(--canvas); --green: var(--status-registered);
@@ -13,7 +13,7 @@
 html, body { background: var(--canvas) !important; color: var(--ink); }
 body { letter-spacing: -.02em; }
 ::selection { background: var(--accent-soft); }
-button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--brand) !important; outline-offset: 2px !important; }
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--ink) !important; outline-offset: 2px !important; }
 
 /* 헤더 */
 .app-header { background: var(--canvas) !important; border-bottom: 1px solid var(--line) !important; }
@@ -34,11 +34,11 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .source-tag { background: var(--surface) !important; color: var(--ink-2) !important; border-radius: 999px !important; border: 0 !important; }
 .page-heading .eyebrow { display: flex !important; align-items: center; gap: 12px; flex-wrap: wrap; color: var(--ink-3) !important; letter-spacing: 0 !important; text-transform: none !important; }
 .page-heading .eyebrow::before { display: none !important; }
-.page-chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 10px; border-radius: 999px; background: var(--ink); color: var(--on-ink); font-size: 14px; font-weight: 600; }
+.page-chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 10px; border-radius: 999px; background: var(--ink); color: var(--on-ink); font-size: 16px; font-weight: 600; }
 .page-chip .ui-icon { width: 16px; height: 16px; stroke-width: 2; }
-.page-question { font-size: 15px; font-weight: 500; color: var(--ink-2); }
-body[data-page=prices] .page-chip { background: var(--brand); }
-body[data-page=volume] .page-chip { background: var(--accent); color: var(--ink); }
+.page-question { font-size: 17px; font-weight: 500; color: var(--ink-2); }
+body[data-page=prices] .page-chip { background: var(--brand); color: var(--on-brand); }
+body[data-page=volume] .page-chip { background: var(--accent); color: var(--on-ink); }
 body[data-page=status] .page-chip { background: var(--status-registered); }
 body[data-page=compare] .page-chip { background: var(--ink); }
 body[data-page=trades] .page-chip { background: var(--brand-ink); }
@@ -53,7 +53,7 @@ body[data-page=about] .page-chip { background: var(--surface-2); color: var(--in
 .filters select, .month-picker-button { color: var(--ink) !important; border-color: var(--line-strong) !important; background: var(--card) !important; }
 .reset, .filter-actions .reset { background: var(--ink) !important; color: var(--on-ink) !important; border-radius: 999px !important; border: 0 !important; font-weight: 600 !important; }
 .filter-heading button, #filterToggle { background: var(--card) !important; color: var(--ink) !important; border: 1px solid var(--line-strong) !important; }
-.month-calendar button[aria-pressed=true] { background: var(--brand) !important; color: var(--on-ink) !important; }
+.month-calendar button[aria-pressed=true] { background: var(--brand) !important; color: var(--on-brand) !important; }
 .month-calendar button.has-data::after, .month-calendar-note i { background: var(--accent) !important; }
 
 /* 카드·패널 */
@@ -86,7 +86,7 @@ tbody tr:hover td { background: #FFFBF4 !important; }
 .trade-address { color: var(--ink-3) !important; }
 
 /* 상태 칩 — 선명한 채움 + 흰 글자 */
-.badge { display: inline-flex !important; align-items: center; height: 26px; padding: 0 11px !important; border-radius: 999px !important; font-size: 13px !important; font-weight: 600 !important; background: var(--status-pending) !important; color: var(--on-ink) !important; border: 0 !important; white-space: nowrap; }
+.badge { display: inline-flex !important; align-items: center; height: 26px; padding: 0 11px !important; border-radius: 999px !important; font-size: 16px !important; font-weight: 600 !important; background: var(--status-pending) !important; color: var(--on-ink) !important; border: 0 !important; white-space: nowrap; }
 .badge.reg { background: var(--status-registered) !important; }
 .badge.cancel { background: var(--status-cancelled) !important; }
 
@@ -96,7 +96,7 @@ tbody tr:hover td { background: #FFFBF4 !important; }
 .chip small { color: var(--ink-3) !important; }
 .detail-link { background: var(--ink) !important; color: var(--on-ink) !important; border-radius: 999px !important; border: 0 !important; font-weight: 600 !important; }
 .outline-link { border: 1px solid var(--line-strong) !important; color: var(--ink) !important; border-radius: 999px !important; background: var(--card) !important; }
-.tabs button[aria-pressed=true], .pagination button:not(:disabled):hover { background: var(--brand) !important; color: var(--on-ink) !important; }
+.tabs button[aria-pressed=true], .pagination button:not(:disabled):hover { background: var(--brand) !important; color: var(--on-brand) !important; }
 .toolbar input, .toolbar select, .sort-label select { border-color: var(--line-strong) !important; border-radius: 999px !important; }
 .pick-region h2 { color: var(--ink) !important; }
 
@@ -114,10 +114,10 @@ tbody tr:hover td { background: #FFFBF4 !important; }
 .mini-dot, .location-dot { background: var(--accent) !important; }
 /* 지표 전환: 지도 위 가운데로 올리고 크게 */
 .map-metrics { left: 50% !important; right: auto !important; top: 22px !important; bottom: auto !important; transform: translateX(-50%); background: var(--card) !important; border: 1px solid var(--line) !important; box-shadow: var(--shadow-float) !important; padding: 5px !important; border-radius: 999px !important; }
-.map-metrics button { font-size: 15px !important; font-weight: 600 !important; min-height: 40px !important; padding: 0 18px !important; color: var(--ink-2) !important; border-radius: 999px !important; }
+.map-metrics button { font-size: 17px !important; font-weight: 600 !important; min-height: 40px !important; padding: 0 18px !important; color: var(--ink-2) !important; border-radius: 999px !important; }
 .map-metrics button[aria-pressed=true] { background: var(--ink) !important; color: var(--on-ink) !important; box-shadow: none !important; }
 .map-tools button { background: var(--card) !important; color: var(--ink) !important; border: 1px solid var(--line) !important; box-shadow: var(--shadow-pin) !important; }
-.map-tools button[data-map-capital] { width: auto !important; min-width: 42px; padding: 0 12px !important; border-radius: 999px !important; white-space: nowrap; font-size: 13px !important; font-weight: 600 !important; justify-self: end; }
+.map-tools button[data-map-capital] { width: auto !important; min-width: 42px; padding: 0 12px !important; border-radius: 999px !important; white-space: nowrap; font-size: 16px !important; font-weight: 600 !important; justify-self: end; }
 .map-key, .coverage-chip, .map-disclaimer { background: var(--card) !important; color: var(--ink-3) !important; border-color: var(--line) !important; }
 .map-key button[aria-pressed=true] { color: var(--brand-ink) !important; }
 .insights-toggle, .region-toggle { background: var(--card) !important; color: var(--ink) !important; border-color: var(--line) !important; }
@@ -130,14 +130,14 @@ tbody tr:hover td { background: #FFFBF4 !important; }
 .quick-band { position: absolute; z-index: 520; left: 24px; right: 92px; bottom: 22px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)) minmax(0,1.05fr); gap: 10px; }
 .quick-card { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 14px 16px 13px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-float); color: var(--ink); cursor: pointer; transition: border-color .16s, transform .16s; min-width: 0; }
 .quick-card:hover { border-color: var(--ink); transform: translateY(-1px); }
-.quick-label { font-size: 13px; font-weight: 500; color: var(--ink-3); }
-.quick-card strong { font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.quick-card strong small { font-size: 13px; font-weight: 500; color: var(--ink-3); margin-left: 3px; }
-.quick-go { font-size: 13px; font-weight: 600; color: var(--brand-ink); margin-top: 2px; }
+.quick-label { font-size: 16px; font-weight: 500; color: var(--ink-3); }
+.quick-card strong { font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.quick-card strong small { font-size: 16px; font-weight: 500; color: var(--ink-3); margin-left: 3px; }
+.quick-go { font-size: 16px; font-weight: 600; color: var(--brand-ink); margin-top: 2px; }
 .quick-card:first-child { background: var(--accent-soft); border-color: var(--accent-soft); }
 .quick-cta { background: var(--ink) !important; border-color: var(--ink) !important; color: var(--on-ink) !important; }
 .quick-cta .quick-label { color: rgba(255,255,255,.72); }
-.quick-cta .quick-go { color: var(--accent); }
+.quick-cta .quick-go { color: var(--brand); }
 .map-stage .map-key, .map-stage .map-disclaimer, .map-stage .coverage-chip { display: none !important; }
 @media (max-width: 1100px) {
   .quick-band { grid-template-columns: repeat(3, minmax(0,1fr)); right: 76px; }
@@ -145,7 +145,7 @@ tbody tr:hover td { background: #FFFBF4 !important; }
 }
 @media (max-width: 720px) {
   .map-metrics { top: auto !important; bottom: 132px !important; max-width: calc(100% - 24px); overflow-x: auto; }
-  .map-metrics button { font-size: 13px !important; padding: 0 12px !important; min-height: 36px !important; }
+  .map-metrics button { font-size: 16px !important; padding: 0 12px !important; min-height: 36px !important; }
   .quick-band { left: 12px; right: 12px; bottom: 12px; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
   .quick-band .quick-card:nth-child(2), .quick-band .quick-card:nth-child(3), .quick-band .quick-card:nth-child(4) { display: none; }
   .quick-card { padding: 11px 12px; }
