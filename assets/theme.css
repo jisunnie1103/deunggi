@@ -293,7 +293,7 @@ input::placeholder { color: var(--ink-3) !important; opacity: 1; }
 .map-insights .insights-scroll > .panel { border: 1px solid var(--line) !important; background: var(--card) !important; overflow: hidden; }
 .map-insights .insights-scroll > .dashboard-facts { margin-top: 16px !important; }
 .map-insights .insights-scroll > * + * { margin-top: 16px !important; }
-.map-insights .insights-scroll { padding-top: 16px !important; padding-bottom: 24px !important; }
+.map-insights .insights-scroll { padding-top: 28px !important; padding-bottom: 24px !important; }
 .insights-head { border-bottom: 1px solid var(--line) !important; background: var(--card) !important; }
 /* 왼쪽 지역 목록(LNB) 선택 행도 같은 모서리 */
 .region-row { border-radius: 14px !important; }
