@@ -331,3 +331,12 @@ input::placeholder { color: var(--ink-3) !important; opacity: 1; }
 .status-bars .bar-row:nth-child(2) .bar-track i { background: var(--status-cancelled) !important; }
 .status-bars .bar-row:nth-child(3) .bar-track i { background: #B9B2A6 !important; }
 .status-bars .bar-row { grid-template-columns: 120px 1fr 80px; }
+
+/* 등기 확인·계약해제 비율: 숫자 오른쪽에 작게 */
+.kpi-pct { font-style: normal; font-size: 15px; font-weight: 700; letter-spacing: -.01em; margin-left: 10px;
+  padding: 2px 8px; border-radius: 999px; vertical-align: 0.35em; background: var(--surface); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.kpi-value.green .kpi-pct, .status-bars .bar-row:nth-child(1) .kpi-pct { background: var(--status-registered-bg, #E3F2EB); color: var(--status-registered); }
+.kpi-value:not(.green) .kpi-pct, .quick-card .kpi-pct, .status-bars .bar-row:nth-child(2) .kpi-pct { background: var(--status-cancelled-bg, #FBE6DE); color: var(--status-cancelled); }
+.bar-row b .kpi-pct { font-size: 13px; margin-left: 6px; padding: 1px 6px; vertical-align: 0.1em; }
+.status-bars .bar-row { grid-template-columns: 120px 1fr 130px; }
+.quick-card strong .kpi-pct { font-size: 13px; margin-left: 8px; }
