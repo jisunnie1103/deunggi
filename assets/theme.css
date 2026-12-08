@@ -282,3 +282,30 @@ input::placeholder { color: var(--ink-3) !important; opacity: 1; }
   table.compare-table td:nth-child(5)::before { content: "해제"; }
   .fallback-map p { padding: 0 24px; }
 }
+
+/* ── 지역 정보 패널(sub LNB) 박스 규격 통일: 좌우 20px, 모서리 14px, 테두리 line ── */
+.map-insights .insights-scroll > * { margin-left: 20px !important; margin-right: 20px !important; box-sizing: border-box; }
+.map-insights .insights-scroll > .map-analytics,
+.map-insights .insights-scroll > .panel,
+.map-insights .insights-scroll > .notice,
+.map-insights .insights-scroll > .dashboard-facts .kpi { border-radius: 14px !important; }
+.map-insights .insights-scroll > .map-analytics,
+.map-insights .insights-scroll > .panel { border: 1px solid var(--line) !important; background: var(--card) !important; overflow: hidden; }
+.map-insights .insights-scroll > .dashboard-facts { margin-top: 16px !important; }
+.map-insights .insights-scroll > * + * { margin-top: 16px !important; }
+.map-insights .insights-scroll { padding-top: 16px !important; padding-bottom: 24px !important; }
+.insights-head { border-bottom: 1px solid var(--line) !important; background: var(--card) !important; }
+/* 왼쪽 지역 목록(LNB) 선택 행도 같은 모서리 */
+.region-row { border-radius: 14px !important; }
+.region-list { padding-inline: 8px !important; }
+
+/* ── 버튼 강조: 외곽선 링크 → 검정 알약 ── */
+.outline-link { background: var(--ink) !important; color: var(--on-ink) !important; border-color: var(--ink) !important; font-weight: 600 !important; }
+.outline-link span { color: var(--brand) !important; }
+.outline-link:hover { background: #000 !important; }
+.map-insights .kpi-arrow { display: none !important; }
+.map-insights .chart-summary { grid-template-columns: 1fr 1fr !important; }
+.map-insights .chart-summary > div:nth-child(3) { grid-column: 1 / -1; }
+.map-insights .dashboard-facts { padding: 0 !important; }
+.map-insights .dashboard-facts .kpis { margin: 0 !important; padding: 0 !important; gap: 10px !important; }
+.map-insights .dashboard-facts .kpis { align-items: stretch !important; }
