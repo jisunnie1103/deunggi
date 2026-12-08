@@ -12,3 +12,6 @@ collector/__pycache__/
 tests/__pycache__/
 data/checkpoints/
 .DS_Store
+
+# 발표 자료 등 공개하지 않는 파일
+*.pptx
