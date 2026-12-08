@@ -340,3 +340,19 @@ input::placeholder { color: var(--ink-3) !important; opacity: 1; }
 .bar-row b .kpi-pct { font-size: 13px; margin-left: 6px; padding: 1px 6px; vertical-align: 0.1em; }
 .status-bars .bar-row { grid-template-columns: 120px 1fr 130px; }
 .quick-card strong .kpi-pct { font-size: 13px; margin-left: 8px; }
+
+/* 지역 정보 패널(좁은 폭): 최근 거래 표를 카드형으로 — 계약일·면적이 오른쪽에서 잘리지 않게 */
+.map-insights .table-wrap { overflow: visible !important; }
+.map-insights table.trade-table { display: block; border: 0 !important; width: 100%; }
+.map-insights table.trade-table thead { display: none; }
+.map-insights table.trade-table tbody { display: grid; gap: 0; }
+.map-insights table.trade-table tr { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr) minmax(0,.7fr);
+  grid-template-areas: "name name price" "date area floor" "badge badge badge"; gap: 6px 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.map-insights table.trade-table tr:last-child { border-bottom: 0; }
+.map-insights table.trade-table td { display: block; padding: 0 !important; border: 0 !important; text-align: left !important; min-width: 0; }
+.map-insights table.trade-table td:nth-child(1) { grid-area: name; }
+.map-insights table.trade-table td:nth-child(2) { grid-area: date; font-size: 14px; color: var(--ink-3); }
+.map-insights table.trade-table td:nth-child(3) { grid-area: price; text-align: right !important; font-size: 18px; }
+.map-insights table.trade-table td:nth-child(4) { grid-area: area; font-size: 14px; color: var(--ink-3); }
+.map-insights table.trade-table td:nth-child(5) { grid-area: floor; font-size: 14px; color: var(--ink-3); text-align: right !important; }
+.map-insights table.trade-table td:last-child { grid-area: badge; }
