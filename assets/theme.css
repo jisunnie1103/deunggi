@@ -496,8 +496,60 @@ label.has-unit-toggle { position: relative; }
   .dashboard-view .filter-fields > .month-field { grid-column: 1 / -1 !important; }
 }
 
-/* 지역 비교 메뉴 임시 숨김 (A vs B 개편 전) */
-.app-header nav a[data-page="compare"] { display: none !important; }
 @media (min-width: 761px) { .quick-band { grid-template-columns: repeat(3, minmax(0,1fr)) minmax(0,1.05fr) !important; } }
 /* 비교 카드 제거 후에도 '실거래 내역' 바로가기는 항상 보이게 (순번 기반 숨김 규칙 보정) */
 .quick-band > .quick-card.quick-cta { display: flex !important; }
+
+/* ── 지역 비교 A vs B (12/09) ── A = 청록(accent), B = 옐로오렌지(brand) */
+body[data-page=compare] #filterFields > label:has(#province), body[data-page=compare] #filterFields > label:has(#region) { display: none !important; }
+.cmp-head { padding: 18px 20px; }
+.cmp-pickers { display: grid; grid-template-columns: minmax(0,1fr) 44px minmax(0,1fr); gap: 10px; align-items: center; }
+.cmp-pick { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 6px 6px 6px 10px; border: 1.5px solid var(--line-strong); border-radius: 14px; background: var(--card); }
+.cmp-pick.cmp-a { border-color: var(--accent); } .cmp-pick.cmp-b { border-color: var(--brand); }
+.cmp-pick select { flex: 1; min-width: 0; height: 40px; border: 0 !important; background: transparent !important; font: inherit; font-size: 17px; font-weight: 600; color: var(--ink); }
+.cmp-tag { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; font-size: 13px; font-weight: 700; flex: none; margin-right: 6px; vertical-align: middle; }
+.cmp-a .cmp-tag, .col-a .cmp-tag { background: var(--accent); color: #fff; }
+.cmp-b .cmp-tag, .col-b .cmp-tag { background: var(--brand); color: var(--on-brand); }
+.cmp-pick > .cmp-tag { margin-right: 0; }
+.cmp-swap { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+.cmp-swap:hover { border-color: var(--ink); }
+.cmp-swap .ui-icon { width: 20px; height: 20px; }
+.cmp-cond { margin: 12px 2px 0; font-size: 14px; color: var(--ink-3); }
+.cmp-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.cmp-table th, .cmp-table td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: left; font-size: 15px; }
+.cmp-table thead th { font-size: 14px; color: var(--ink-3); font-weight: 600; background: var(--surface); white-space: nowrap; }
+.cmp-table tbody th { font-weight: 600; color: var(--ink-2); }
+.cmp-table .num { text-align: right; }
+.cmp-table td.col-a, .cmp-table td.col-b { font-size: 18px; font-weight: 600; color: var(--ink); }
+.cmp-table td small { font-size: 13px; font-weight: 500; color: var(--ink-3); margin-left: 2px; }
+.cmp-table td.col-diff { color: var(--ink-2); white-space: nowrap; }
+.cmp-table td.col-nat { color: var(--ink-3); }
+.cmp-table thead th.col-a { box-shadow: inset 0 -3px 0 var(--accent); } .cmp-table thead th.col-b { box-shadow: inset 0 -3px 0 var(--brand); }
+.cmp-hint { display: inline-block; margin-left: 6px; font-size: 12px; font-weight: 500; color: var(--ink-3); }
+.cmp-foot { margin: 0; padding: 12px 16px; font-size: 13px; line-height: 1.6; color: var(--ink-3); }
+.cmp-actions { display: flex; gap: 8px; padding: 0 16px 16px; flex-wrap: wrap; }
+.cmp-trend .panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.segmented { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px; gap: 2px; }
+.segmented button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 14px; color: var(--ink-2); cursor: pointer; }
+.segmented button[aria-pressed=true] { background: var(--ink); color: var(--on-ink); font-weight: 600; }
+.cmp-chart { width: 100%; height: auto; display: block; overflow: visible; }
+.cmp-chart .cmp-tick { font-size: 13px; }
+.cmp-band { fill: var(--surface); }
+.cmp-line { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.cmp-line.a { stroke: var(--accent); } .cmp-line.b { stroke: var(--brand); }
+.cmp-dot { stroke: #fff; stroke-width: 2; } .cmp-dot.a { fill: var(--accent); } .cmp-dot.b { fill: var(--brand); }
+.cmp-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+.cmp-legend i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.cmp-legend i.a { background: var(--accent); } .cmp-legend i.b { background: var(--brand); }
+.cmp-legend em { font-style: normal; color: var(--ink-3); font-size: 13px; }
+@media (max-width: 760px) {
+  .cmp-head { padding: 14px; }
+  .cmp-pickers { grid-template-columns: minmax(0,1fr) 40px minmax(0,1fr); gap: 6px; }
+  .cmp-pick { padding: 4px 4px 4px 8px; gap: 6px; }
+  .cmp-pick select { font-size: 15px; }
+  .cmp-swap { width: 40px; height: 40px; }
+  .cmp-table .col-nat, .cmp-table .col-diff { display: none; }
+  .cmp-table th, .cmp-table td { padding: 12px 10px; font-size: 14px; }
+  .cmp-table td.col-a, .cmp-table td.col-b { font-size: 16px; }
+  .cmp-table td small.sub { display: block; margin: 2px 0 0; }
+}

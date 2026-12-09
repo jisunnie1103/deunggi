@@ -13,4 +13,7 @@ assert(dashboard.includes('ensureComplexes(code)'),'region view must lazily load
 assert(dashboard.includes('latest_trade_price'),'complex info window must include latest price');
 assert(dashboard.includes('data-apt='),'complex info window must link to trades');
 assert(!dashboard.includes('L.map('),'Leaflet map construction must be removed');
-console.log('PASS: Kakao SDK public config, clusterer, lazy complex files, info-window trade link, and Leaflet removal verified.');
+assert(!/data-page="compare"[^>]*hidden/.test(index),'region compare menu must be visible');
+assert(dashboard.includes('function compareAB()')&&dashboard.includes('data-cmp-swap'),'compare page must be A vs B with swap');
+assert(dashboard.includes('const HIDDEN_PAGES=[]'),'compare page must not redirect to dashboard');
+console.log('PASS: Kakao SDK public config, clusterer, lazy complex files, info-window trade link, Leaflet removal, and region A-vs-B compare verified.');
