@@ -495,3 +495,9 @@ label.has-unit-toggle { position: relative; }
   .detail-view #filterFields > .month-field { grid-column: 1 / -1 !important; min-width: 0; }
   .dashboard-view .filter-fields > .month-field { grid-column: 1 / -1 !important; }
 }
+
+/* 지역 비교 메뉴 임시 숨김 (A vs B 개편 전) */
+.app-header nav a[data-page="compare"] { display: none !important; }
+@media (min-width: 761px) { .quick-band { grid-template-columns: repeat(3, minmax(0,1fr)) minmax(0,1.05fr) !important; } }
+/* 비교 카드 제거 후에도 '실거래 내역' 바로가기는 항상 보이게 (순번 기반 숨김 규칙 보정) */
+.quick-band > .quick-card.quick-cta { display: flex !important; }
