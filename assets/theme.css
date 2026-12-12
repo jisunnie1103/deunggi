@@ -539,6 +539,6 @@ label.has-unit-toggle { position: relative; }
 
 /* 모바일 지도 필터: 마지막 줄 아래 여백 + 더 내릴 내용이 있으면 아래를 흐리게 (12/12) */
 @media (max-width: 760px) {
-  .dashboard-view > .filters.is-open .filter-fields { padding-bottom: 18px !important; }
+  .dashboard-view > .filters.is-open .filter-fields { padding-bottom: 28px !important; }
   .dashboard-view > .filters.is-open .filter-fields.has-more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent); }
 }
