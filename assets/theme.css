@@ -491,20 +491,22 @@ label.has-unit-toggle { position: relative; }
 .quick-band > .quick-card.quick-cta { display: flex !important; }
 
 /* 실거래 목록: 계약일 뒤 '등기·해제일' 별도 열 + 열 너비 고정 (12/12) — 전 목록 공통 */
-.c-reg .sd-date { display: block; font-variant-numeric: tabular-nums; color: var(--ink); }
-.c-reg .sd-note { display: block; margin-top: 2px; font-size: 14px; color: var(--ink-3); }
+.c-reg { white-space: nowrap; }
+.c-reg .sd-date { font-variant-numeric: tabular-nums; color: var(--ink); }
+.c-reg .sd-note { margin-left: 6px; font-size: 14px; color: var(--ink-3); }
 .c-reg .sd-note.cancel { color: var(--status-cancelled); font-weight: 600; }
 .c-reg .sd-none { color: var(--ink-3); }
 @media (min-width: 761px) {
   table.trade-table { table-layout: fixed; width: 100%; }
+  table.trade-table:not(.compact) { min-width: 940px; }
   table.trade-table .c-name { overflow-wrap: anywhere; }
-  table.trade-table:not(.compact) th:nth-child(1) { width: 24%; } table.trade-table:not(.compact) th:nth-child(2) { width: 12%; }
-  table.trade-table:not(.compact) th:nth-child(3) { width: 15%; } table.trade-table:not(.compact) th:nth-child(4) { width: 12%; }
+  table.trade-table:not(.compact) th:nth-child(1) { width: 18%; } table.trade-table:not(.compact) th:nth-child(2) { width: 13%; }
+  table.trade-table:not(.compact) th:nth-child(3) { width: 24%; } table.trade-table:not(.compact) th:nth-child(4) { width: 10%; }
   table.trade-table:not(.compact) th:nth-child(5) { width: 11%; } table.trade-table:not(.compact) th:nth-child(6) { width: 7%; }
-  table.trade-table:not(.compact) th:nth-child(7) { width: 19%; }
-  table.trade-table.compact th:nth-child(1) { width: 30%; } table.trade-table.compact th:nth-child(2) { width: 17%; }
-  table.trade-table.compact th:nth-child(3) { width: 21%; } table.trade-table.compact th:nth-child(4) { width: 14%; }
-  table.trade-table.compact th:nth-child(5) { width: 18%; }
+  table.trade-table:not(.compact) th:nth-child(7) { width: 17%; }
+  table.trade-table.compact th:nth-child(1) { width: 26%; } table.trade-table.compact th:nth-child(2) { width: 16%; }
+  table.trade-table.compact th:nth-child(3) { width: 28%; } table.trade-table.compact th:nth-child(4) { width: 13%; }
+  table.trade-table.compact th:nth-child(5) { width: 17%; }
 }
 /* 좁은 화면·지역 패널: 카드형 배치를 열 이름(class) 기준으로 */
 @media (max-width: 760px) {
@@ -515,7 +517,8 @@ label.has-unit-toggle { position: relative; }
   table.trade-table td.c-floor { grid-area: floor; font-size: 14px; color: var(--ink-3); text-align: right !important; }
   table.trade-table td.c-status { grid-area: badge; }
   table.trade-table td.c-reg { grid-area: reg; display: flex !important; align-items: center; gap: 6px; font-size: 14px; }
-  table.trade-table td.c-reg .sd-note { margin-top: 0; }
+  table.trade-table td.c-reg .sd-note { margin: 0; font-size: 13px; }
+  table.trade-table td.c-reg { gap: 4px; }
 }
 .map-insights table.trade-table td.c-name { grid-area: name; }
 .map-insights table.trade-table td.c-deal { grid-area: date; font-size: 14px; color: var(--ink-3); }
@@ -524,4 +527,6 @@ label.has-unit-toggle { position: relative; }
 .map-insights table.trade-table td.c-floor { grid-area: floor; font-size: 14px; color: var(--ink-3); text-align: right !important; }
 .map-insights table.trade-table td.c-status { grid-area: badge; }
 .map-insights table.trade-table td.c-reg { grid-area: reg; display: flex !important; align-items: center; gap: 6px; font-size: 13px; }
-.map-insights table.trade-table td.c-reg .sd-note { margin-top: 0; font-size: 13px; }
+.map-insights table.trade-table td.c-reg .sd-note { margin: 0; font-size: 13px; }
+@media (min-width: 761px) and (max-width: 1199px) { .c-reg .sd-note { margin-left: 4px; font-size: 13px; } table.trade-table td.c-deal, table.trade-table td.c-reg .sd-date { font-size: 15px; } }
+.table-wrap { overflow-x: auto; }
