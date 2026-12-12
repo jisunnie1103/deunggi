@@ -530,3 +530,8 @@ label.has-unit-toggle { position: relative; }
 .map-insights table.trade-table td.c-reg .sd-note { margin: 0; font-size: 13px; }
 @media (min-width: 761px) and (max-width: 1199px) { .c-reg .sd-note { margin-left: 4px; font-size: 13px; } table.trade-table td.c-deal, table.trade-table td.c-reg .sd-date { font-size: 15px; } }
 .table-wrap { overflow-x: auto; }
+
+/* 필터 초기화 버튼 제거 (12/12) — 필터는 변경 즉시 반영, 안내 문구만 남김. 좁은 화면에선 문구 줄도 숨김 */
+.filter-actions > span { font-size: 13px !important; color: var(--ink-3) !important; }
+@media (max-width: 760px) { #filters .filter-actions { display: none !important; } }
+.dashboard-view #filters .filter-actions { display: none !important; }
