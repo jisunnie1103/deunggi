@@ -495,6 +495,7 @@ label.has-unit-toggle { position: relative; }
 .c-reg .sd-date { font-variant-numeric: tabular-nums; color: var(--ink); }
 .c-reg .sd-note { margin-left: 6px; font-size: 14px; color: var(--ink-3); }
 .c-reg .sd-note.cancel { color: var(--status-cancelled); font-weight: 600; }
+.c-reg .sd-note.reg { color: var(--status-registered); font-weight: 600; }
 .c-reg .sd-none { color: var(--ink-3); }
 @media (min-width: 761px) {
   table.trade-table { table-layout: fixed; width: 100%; }
