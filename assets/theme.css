@@ -508,3 +508,19 @@ label.has-unit-toggle { position: relative; }
 @media (max-width: 760px) { table.trade-table td.status-cell { display: flex !important; align-items: center; gap: 8px; flex-wrap: wrap; } table.trade-table .status-date { display: inline; margin-top: 0; } }
 .map-insights table.trade-table td.status-cell { display: flex !important; align-items: center; gap: 8px; flex-wrap: wrap; }
 .map-insights table.trade-table .status-date { display: inline; margin-top: 0; font-size: 13px; }
+
+/* 실거래 목록 열 너비 고정 (12/12) — 상태 필터·검색 결과가 바뀌어도 열이 흔들리지 않게 */
+@media (min-width: 761px) {
+  table.trade-table { table-layout: fixed; width: 100%; }
+  table.trade-table th:nth-child(1), table.trade-table td:nth-child(1) { width: 27%; }
+  table.trade-table th:nth-child(2), table.trade-table td:nth-child(2) { width: 13%; }
+  table.trade-table th:nth-child(3), table.trade-table td:nth-child(3) { width: 12%; }
+  table.trade-table:not(.compact) th:nth-child(4), table.trade-table:not(.compact) td:nth-child(4) { width: 12%; }
+  table.trade-table:not(.compact) th:nth-child(5), table.trade-table:not(.compact) td:nth-child(5) { width: 8%; }
+  table.trade-table th:last-child, table.trade-table td:last-child { width: 28%; }
+  table.trade-table.compact th:nth-child(1), table.trade-table.compact td:nth-child(1) { width: 36%; }
+  table.trade-table.compact th:nth-child(2), table.trade-table.compact td:nth-child(2) { width: 20%; }
+  table.trade-table.compact th:nth-child(3), table.trade-table.compact td:nth-child(3) { width: 16%; }
+  table.trade-table td:nth-child(1) { overflow-wrap: anywhere; }
+  table.trade-table td.status-cell { white-space: normal; }
+}
