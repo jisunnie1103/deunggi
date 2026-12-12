@@ -162,7 +162,9 @@ function setFilter(open,focus=false){
  filterOpen=open;const dashboard=$('main').className==='dashboard-view';$('filters').classList.toggle('is-open',dashboard&&open);$('filterFields').hidden=dashboard&&!open;$('filterToggle').setAttribute('aria-expanded',String(dashboard?open:true));$('filterToggle').setAttribute('aria-label',open?'지도 필터 닫기':'지도 필터 열기');if(focus)$('filterToggle').focus();fitFilterPanel();
 }
 // 지도 필터 패널: 지도 영역 아래 끝까지만 늘어나고 넘치면 패널 안에서 스크롤 (화면 높이·브라우저 툴바·글자 크기와 무관)
-function fitFilterPanel(){const f=$('filterFields');if(!f)return;if(!($('main').className==='dashboard-view'&&filterOpen)){f.style.maxHeight='';return;}requestAnimationFrame(()=>{const box=($('content')||$('main')).getBoundingClientRect(),vh=(window.visualViewport?.height||window.innerHeight),bottom=Math.min(box.bottom,vh),top=f.getBoundingClientRect().top;f.style.maxHeight=Math.max(160,Math.floor(bottom-top-12))+'px';f.style.overflowY='auto';});}
+function fitFilterPanel(){const f=$('filterFields');if(!f)return;if(!($('main').className==='dashboard-view'&&filterOpen)){f.style.maxHeight='';return;}requestAnimationFrame(()=>{const box=($('content')||$('main')).getBoundingClientRect(),vh=(window.visualViewport?.height||window.innerHeight),bottom=Math.min(box.bottom,vh),top=f.getBoundingClientRect().top;f.style.maxHeight=Math.max(160,Math.floor(bottom-top-12))+'px';f.style.overflowY='auto';markFilterMore();});}
+function markFilterMore(){const f=$('filterFields');if(!f)return;f.classList.toggle('has-more',f.scrollHeight-f.clientHeight-f.scrollTop>4);}
+$('filterFields').addEventListener('scroll',markFilterMore,{passive:true});
 window.addEventListener('resize',fitFilterPanel);window.visualViewport?.addEventListener('resize',fitFilterPanel);
 function setRegions(open){regionsOpen=open;setTimeout(relayoutMap,360);const panel=$('regionBrowser');if(panel){panel.classList.toggle('is-collapsed',!open);panel.inert=!open;}if(!open)setInsights(false);}
 function dashboard(){
