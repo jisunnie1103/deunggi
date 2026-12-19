@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "data/molit_apt_trade_nationwide_202605_202610.json"
+SOURCE = ROOT / "data/molit_apt_trade_nationwide_202606_202611.json"
 CACHE = ROOT / "data/checkpoints/complex_geocode_cache.json"
 REVIEW = ROOT / "data/complex_review.json"
 OUTPUT = ROOT / "data/districts"

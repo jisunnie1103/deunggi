@@ -91,7 +91,7 @@ def split(input_path: Path, output_dir: Path, max_detail_bytes: int = MAX_DETAIL
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, default=Path("data/molit_apt_trade_nationwide_202605_202610.json"))
+    parser.add_argument("--input", type=Path, default=Path("data/molit_apt_trade_nationwide_202606_202611.json"))
     parser.add_argument("--output-dir", type=Path, default=Path("data"))
     parser.add_argument("--max-detail-bytes", type=int, default=MAX_DETAIL_BYTES)
     args = parser.parse_args()

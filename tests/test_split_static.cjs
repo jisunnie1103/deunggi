@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=path.resolve(__dirname,'..'),dataDir=path.join(root,'data');
 const summary=JSON.parse(fs.readFileSync(path.join(dataDir,'summary.json')));
 assert.equal(summary.schema_version,2);
-assert.deepEqual(summary.deal_ymds,['202605','202606','202607','202608','202609','202610']);
+assert.deepEqual(summary.deal_ymds,['202606','202607','202608','202609','202610','202611']);
 assert.equal(summary.districts.length,256);
 assert(fs.statSync(path.join(dataDir,'summary.json')).size<500*1024,'initial summary must stay below 500 KiB');
 let detailRows=0,files=0,largest=0;

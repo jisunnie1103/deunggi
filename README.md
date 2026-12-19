@@ -41,12 +41,12 @@ python3 server.py          # http://127.0.0.1:8000/ 에서 열기
 
 ```bash
 # 계약월 범위 수집 (실패한 지역·월만 다시 수집하도록 체크포인트 저장)
-python3 -m collector.fetch_nationwide --months 202605..202610 --output-dir data --workers 4 --min-interval 0.25
-python3 -m collector.fetch_nationwide --months 202605..202610 --output-dir data --merge-only
-python3 -m collector.verify_backfill --output-dir data --months 202605,202606,202607,202608,202609,202610
+python3 -m collector.fetch_nationwide --months 202606..202611 --output-dir data --workers 4 --min-interval 0.25
+python3 -m collector.fetch_nationwide --months 202606..202611 --output-dir data --merge-only
+python3 -m collector.verify_backfill --output-dir data --months 202606,202607,202608,202609,202610,202611
 
 # 화면용 정적 파일 생성 (전국 요약 1개 + 시·군·구별 상세 256개)
-python3 -m collector.split_static_data --input data/molit_apt_trade_nationwide_202605_202610.json --output-dir data
+python3 -m collector.split_static_data --input data/molit_apt_trade_nationwide_202606_202611.json --output-dir data
 
 # 단지 대표 좌표 (Kakao Local, 캐시 재사용)
 python3 -m collector.build_complex_coordinates --pause 0.08 --recheck-errors
