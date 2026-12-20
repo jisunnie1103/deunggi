@@ -484,3 +484,8 @@ html body .pick-region .pick-region-list { margin: 0; padding: 0; justify-conten
 html body .cmp-bar { margin: 8px 0 10px; }
 html body .market-split .chart-body { padding-inline: 28px !important; }
 html body .market-split .pick-region { padding: 16px 0 24px !important; }
+
+/* 분포 막대: 현재 거래유형 색 (등기·해제 상태 막대는 의미색 유지) */
+html body .bar-track i { background: var(--deal-trade) !important; }
+html body[data-deal="jeonse"] .bar-track i { background: var(--deal-jeonse) !important; }
+html body[data-deal="wolse"] .bar-track i { background: var(--deal-wolse) !important; }
