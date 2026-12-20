@@ -1,14 +1,22 @@
-/* ===== 색 토큰 (한 곳에서만 정의). 값 교체는 이 블록만 고치면 된다. 등기등기 스타일 v1.4 팔레트 ===== */
+/* ===== 색 토큰 (한 곳에서만 정의). 값 교체는 이 블록만 고치면 된다. 팔레트 v2.0 (design/color-palette-v2.0.md), 거래유형 세트 1 임시 적용 ===== */
 :root {
-  --canvas: #F7F5F1; --card: #FFFFFF; --field: #F3F1ED; --hover-field: #FAF9F6;
-  --line: #E5E1DA; --line-head: #D4CEC4; --kpi-line: #ECE8E1;
-  --ink: #1C1A17; --ink-2: #3E4650; --ink-3: #5F6670; --on-ink: #FFFFFF;
-  --faded: #6B727A; --out-line: #B8BEC4;
-  --deal-trade: #7A2E45; --deal-jeonse: #1D6F63; --deal-wolse: #5A4A9E;
-  --deal-trade-tint: #F3E7EB; --deal-jeonse-tint: #E3F0EE; --deal-wolse-tint: #ECE9F5;
-  --accent: #3E4650; --accent-tint: #F3F1ED;
-  --up: #B84A00; --down: #1D5FA8; --focus: #F0A03C;
-  --shadow-sel: rgba(28,26,23,.25);
+  --canvas: #FAFAFA; --card: #FFFFFF; --field: #F1F2F3; --hover-field: var(--canvas);
+  --line: #E6E7E9; --line-head: #D2D4D7; --kpi-line: #ECEDEF;
+  --ink: #1F2022; --ink-2: #3C3F43; --ink-3: #5C5F63; --on-ink: #FFFFFF;
+  --faded: #6E7074; --out-line: #A4A4A4;
+  --accent: #61A6F6; --accent-fill: #2F73C6; --accent-text: #2A6AB8; --accent-tint: #EBF4FE;
+  --focus: #2F73C6;
+  --up: #B94E38; --up-tint: #FBEEEA; --down: #2A6AB8; --down-tint: #EBF4FE;
+  /* 거래유형: --deal-X 원색 면(막대·테두리·차트 선), -fill AA 면(흰 글자), -text 글자, -tint 배경 */
+  /* 세트 1 (적용): 블루 · 민트 · 라벤더 */
+  --deal-trade: #61A6F6; --deal-trade-fill: #2F73C6; --deal-trade-text: #2A6AB8; --deal-trade-tint: #EBF4FE;
+  --deal-jeonse: #4FBFA8; --deal-jeonse-fill: #1F7A68; --deal-jeonse-text: #1F7A68; --deal-jeonse-tint: #E8F6F2;
+  --deal-wolse: #9B8CF0; --deal-wolse-fill: #6A5CD0; --deal-wolse-text: #5E50C4; --deal-wolse-tint: #F0EEFD;
+  /* 세트 2 (블루 · 그린 · 바이올렛): 전세 #78C98C / #35824C / #2D7A45 / #EBF7EE, 월세 #B48CF0 / #8454CC / #6B3FB8 / #F4EEFD (매매는 세트 1과 동일) */
+  /* 세트 3 (블루 · 세이지 · 더스티 릴락): 전세 #8DBBA0 / #4F7A65 / #44705B / #EAF2EE, 월세 #A99BD6 / #7468B0 / #65599E / #EFEDF8 (매매는 세트 1과 동일) */
+  --shadow-sel: rgba(31,32,34,.25);
+  /* 모서리: 큰 카드·패널 20 / 내부 그룹·행 12 / KPI 16 / 버튼·입력·세그먼트 알약 / 글리프·아이콘 칩 8 / 지도 라벨 6 */
+  --r-card: 20px; --r-group: 12px; --r-kpi: 16px; --r-control: 999px; --r-chip: 8px; --r-label: 6px;
 }
 /* 등기등기 디자인 가이드 적용 (2026-12-08) — 색·형태 토큰과 화면 보완. 다른 CSS 뒤에 불러옴. */
 :root {

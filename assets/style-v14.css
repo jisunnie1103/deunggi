@@ -1,12 +1,11 @@
 /* 등기등기 스타일 v1.4 — 샤넬 design/style-direction-v1.1~v1.4 적용 + 장식 제거(AI 느낌 완화).
    기존 CSS 위에 덮어쓰는 마지막 레이어. 색은 팔레트(color-palette-v1.0)와 v1.1~1.4 표의 값만 사용. */
 :root {
-  --r-card: 6px; --r-ctl: 4px; --r-seg: 6px; --r-chip: 4px; --r-bar: 2px; --r-glyph: 2px; --r-label: 3px;
   --surface: var(--field); --surface-2: var(--field); --line-strong: var(--line-head);
   --shadow-float: none; --shadow-pin: none;
   --brand: var(--ink); --brand-ink: var(--ink); --brand-soft: var(--field); --brand-soft-line: var(--line);
   --accent-ink: var(--ink-2); --accent-soft: var(--field); --accent-soft-line: var(--line);
-  --blue: var(--ink); --bg: var(--canvas);
+  --blue: var(--accent-text); --bg: var(--canvas);
 }
 html, body, .workspace, .topbar, main { background: var(--canvas) !important; }
 body { font-size: 14px; line-height: 20px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
@@ -46,32 +45,34 @@ h1, #pageTitle { font-size: 20px !important; line-height: 28px !important; font-
 .quick-go { font-size: 14px !important; font-weight: 500 !important; color: var(--ink) !important; }
 .kpi { min-height: 0 !important; padding: 16px 20px !important; }
 .kpi-icon, .quick-label .ui-icon, .notice-icon, .nav-icon, .app-header nav a .ui-icon, .lag-icon, .kpi-arrow, .map-metrics button .ui-icon { display: none !important; }
-.kpi-pct { font-size: 12px !important; font-weight: 500 !important; border-radius: var(--r-glyph) !important; padding: 0 4px !important; margin-left: 6px !important; vertical-align: 0 !important; }
+.kpi-pct { font-size: 12px !important; font-weight: 500 !important; border-radius: var(--r-chip) !important; padding: 0 4px !important; margin-left: 6px !important; vertical-align: 0 !important; }
 .kpi-value:not(.green) .kpi-pct, .quick-card .kpi-pct, .status-bars .bar-row:nth-child(2) .kpi-pct { background: transparent !important; color: var(--up) !important; }
 .kpi-value.green .kpi-pct, .status-bars .bar-row:nth-child(1) .kpi-pct { background: transparent !important; color: var(--ink-2) !important; }
 body[data-deal] .kpi .kpi-pct, body[data-deal] .quick-card .kpi-pct { color: var(--ink-2) !important; }
 .kpi-value.green { color: var(--ink) !important; }
 .h-icon { display: none !important; }
 .kpi:nth-child(2), .quick-card:first-child { background: var(--card) !important; border-color: var(--kpi-line) !important; }
-.notice, .method-note { background: var(--field) !important; border: 0 !important; color: var(--ink-2) !important; font-size: 12px !important; line-height: 18px !important; border-radius: var(--r-card) !important; padding: 8px 12px !important; }
+.notice, .method-note { background: var(--field) !important; border: 0 !important; color: var(--ink-2) !important; font-size: 12px !important; line-height: 18px !important; border-radius: var(--r-group) !important; padding: 8px 12px !important; }
 
 /* ── 카드·반경 (카드 6 / 버튼·입력 4 / 세그먼트·검색 6) ── */
-.panel, .text-panel, .filters, .quick-card, .map-insights .insights-scroll > .map-analytics, .map-insights .insights-scroll > .panel,
-.map-insights .insights-scroll > .dashboard-facts .kpi, .map-insights .insights-scroll > .notice { border-radius: var(--r-card) !important; }
+.panel, .text-panel, .map-insights .insights-scroll > .map-analytics, .map-insights .insights-scroll > .panel,
+.map-insights .insights-scroll > .notice { border-radius: var(--r-group) !important; } .map-insights .insights-scroll > .dashboard-facts .kpi { border-radius: var(--r-kpi) !important; }
 .panel, .text-panel, .filters, .quick-card { background: var(--card) !important; border: 1px solid var(--line) !important; }
-.kpi { border: 1px solid var(--kpi-line) !important; background: var(--card) !important; border-radius: var(--r-card) !important; }
-.region-row, .map-title, .map-metrics, .map-search, .insights-toggle, .region-toggle, .map-key, .map-disclaimer, .coverage-chip { border-radius: var(--r-seg) !important; }
-.map-tools > button, .map-tools .zoom-group, .map-tools > button.tool-text { border-radius: var(--r-card) !important; box-shadow: none !important; }
+.kpi { border: 1px solid var(--kpi-line) !important; background: var(--card) !important; border-radius: var(--r-kpi) !important; }
+.region-row, .map-title, .insights-toggle, .region-toggle, .map-key, .map-disclaimer, .coverage-chip { border-radius: var(--r-group) !important; }
+.map-metrics, .map-search { border-radius: var(--r-control) !important; }
+.map-tools > button, .map-tools .zoom-group, .map-tools > button.tool-text { border-radius: var(--r-control) !important; box-shadow: none !important; }
 .filters select, .month-picker-button, .month-control, .month-field > .period-select, .toolbar input, .toolbar select, .sort-label select,
 .search-field input, .unit-toggle, .month-calendar button, .month-calendar-grid > button, .filter-heading button, #filterToggle,
-.pagination button.page-btn, .outline-link, .detail-link, .reset, .chip, .tabs, .tabs button, .badge, .beta, .help-button, .map-metrics button, .map-search > button { border-radius: var(--r-ctl) !important; }
-.map-search, .map-metrics { border-radius: var(--r-seg) !important; }
+.pagination button.page-btn, .outline-link, .detail-link, .reset, .chip, .tabs, .tabs button, .badge, .beta, .help-button, .map-metrics button, .map-search > button { border-radius: var(--r-control) !important; }
+.map-search, .map-metrics { border-radius: var(--r-control) !important; }
 .search-field input, .toolbar select { min-height: 40px !important; font-size: 16px !important; border: 1px solid var(--line-head) !important; }
 .search-field input:focus { box-shadow: none !important; border-color: var(--ink) !important; }
 .map-search input { font-size: 16px !important; font-weight: 400 !important; }
 .map-search { border: 1px solid var(--line-head) !important; background: var(--card) !important; }
 .map-search > button { background: var(--ink) !important; color: var(--on-ink) !important; width: 32px !important; height: 32px !important; font-size: 16px !important; }
 .filters { border-radius: var(--r-card) !important; }
+.quick-card { border-radius: var(--r-kpi) !important; }
 .filters label, .month-field > span, .filter-panel-title { font-size: 12px !important; color: var(--ink-3) !important; font-weight: 400 !important; }
 .filters select, .month-picker-button, .month-field > .period-select, .dashboard-view .filters select { font-size: 14px !important; font-weight: 400 !important; background: var(--card) !important; border: 1px solid var(--line-head) !important; min-height: 36px !important; }
 .filter-actions > span, .month-calendar-note { font-size: 12px !important; }
@@ -83,14 +84,14 @@ body[data-deal] .kpi .kpi-pct, body[data-deal] .quick-card .kpi-pct { color: var
 .quick-cta { background: var(--ink) !important; border-color: var(--ink) !important; }
 .quick-cta .quick-label { color: var(--on-ink) !important; opacity: .8; } .quick-cta .quick-go { color: var(--on-ink) !important; }
 .chip { font-size: 14px !important; font-weight: 500 !important; }
-.badge { font-size: 12px !important; font-weight: 500 !important; height: 20px !important; padding: 0 6px !important; border-radius: var(--r-glyph) !important; }
+.badge { font-size: 12px !important; font-weight: 500 !important; height: 20px !important; padding: 0 6px !important; border-radius: var(--r-chip) !important; }
 .badge .ui-icon { display: none !important; }
-.beta { background: transparent !important; border: 1px solid var(--line-head) !important; color: var(--ink-3) !important; font-size: 12px !important; font-weight: 500 !important; padding: 0 4px !important; letter-spacing: 0 !important; border-radius: var(--r-glyph) !important; }
+.beta { background: transparent !important; border: 1px solid var(--line-head) !important; color: var(--ink-3) !important; font-size: 12px !important; font-weight: 500 !important; padding: 0 4px !important; letter-spacing: 0 !important; border-radius: var(--r-chip) !important; }
 .brand { font-size: 20px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
-.brand-icon { background: var(--ink) !important; border-radius: var(--r-ctl) !important; width: 28px !important; height: 28px !important; }
+.brand-icon { background: var(--ink) !important; border-radius: var(--r-chip) !important; width: 28px !important; height: 28px !important; }
 .brand-icon svg { width: 20px !important; height: 20px !important; }
 .data-live { font-size: 12px !important; color: var(--ink-3) !important; }
-.help-button { border-radius: var(--r-ctl) !important; width: 32px !important; height: 32px !important; }
+.help-button { border-radius: var(--r-control) !important; width: 32px !important; height: 32px !important; }
 
 /* ── 헤더: 한 줄 56px, 메뉴는 면 없음(텍스트 + 하단 바) ── */
 .app-header { min-height: 56px !important; height: 56px !important; padding: 0 24px !important; gap: 16px !important; background: var(--card) !important; border-bottom: 1px solid var(--line) !important; }
@@ -103,17 +104,17 @@ body[data-deal] .kpi .kpi-pct, body[data-deal] .quick-card .kpi-pct { color: var
 .app-header nav a[aria-current=page]::after, .app-header nav a[aria-current=page]:hover::after { transform: scaleX(1) !important; height: 3px !important; background: var(--ink) !important; }
 
 /* ── 거래 유형 세그먼트: 유일한 강한 채움 ── */
-.deal-switch { padding: 2px !important; gap: 2px !important; border-radius: var(--r-seg) !important; background: var(--field) !important; border: 0 !important; }
-.deal-switch a { min-width: 0 !important; padding: 5px 12px 5px 8px !important; border-radius: var(--r-chip) !important; font-size: 14px !important; font-weight: 500 !important; color: var(--ink-2) !important; display: inline-flex; align-items: center; gap: 6px; background: transparent; box-shadow: none !important; }
-.deal-switch a::before { content: attr(data-g); display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: var(--r-glyph); font-size: 12px; font-weight: 600; line-height: 1; color: var(--on-ink); }
-.deal-switch a[data-deal="trade"] { --g: var(--deal-trade); } .deal-switch a[data-deal="jeonse"] { --g: var(--deal-jeonse); } .deal-switch a[data-deal="wolse"] { --g: var(--deal-wolse); }
+.deal-switch { padding: 2px !important; gap: 2px !important; border-radius: var(--r-group) !important; background: var(--field) !important; border: 0 !important; }
+.deal-switch a { min-width: 0 !important; padding: 5px 12px 5px 8px !important; border-radius: var(--r-control) !important; font-size: 14px !important; font-weight: 500 !important; color: var(--ink-2) !important; display: inline-flex; align-items: center; gap: 6px; background: transparent; box-shadow: none !important; }
+.deal-switch a::before { content: attr(data-g); display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: var(--r-chip); font-size: 12px; font-weight: 600; line-height: 1; color: var(--on-ink); }
+.deal-switch a[data-deal="trade"] { --g: var(--deal-trade-fill); } .deal-switch a[data-deal="jeonse"] { --g: var(--deal-jeonse-fill); } .deal-switch a[data-deal="wolse"] { --g: var(--deal-wolse-fill); }
 .deal-switch a::before { background: var(--g); }
 .deal-switch a:hover { color: var(--ink) !important; background: transparent !important; }
 .deal-switch a[aria-current="page"] { color: var(--on-ink) !important; font-weight: 600 !important; box-shadow: none !important; }
 .deal-switch a[aria-current="page"]::before { background: var(--on-ink); color: var(--g); }
-.deal-switch a[data-deal="trade"][aria-current="page"] { background: var(--deal-trade) !important; }
-.deal-switch a[data-deal="jeonse"][aria-current="page"] { background: var(--deal-jeonse) !important; }
-.deal-switch a[data-deal="wolse"][aria-current="page"] { background: var(--deal-wolse) !important; }
+.deal-switch a[data-deal="trade"][aria-current="page"] { background: var(--deal-trade-fill) !important; }
+.deal-switch a[data-deal="jeonse"][aria-current="page"] { background: var(--deal-jeonse-fill) !important; }
+.deal-switch a[data-deal="wolse"][aria-current="page"] { background: var(--deal-wolse-fill) !important; }
 
 /* ── 2뎁스: 순위 패널/표/정렬 — 아주 약한 면 + 굵기 ── */
 .region-browser { background: var(--card) !important; border-color: var(--line) !important; }
@@ -121,7 +122,7 @@ body[data-deal] .kpi .kpi-pct, body[data-deal] .quick-card .kpi-pct { color: var
 .region-browser-summary span, .region-browser-summary p, .region-list-heading, .region-browser-foot { font-size: 12px !important; color: var(--ink-3) !important; }
 .region-browser-summary strong { font-size: 24px !important; line-height: 32px !important; font-weight: 600 !important; }
 .region-browser-summary strong small { font-size: 12px !important; font-weight: 400 !important; color: var(--ink-3) !important; }
-.region-row { border-radius: var(--r-seg) !important; color: var(--ink-2); }
+.region-row { border-radius: var(--r-group) !important; color: var(--ink-2); }
 .region-row strong { font-size: 14px !important; font-weight: 500 !important; }
 .region-row small { font-size: 12px !important; color: var(--ink-3) !important; }
 .region-row-count { font-size: 14px !important; font-weight: 500 !important; font-variant-numeric: tabular-nums; text-align: right; }
@@ -131,17 +132,17 @@ body[data-deal] .kpi .kpi-pct, body[data-deal] .quick-card .kpi-pct { color: var
 .region-row.is-selected, .region-row[aria-pressed=true] { background: var(--field) !important; box-shadow: none !important; }
 .region-row.is-selected strong, .region-row[aria-pressed=true] strong { font-weight: 600 !important; color: var(--ink) !important; }
 .rank-sort { background: transparent !important; padding: 0 !important; gap: 2px !important; }
-.rank-sort button { font-size: 12px !important; font-weight: 500 !important; color: var(--ink-3) !important; border-radius: var(--r-ctl) !important; padding: 4px 8px !important; background: transparent !important; box-shadow: none !important; }
+.rank-sort button { font-size: 12px !important; font-weight: 500 !important; color: var(--ink-3) !important; border-radius: var(--r-control) !important; padding: 4px 8px !important; background: transparent !important; box-shadow: none !important; }
 .rank-sort button:hover { color: var(--ink) !important; background: var(--hover-field) !important; }
 .rank-sort button[aria-pressed="true"] { background: var(--field) !important; color: var(--ink) !important; font-weight: 600 !important; box-shadow: none !important; }
 .rank-back { font-size: 12px !important; color: var(--ink-3) !important; }
 .tabs { background: var(--field) !important; border: 0 !important; padding: 2px !important; }
 .tabs button { font-size: 12px !important; min-height: 28px !important; padding: 4px 10px !important; color: var(--ink-3) !important; font-weight: 500 !important; }
 .tabs button[aria-pressed=true] { background: var(--card) !important; color: var(--ink) !important; font-weight: 600 !important; border: 1px solid var(--line) !important; }
-.bar-track { background: var(--field) !important; height: 6px !important; border-radius: var(--r-bar) !important; }
-.bar-track i { background: var(--accent) !important; border-radius: var(--r-bar) !important; }
-.lag-track { border-radius: var(--r-bar) !important; height: 8px !important; }
-.lag-month em { border-radius: var(--r-glyph) !important; }
+.bar-track { background: var(--field) !important; height: 6px !important; border-radius: var(--r-control) !important; }
+.bar-track i { background: var(--accent) !important; border-radius: var(--r-control) !important; }
+.lag-track { border-radius: var(--r-control) !important; height: 8px !important; }
+.lag-month em { border-radius: var(--r-chip) !important; }
 .bar-row, .bar-row b, .area-inline .bar-row, .area-inline .bar-row b { font-size: 14px !important; font-weight: 400 !important; color: var(--ink-2) !important; }
 .bar-row b { color: var(--ink) !important; text-align: right; font-weight: 500 !important; }
 
@@ -187,7 +188,7 @@ tbody tr:hover td { background: var(--hover-field) !important; }
 .map-message { font-size: 12px !important; }
 .metric-bubble { background: var(--card) !important; border: 1px solid var(--ink-3) !important; color: var(--ink) !important; border-radius: var(--r-label) !important; width: auto !important; min-width: 40px; height: 24px !important; padding: 0 6px !important; }
 .metric-bubble span { font-size: 12px !important; font-weight: 600 !important; }
-.metric-bubble b { font-size: 12px !important; background: var(--card) !important; border-radius: var(--r-glyph) !important; font-weight: 400 !important; }
+.metric-bubble b { font-size: 12px !important; background: var(--card) !important; border-radius: var(--r-chip) !important; font-weight: 400 !important; }
 .metric-bubble.is-small, .metric-bubble.is-zero { border-color: var(--out-line) !important; color: var(--faded) !important; }
 .metric-bubble.is-dot { width: 12px !important; min-width: 0; height: 12px !important; padding: 0 !important; border-radius: 6px !important; background: var(--ink-2) !important; border: 1px solid var(--card) !important; }
 .metric-bubble:hover, .metric-bubble:focus-visible { transform: none !important; border-color: var(--ink) !important; }
@@ -207,7 +208,7 @@ tbody tr:hover td { background: var(--hover-field) !important; }
 .month-calendar button.has-data::after, .month-calendar-note i { background: var(--ink-2) !important; }
 .chart-grid { stroke: var(--line) !important; }
 .trend-line { stroke: var(--accent) !important; } .chart-point { stroke: var(--accent) !important; fill: var(--card) !important; }
-.status-stack { background: var(--field) !important; border-radius: var(--r-bar) !important; }
+.status-stack { background: var(--field) !important; border-radius: var(--r-control) !important; }
 .status-stack span { border-radius: 0 !important; }
 .status-bars .bar-row:nth-child(1) .bar-track i, .lag-track i.reg { background: var(--accent) !important; }
 .status-bars .bar-row:nth-child(2) .bar-track i, .lag-track i.cancel { background: var(--up) !important; }
@@ -215,30 +216,35 @@ tbody tr:hover td { background: var(--hover-field) !important; }
 .empty, .map-message { font-size: 14px; }
 
 /* ── 지도 가격 라벨 (A안) ── */
-.price-pin { --pin: var(--deal-trade); display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 6px 0 3px; white-space: nowrap; background: var(--card); color: var(--ink); border: 1px solid var(--pin); border-radius: var(--r-label); font: inherit; font-size: 12px; font-weight: 500; line-height: 18px; letter-spacing: 0; cursor: pointer; box-shadow: none; font-variant-numeric: tabular-nums; }
-body[data-deal="jeonse"] .price-pin, body[data-deal="jeonse"] .map-legend { --pin: var(--deal-jeonse); }
-body[data-deal="wolse"] .price-pin, body[data-deal="wolse"] .map-legend { --pin: var(--deal-wolse); }
-.pin-glyph { display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: var(--r-glyph); background: var(--pin, var(--deal-trade)); color: var(--on-ink); font-style: normal; font-size: 12px; font-weight: 600; line-height: 1; }
+.price-pin, .map-legend { --pin: var(--deal-trade); --pin-fill: var(--deal-trade-fill); --pin-text: var(--deal-trade-text); }
+body[data-deal="jeonse"] .price-pin, body[data-deal="jeonse"] .map-legend { --pin: var(--deal-jeonse); --pin-fill: var(--deal-jeonse-fill); --pin-text: var(--deal-jeonse-text); }
+body[data-deal="wolse"] .price-pin, body[data-deal="wolse"] .map-legend { --pin: var(--deal-wolse); --pin-fill: var(--deal-wolse-fill); --pin-text: var(--deal-wolse-text); }
+.price-pin { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 6px 0 3px; white-space: nowrap; background: var(--card); color: var(--ink); border: 1px solid var(--pin); border-radius: var(--r-label); font: inherit; font-size: 12px; font-weight: 500; line-height: 18px; letter-spacing: 0; cursor: pointer; box-shadow: none; font-variant-numeric: tabular-nums; }
+.pin-glyph { display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: var(--r-chip); background: var(--pin-fill, var(--deal-trade-fill)); color: var(--on-ink); font-style: normal; font-size: 12px; font-weight: 600; line-height: 1; }
 .price-pin .pin-name { max-width: 88px; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
 .price-pin .pin-area { color: var(--ink-2); }
-.price-pin .pin-price { font-size: 12px; font-weight: 600; color: var(--pin); }
-.price-pin.is-selected, .price-pin:hover, .price-pin:focus-visible { background: var(--pin); border-color: var(--pin); box-shadow: 0 1px 2px var(--shadow-sel); }
+.price-pin .pin-price { font-size: 12px; font-weight: 600; color: var(--pin-text); }
+.price-pin.is-selected, .price-pin:hover, .price-pin:focus-visible { background: var(--pin-fill); border-color: var(--pin-fill); box-shadow: 0 1px 2px var(--shadow-sel); }
 .price-pin.is-selected .pin-name, .price-pin.is-selected .pin-area, .price-pin.is-selected .pin-price,
 .price-pin:hover .pin-name, .price-pin:hover .pin-area, .price-pin:hover .pin-price, .price-pin:focus-visible .pin-name, .price-pin:focus-visible .pin-price, .price-pin:focus-visible .pin-area { color: var(--on-ink); }
-.price-pin.is-selected .pin-glyph, .price-pin:hover .pin-glyph, .price-pin:focus-visible .pin-glyph { background: var(--on-ink); color: var(--pin); }
-.price-pin:focus-visible { outline: 2px solid var(--focus) !important; outline-offset: 1px !important; }
+.price-pin.is-selected .pin-glyph, .price-pin:hover .pin-glyph, .price-pin:focus-visible .pin-glyph { background: var(--on-ink); color: var(--pin-fill); }
+.price-pin:focus-visible { outline: 2px solid var(--focus) !important; outline-offset: 2px !important; }
 .price-pin.is-stale { border-color: var(--out-line); }
 .price-pin.is-stale .pin-glyph { background: var(--out-line); }
 .price-pin.is-stale .pin-name, .price-pin.is-stale .pin-area, .price-pin.is-stale .pin-price { color: var(--faded); }
+.price-pin.is-stale.is-selected, .price-pin.is-stale:hover, .price-pin.is-stale:focus-visible { background: var(--pin-fill); border-color: var(--pin-fill); }
+.price-pin.is-stale.is-selected .pin-name, .price-pin.is-stale.is-selected .pin-area, .price-pin.is-stale.is-selected .pin-price,
+.price-pin.is-stale:hover .pin-name, .price-pin.is-stale:hover .pin-price, .price-pin.is-stale:focus-visible .pin-name, .price-pin.is-stale:focus-visible .pin-price { color: var(--on-ink); }
+.price-pin.is-stale.is-selected .pin-glyph, .price-pin.is-stale:hover .pin-glyph, .price-pin.is-stale:focus-visible .pin-glyph { background: var(--on-ink); color: var(--pin-fill); }
 .pins-compact .price-pin .pin-area { display: none; }
 .pins-compact .price-pin .pin-name { max-width: 64px; }
 
 /* 범례 박스 (지도 좌하단) */
-.map-legend { --pin: var(--deal-trade); position: absolute; z-index: 460; left: 16px; bottom: 148px; display: grid; gap: 4px; padding: 8px 10px; background: var(--card); border: 1px solid var(--line-head); border-radius: var(--r-card); font-size: 12px; line-height: 18px; color: var(--ink-2); }
+.map-legend { border-radius: var(--r-group) !important; position: absolute; z-index: 460; left: 16px; bottom: 148px; display: grid; gap: 4px; padding: 8px 10px; background: var(--card); border: 1px solid var(--line-head); border-radius: var(--r-card); font-size: 12px; line-height: 18px; color: var(--ink-2); }
 .map-legend b { font-weight: 600; color: var(--ink); }
 .map-legend span { display: flex; align-items: center; gap: 6px; }
-.map-legend .pin-glyph.g-trade { background: var(--deal-trade); } .map-legend .pin-glyph.g-jeonse { background: var(--deal-jeonse); } .map-legend .pin-glyph.g-wolse { background: var(--deal-wolse); }
-.map-legend .lg-box { width: 18px; height: 12px; border-radius: var(--r-label); background: var(--pin); border: 1px solid var(--pin); }
+.map-legend .pin-glyph.g-trade { background: var(--deal-trade-fill); } .map-legend .pin-glyph.g-jeonse { background: var(--deal-jeonse-fill); } .map-legend .pin-glyph.g-wolse { background: var(--deal-wolse-fill); }
+.map-legend .lg-box { width: 18px; height: 12px; border-radius: var(--r-label); background: var(--pin-fill); border: 1px solid var(--pin-fill); }
 .map-legend .lg-box.is-none { background: var(--card); border-color: var(--out-line); }
 @media (max-width: 760px) { .map-legend { display: none; } }
 
@@ -249,7 +255,59 @@ body[data-deal="wolse"] .price-pin, body[data-deal="wolse"] .map-legend { --pin:
   .app-header nav a[aria-current=page] { background: var(--ink) !important; color: var(--on-ink) !important; }
   .deal-switch a { padding: 4px 8px 4px 6px !important; }
 }
-.price-pin.is-stale.is-selected, .price-pin.is-stale:hover, .price-pin.is-stale:focus-visible { background: var(--pin); border-color: var(--pin); }
-.price-pin.is-stale.is-selected .pin-name, .price-pin.is-stale.is-selected .pin-area, .price-pin.is-stale.is-selected .pin-price,
-.price-pin.is-stale:hover .pin-name, .price-pin.is-stale:hover .pin-price, .price-pin.is-stale:focus-visible .pin-name, .price-pin.is-stale:focus-visible .pin-price { color: var(--on-ink); }
-.price-pin.is-stale.is-selected .pin-glyph, .price-pin.is-stale:hover .pin-glyph, .price-pin.is-stale:focus-visible .pin-glyph { background: var(--on-ink); color: var(--pin); }
+
+/* ── 시장 통계 ── */
+.kpi-delta { font-size: 12px; font-weight: 500; margin-left: 6px; font-variant-numeric: tabular-nums; }
+.kpi-delta.up { color: var(--up); } .kpi-delta.down { color: var(--down); }
+.market-kpis .kpi { cursor: default; }
+.market-chart .legend-row { display: flex; gap: 16px; padding: 0 20px 4px; font-size: 12px; color: var(--ink-3); }
+.market-chart .legend-row i { display: inline-block; margin-right: 4px; }
+.market-chart .legend-row .lg-bar { width: 10px; height: 10px; background: var(--accent); border-radius: var(--r-control); }
+.market-chart .legend-row .lg-line { width: 14px; height: 2px; background: var(--ink-2); vertical-align: 3px; }
+.market-chart .mc-bar { fill: var(--accent); }
+.market-chart .mc-line { fill: none; stroke: var(--ink-2); stroke-width: 2; }
+.market-chart .mc-pt { fill: var(--card); stroke: var(--ink-2); stroke-width: 1.5; }
+.market-chart .chart-tick { font-size: 12px; fill: var(--ink-3); }
+.market-note { margin: 0; padding: 0 20px 16px; font-size: 12px; line-height: 18px; color: var(--ink-3); }
+.market-table th button { background: transparent; color: inherit; font: inherit; font-weight: 500; padding: 0; cursor: pointer; }
+.market-table th button:hover { color: var(--ink); }
+.market-table th[aria-sort="ascending"] button, .market-table th[aria-sort="descending"] button { color: var(--ink); font-weight: 600; }
+.market-table th[aria-sort="ascending"] button::after { content: " ▲"; font-size: 10px; }
+.market-table th[aria-sort="descending"] button::after { content: " ▼"; font-size: 10px; }
+.market-table td.num, .market-table th.num { text-align: right; }
+.market-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+@media (max-width: 900px) { .market-split { grid-template-columns: 1fr; } }
+.market-kpis { margin-bottom: 16px; }
+
+/* ── 참고 레퍼런스(체크인 카드)의 깔끔함: 선보다 면, 거의 흑백, 크기와 굵기로 위계 ── */
+.panel, .kpi, .quick-card, .filters, .text-panel { border-color: var(--kpi-line) !important; }
+table td, .pagination, .insights-head, .map-insights table.trade-table tr, table.trade-table tr { border-color: var(--kpi-line) !important; }
+.kpi-label, .filters label, .month-field > span, table th, .region-list-heading, .region-browser-summary span, .quick-label { letter-spacing: .02em !important; color: var(--ink-3) !important; }
+.outline-link, .detail-link, .pagination button.page-btn, .chip, .rank-crumb button:not([aria-current]) { background: var(--field) !important; color: var(--ink) !important; border: 0 !important; }
+.outline-link:hover, .detail-link:hover, .pagination button.page-btn:not(:disabled):hover, .chip:hover { background: var(--line) !important; border: 0 !important; }
+.pagination button.page-btn:disabled { background: var(--field) !important; color: var(--faded) !important; }
+.reset, .filter-actions .reset, .map-search > button { background: var(--ink) !important; color: var(--on-ink) !important; }
+.region-list { display: grid !important; gap: 6px !important; padding: 4px 16px 16px !important; align-content: start; }
+.region-row { display: grid !important; grid-template-columns: 24px minmax(0, 1fr) auto auto; align-items: center; gap: 12px !important; padding: 10px 12px !important; margin: 0 !important; border: 0 !important; background: var(--field) !important; border-radius: var(--r-group) !important; text-align: left; }
+.region-row:hover { background: var(--line) !important; }
+.region-row.is-selected, .region-row[aria-pressed=true] { background: var(--accent-tint) !important; }
+.region-rank { display: inline-grid !important; place-items: center; width: 24px; height: 24px; border-radius: var(--r-control); background: var(--ink); color: var(--on-ink) !important; font-size: 12px !important; font-weight: 600; line-height: 1; padding: 0 !important; }
+.region-row-text strong { display: block; font-size: 14px !important; font-weight: 500 !important; color: var(--ink) !important; }
+.region-row-text small { display: block; font-size: 12px !important; font-weight: 400 !important; color: var(--ink-3) !important; }
+.region-row-arrow { display: none !important; }
+.region-row-count { font-size: 14px !important; font-weight: 600 !important; color: var(--ink) !important; }
+.region-browser-summary { padding: 8px 20px 12px !important; border: 0 !important; }
+.region-browser-head { border: 0 !important; }
+.region-list-heading { border: 0 !important; padding: 8px 20px 4px !important; }
+
+.month-calendar button, .month-calendar-grid > button, .month-calendar-head > button { border-radius: var(--r-chip) !important; }
+.badge, .beta, .kpi-pct, .lag-month em { border-radius: var(--r-chip) !important; }
+.deal-switch a::before { border-radius: var(--r-chip) !important; }
+.map-insights .insights-scroll > .map-analytics, .map-insights .insights-scroll > .panel { border-radius: var(--r-card) !important; }
+.bar-track, .bar-track i, .lag-track, .status-stack { border-radius: var(--r-control) !important; }
+.tabs, .tabs button { border-radius: var(--r-control) !important; }
+.rank-provinces .outline-link, .rank-crumb button, .rank-crumb b { border-radius: var(--r-control) !important; }
+.search-field input, .toolbar select, .filters select, .month-picker-button, .month-field > .period-select { border-radius: var(--r-control) !important; padding-left: 14px !important; }
+.unit-toggle { border-radius: var(--r-control) !important; }
+.market-chart .trend-chart { width: 100%; height: 240px; }
+.kpi-value .kpi-delta { font-size: 24px; line-height: 32px; font-weight: 600; margin: 0; }
