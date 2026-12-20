@@ -432,3 +432,11 @@ html body .cmp-bar .tabs button[aria-pressed=false] { background: transparent !i
 html body .unit-toggle { background: var(--ink) !important; color: var(--on-ink) !important; border: 0 !important; font-weight: 600 !important; border-radius: 999px !important; height: 26px !important; padding: 0 10px !important; }
 html body .unit-toggle:hover { background: var(--ink-2) !important; }
 html body .unit-toggle .ui-icon { stroke: currentColor; }
+
+/* GNB 거래유형 세그먼트: 글리프 칩 없이 텍스트만 (콘텐츠 영역의 글리프는 유지) */
+html body .app-header .deal-switch a::before { content: none !important; display: none !important; }
+html body .app-header .deal-switch { gap: 0 !important; padding: 3px !important; }
+html body .app-header .deal-switch a { padding: 6px 16px !important; gap: 0 !important; color: var(--ink-3) !important; font-weight: 500 !important; }
+html body .app-header .deal-switch a:hover { color: var(--ink) !important; }
+html body .app-header .deal-switch a[aria-current="page"] { color: var(--on-ink) !important; font-weight: 600 !important; }
+@media (max-width: 760px) { html body .app-header .deal-switch a { padding: 5px 12px !important; } }
