@@ -629,3 +629,45 @@ html body label.has-unit-toggle .unit-toggle { top: -2px !important; right: 17px
 @media (min-width: 761px) and (max-width: 1180px) {
   html body .rank-table:has(th.num:nth-child(6)) th.num, html body .rank-table:has(th.num:nth-child(6)) td.num { width: 140px; }
 }
+
+/* v42: 지도 마커 대비 강화 — 진한 거래유형 fill + 흰 글씨 + 약한 그림자(--shadow-pin), 꼬리 포함 (v35 동 라벨과 같은 시각 언어) */
+.metric-bubble { --pin-fill: var(--deal-trade-fill); }
+body[data-deal="jeonse"] .metric-bubble { --pin-fill: var(--deal-jeonse-fill); }
+body[data-deal="wolse"] .metric-bubble { --pin-fill: var(--deal-wolse-fill); }
+body:not([data-deal="jeonse"]):not([data-deal="wolse"]) .metric-bubble.m-cancel { --pin-fill: var(--tag-red-fg); }
+html body .metric-bubble { position: relative; display: inline-flex !important; align-items: center; gap: 6px; width: auto !important; min-width: 0 !important; height: auto !important; min-height: 28px; padding: 5px 11px !important; background: var(--pin-fill) !important; color: var(--on-ink) !important; border: 0 !important; border-radius: var(--r-group) !important; box-shadow: var(--shadow-pin) !important; font: inherit; font-size: 13px; line-height: 18px; white-space: nowrap; cursor: pointer; transform: translateY(-6px) !important; font-variant-numeric: tabular-nums; }
+html body .metric-bubble::before { display: none !important; }
+html body .metric-bubble::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; margin-left: -4px; background: var(--pin-fill); transform: rotate(45deg); border-bottom-right-radius: 2px; }
+html body .metric-bubble b { position: static !important; transform: none !important; padding: 0 !important; background: none !important; color: inherit !important; font-size: 13px !important; font-weight: 500 !important; opacity: .94; }
+html body .metric-bubble span { font-size: 13px !important; font-weight: 600 !important; color: inherit !important; }
+html body .metric-bubble.size-2 { min-height: 34px; padding: 7px 14px !important; }
+html body .metric-bubble.size-2 b, html body .metric-bubble.size-2 span { font-size: 15px !important; }
+html body .metric-bubble:hover, html body .metric-bubble:focus-visible { filter: brightness(1.12); transform: translateY(-6px) !important; z-index: 5; border: 0 !important; }
+html body .metric-bubble:focus-visible { outline: 2px solid var(--focus) !important; outline-offset: 2px !important; }
+.bubbles-compact .metric-bubble .mb-name { display: none; }
+/* 0건 지역: 채우지 않고 회색 outline, 그림자·꼬리 없음 */
+html body .metric-bubble.is-zero { background: var(--card) !important; color: var(--faded) !important; border: 1px solid var(--out-line) !important; box-shadow: none !important; }
+html body .metric-bubble.is-zero::after { display: none; }
+/* 점 보기 */
+html body .metric-bubble.is-dot { width: 14px !important; height: 14px !important; min-height: 0; padding: 0 !important; border: 2px solid var(--card) !important; border-radius: 50% !important; transform: none !important; }
+html body .metric-bubble.is-dot::after { display: none; }
+html body .metric-bubble.is-dot.is-zero { background: var(--out-line) !important; }
+/* 클러스터(여러 구가 합쳐진 버블) */
+.metric-cluster { box-sizing: border-box; }
+/* 단지 가격 라벨: 기간 내 거래가 있는 라벨은 진한 fill + 흰 글씨, 선택·hover 는 검정 fill (stale 은 흰 outline 유지) */
+html body .price-pin.is-recent { background: var(--pin-fill); border-color: var(--pin-fill); color: var(--on-ink); }
+html body .price-pin.is-recent::after { background: var(--pin-fill); border-color: var(--pin-fill); }
+html body .price-pin.is-recent .pin-name, html body .price-pin.is-recent .pin-price { color: var(--on-ink); }
+html body .price-pin.is-recent .pin-area, html body .price-pin.is-recent .pin-sep { color: var(--on-ink); opacity: .86; }
+html body .price-pin.is-recent .pin-glyph { background: var(--on-ink); color: var(--pin-fill); }
+html body .price-pin.is-selected, html body .price-pin:hover, html body .price-pin:focus-visible,
+html body .price-pin.is-stale.is-selected, html body .price-pin.is-stale:hover, html body .price-pin.is-stale:focus-visible { background: var(--ink); border-color: var(--ink); }
+html body .price-pin.is-selected::after, html body .price-pin:hover::after, html body .price-pin:focus-visible::after,
+html body .price-pin.is-stale.is-selected::after, html body .price-pin.is-stale:hover::after, html body .price-pin.is-stale:focus-visible::after { background: var(--ink); border-color: var(--ink); }
+html body .price-pin.is-selected .pin-name, html body .price-pin.is-selected .pin-area, html body .price-pin.is-selected .pin-sep, html body .price-pin.is-selected .pin-price,
+html body .price-pin:hover .pin-name, html body .price-pin:hover .pin-area, html body .price-pin:hover .pin-sep, html body .price-pin:hover .pin-price { color: var(--on-ink); }
+html body .price-pin.is-selected .pin-glyph, html body .price-pin:hover .pin-glyph, html body .price-pin:focus-visible .pin-glyph { background: var(--on-ink); color: var(--ink); }
+/* 범례 */
+.map-legend .lg-box { background: var(--pin-fill); border-color: var(--pin-fill); }
+.map-legend .lg-box.is-selected { background: var(--ink); border-color: var(--ink); }
+.map-legend .lg-box.is-none { background: var(--card); border-color: var(--out-line); }
