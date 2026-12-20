@@ -468,3 +468,19 @@ html body #filterToggle, html body .region-toggle, html body .insights-toggle { 
   html body .detail-view .table-wrap th:last-child, html body .detail-view .table-wrap td:last-child { padding-right: 28px !important; }
   html body .detail-view .toolbar { padding-inline: 28px; }
 }
+
+/* v31: 페이지 하단 footnote(안내문은 한 곳), 빈 상태 카드 정렬, '주요 지표' 헤더 간격 */
+.page-footnote { margin: 24px 0 8px; padding: 0 4px; font-size: 12px; line-height: 18px; color: var(--ink-3); background: none; }
+.page-footnote p { margin: 0; }
+.page-footnote details { margin-top: 6px; }
+.page-footnote summary { cursor: pointer; display: inline-block; color: var(--ink-3); text-decoration: underline; text-decoration-color: var(--line-head); text-underline-offset: 3px; }
+.page-footnote summary:hover { color: var(--ink); }
+.page-footnote ul { margin: 6px 0 0; padding-left: 16px; }
+.page-footnote li { margin: 2px 0; }
+html body .pick-region { padding: 24px 28px !important; text-align: left; }
+html body .pick-region h2 { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+html body .pick-region p { margin: 0 0 12px; font-size: 14px; }
+html body .pick-region .pick-region-list { margin: 0; padding: 0; justify-content: flex-start; }
+html body .cmp-bar { margin: 8px 0 10px; }
+html body .market-split .chart-body { padding-inline: 28px !important; }
+html body .market-split .pick-region { padding: 16px 0 24px !important; }
