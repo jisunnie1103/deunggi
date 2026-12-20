@@ -8,18 +8,19 @@
   --focus: #2F73C6;
   --up: #B94E38; --up-tint: #FBEEEA; --down: #2A6AB8; --down-tint: #EBF4FE;
   /* 거래유형: --deal-X 원색 면(막대·테두리·차트 선), -fill AA 면(흰 글자), -text 글자, -tint 배경 */
-  /* 세트 1 (확정): 블루 · 민트 · 라벤더 */
+  /* 세트 2 (확정): 블루 · 그린 · 퍼플 */
   --deal-trade: #61A6F6; --deal-trade-fill: #2F73C6; --deal-trade-text: #2A6AB8; --deal-trade-tint: #EBF4FE;
-  --deal-jeonse: #4FBFA8; --deal-jeonse-fill: #1F7A68; --deal-jeonse-text: #1F7A68; --deal-jeonse-tint: #E8F6F2;
-  --deal-wolse: #9B8CF0; --deal-wolse-fill: #6A5CD0; --deal-wolse-text: #5E50C4; --deal-wolse-tint: #F0EEFD;
+  --deal-jeonse: #78C98C; --deal-jeonse-fill: #35824C; --deal-jeonse-text: #2D7A45; --deal-jeonse-tint: #EBF7EE;
+  --deal-wolse: #B48CF0; --deal-wolse-fill: #8454CC; --deal-wolse-text: #6B3FB8; --deal-wolse-tint: #F4EEFD;
   --shadow-sel: rgba(31,32,34,.25);
   --shadow-pin: 0 1px 2px rgb(31 32 34 / .08), 0 2px 8px rgb(31 32 34 / .06);
   /* 태그(파스텔 알약): 배경/글자 쌍, 글자색은 배경 위 AA(4.5:1) 이상 */
   --tag-blue-bg: #E3EFFD; --tag-blue-fg: #1B5499;
-  --tag-green-bg: #DFF3E8; --tag-green-fg: #1A6A43;
+  --tag-green-bg: #DDF3F0; --tag-green-fg: #0F6B63; /* 청록 계열: 전세 그린과 구분 */
   --tag-red-bg: #FBE7E2; --tag-red-fg: #9A3623;
   --tag-yellow-bg: #FFF1CC; --tag-yellow-fg: #664500;
-  --delta-good: #1A6A43; --delta-warn: #B7791F; --delta-bad: var(--up);
+  /* 증감(주식식): 상승 빨강, 하락 파랑, 글자색은 틴트 배경 위 AA */
+  --stock-up-fg: #C92A2A; --stock-up-bg: #FDECEC; --stock-down-fg: #2563CF; --stock-down-bg: #E8F0FD;
   --tag-neutral-bg: #E8EAEC; --tag-neutral-fg: #3C3F43;
   /* 셀렉트 화살표(배경 이미지는 currentColor 불가 → ink-3 #5C5F63 직접 인코딩, 이 블록의 예외) */
   --chev-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%235C5F63' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E");

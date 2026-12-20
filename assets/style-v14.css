@@ -266,8 +266,6 @@ body[data-deal="wolse"] .price-pin, body[data-deal="wolse"] .map-legend { --pin:
 }
 
 /* ── 시장 통계 ── */
-.kpi-delta { font-size: 12px; font-weight: 500; margin-left: 6px; font-variant-numeric: tabular-nums; }
-.kpi-delta.up { color: var(--up); } .kpi-delta.down { color: var(--down); }
 .market-kpis .kpi { cursor: default; }
 .market-chart .legend-row { display: flex; gap: 16px; padding: 0 20px 4px; font-size: 12px; color: var(--ink-3); }
 .market-chart .legend-row i { display: inline-block; margin-right: 4px; }
@@ -317,8 +315,7 @@ table td, .pagination, .insights-head, .map-insights table.trade-table tr, table
 .search-field input, .toolbar select, .filters select, .month-picker-button, .month-field > .period-select { border-radius: var(--r-control) !important; }
 .unit-toggle { border-radius: var(--r-control) !important; }
 .market-chart .trend-chart { width: 100%; height: 240px; }
-.kpi-value .kpi-delta { font-size: 24px; line-height: 32px; font-weight: 600; margin: 0; }
-
+.kpi-value 
 /* 구·시도 클러스터(metric-bubble): 흰 알약 + --kpi-line, 후광·그림자 없음, 유형색은 작은 점 */
 .metric-bubble { border: 1px solid var(--kpi-line) !important; border-radius: var(--r-control) !important; padding: 0 10px 0 8px !important; display: inline-flex !important; align-items: center; gap: 6px; box-shadow: none !important; background: var(--card) !important; color: var(--ink) !important; }
 .metric-bubble::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--deal-trade); flex: none; }
@@ -363,10 +360,15 @@ html body .filters select, html body .dashboard-view .filters select, html body 
 .cmp-note { font-size: 13px; color: var(--ink-3); }
 .market-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .market-kpis .kpi { padding: 20px; background: var(--card); border: 0 !important; }
-.kpi-trend { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; font-size: 14px; font-weight: 400; line-height: 20px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; vertical-align: 3px; }
-.trend-ico { flex: none; color: var(--ink-3); }
-.trend-ico.is-good { color: var(--delta-good); } .trend-ico.is-warn { color: var(--delta-warn); } .trend-ico.is-bad { color: var(--delta-bad); }
-.trend-sfx { margin-left: 2px; }
+.kpi-trend { display: inline-flex; align-items: center; gap: 8px; margin-left: 10px; font-size: 14px; font-weight: 600; line-height: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; vertical-align: 3px; }
+.delta-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--field); color: var(--ink-3); }
+.delta-pill.is-up { background: var(--stock-up-bg); color: var(--stock-up-fg); }
+.delta-pill.is-down { background: var(--stock-down-bg); color: var(--stock-down-fg); }
+.delta-pill svg { flex: none; }
+.delta-pill .flat-dash { font-weight: 500; }
+@keyframes pill-pop { 0% { opacity: .2; transform: scale(.88); } 100% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: no-preference) { .delta-pill.pop { animation: pill-pop 200ms ease-out; } }
+.trend-sfx { font-weight: 400; color: var(--ink-3); }
 @media (max-width: 1199px) { .market-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .market-kpis { grid-template-columns: minmax(0, 1fr); } }
 .market-trends { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
@@ -416,3 +418,17 @@ th[aria-sort="ascending"] .th-sort, th[aria-sort="descending"] .th-sort { color:
 html body .outline-link.is-primary, html body .detail-link.is-primary { background: var(--ink) !important; color: var(--on-ink) !important; border: 0 !important; border-radius: 999px !important; font-weight: 600 !important; }
 html body .outline-link.is-primary span, html body .detail-link.is-primary span { color: var(--on-ink) !important; }
 html body .outline-link.is-primary:hover, html body .detail-link.is-primary:hover, html body .outline-link.is-primary:focus-visible { background: var(--ink-2) !important; color: var(--on-ink) !important; }
+
+/* 헤더: 거래유형 세그먼트는 로고 옆, ⓘ(참고 자료)와 공공데이터 표시는 맨 오른쪽 */
+.app-header > .deal-switch { flex: none; }
+.app-header .header-tools { margin-left: auto; flex: none; gap: 12px; }
+html body .app-header > nav { flex: 1 1 auto; }
+@media (min-width: 761px) { html body .app-header > .brand { order: 0; } html body .app-header > .deal-switch { order: 1; } html body .app-header > nav { order: 2; flex-basis: auto !important; } html body .app-header > .header-tools { order: 3; } }
+
+/* 비교 기간 세그먼트: 활성은 검정 알약 */
+html body .cmp-bar .tabs button[aria-pressed=true] { background: var(--ink) !important; color: var(--on-ink) !important; font-weight: 600 !important; box-shadow: none !important; }
+html body .cmp-bar .tabs button[aria-pressed=false] { background: transparent !important; color: var(--ink-3) !important; }
+/* 면적 단위 토글(↻ ㎡/평): 검정 알약 */
+html body .unit-toggle { background: var(--ink) !important; color: var(--on-ink) !important; border: 0 !important; font-weight: 600 !important; border-radius: 999px !important; height: 26px !important; padding: 0 10px !important; }
+html body .unit-toggle:hover { background: var(--ink-2) !important; }
+html body .unit-toggle .ui-icon { stroke: currentColor; }
