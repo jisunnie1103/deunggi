@@ -209,8 +209,8 @@ tbody tr:hover td { background: var(--hover-field) !important; }
 .trend-line { stroke: var(--accent) !important; } .chart-point { stroke: var(--accent) !important; fill: var(--card) !important; }
 .status-stack { background: var(--field) !important; border-radius: var(--r-control) !important; }
 .status-stack span { border-radius: 0 !important; }
-.status-bars .bar-row:nth-child(1) .bar-track i, .lag-track i.reg { background: var(--accent) !important; }
-.status-bars .bar-row:nth-child(2) .bar-track i, .lag-track i.cancel { background: var(--up) !important; }
+.status-bars .bar-row:nth-child(1) .bar-track i, .lag-track i.reg { background: var(--status-registered) !important; }
+.status-bars .bar-row:nth-child(2) .bar-track i, .lag-track i.cancel { background: var(--status-cancelled) !important; }
 #footer, .dashboard-view > footer { font-size: 12px !important; color: var(--ink-3) !important; border-top: 1px solid var(--line) !important; background: transparent !important; }
 .empty, .map-message { font-size: 14px; }
 
@@ -489,3 +489,9 @@ html body .market-split .pick-region { padding: 16px 0 24px !important; }
 html body .bar-track i { background: var(--deal-trade) !important; }
 html body[data-deal="jeonse"] .bar-track i { background: var(--deal-jeonse) !important; }
 html body[data-deal="wolse"] .bar-track i { background: var(--deal-wolse) !important; }
+
+/* 등기·계약해제 상태색: 막대와 범례가 같은 토큰 (등기 확인=청록, 계약해제=적색, 등기 전·미제공=노랑) */
+html body .lag-track i.pend, html body .status-bars .bar-row:nth-child(3) .bar-track i { background: var(--status-pending) !important; }
+.lag-foot .dot.reg { background: var(--status-registered) !important; }
+.lag-foot .dot.cancel { background: var(--status-cancelled) !important; }
+.lag-foot .dot.pend { background: var(--status-pending) !important; margin-left: 8px; }

@@ -21,6 +21,7 @@
   --tag-yellow-bg: #FFF1CC; --tag-yellow-fg: #664500;
   /* 증감(주식식): 상승 빨강, 하락 파랑, 글자색은 틴트 배경 위 AA */
   --stock-up-fg: #C92A2A; --stock-up-bg: #FDECEC; --stock-down-fg: #2563CF; --stock-down-bg: #E8F0FD;
+  --tag-yellow-mid: #E3B02B;
   --tag-neutral-bg: #E8EAEC; --tag-neutral-fg: #3C3F43;
   /* 셀렉트 화살표(배경 이미지는 currentColor 불가 → ink-3 #5C5F63 직접 인코딩, 이 블록의 예외) */
   --chev-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%235C5F63' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E");
@@ -32,7 +33,7 @@
   --surface: var(--field); --surface-2: var(--field); --line-strong: var(--line-head);
   --brand: var(--ink); --brand-ink: var(--ink); --brand-soft: var(--field); --on-brand: var(--on-ink);
   --accent-ink: var(--ink-2); --accent-soft: var(--field);
-  --status-registered: var(--ink-2); --status-pending: var(--faded); --status-cancelled: var(--up);
+  --status-registered: var(--tag-green-fg); --status-pending: var(--tag-yellow-mid); --status-cancelled: var(--tag-red-fg);
   --shadow-float: none;
   --blue: var(--brand); --blue-soft: var(--brand-soft); --muted: var(--ink-3); --bg: var(--canvas); --green: var(--status-registered);
   color: var(--ink); background: var(--canvas);
