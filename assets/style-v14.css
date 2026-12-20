@@ -447,3 +447,4 @@ html body .cmp-bar { display: flex; align-items: center; justify-content: space-
 .cmp-title h2 { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink); }
 .cmp-meta { font-size: 13px; color: var(--ink-3); }
 @media (max-width: 767px) { html body .cmp-bar { align-items: flex-start; flex-direction: column; } }
+html body .market-table tbody tr:hover td { background: var(--hover-field) !important; }
