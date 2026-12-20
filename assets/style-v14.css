@@ -391,5 +391,18 @@ body[data-deal="wolse"] .trend-card { --series: var(--deal-wolse-fill); }
 .trend-legend { display: flex; justify-content: center; gap: 16px; margin-top: 8px; font-size: 12px; color: var(--ink-3); }
 .trend-legend .lg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
 .trend-legend .lg-dot.cur { background: var(--series); } .trend-legend .lg-dot.prev { background: var(--faded); }
-html body .month-field > .period-select { width: 84px !important; }
-html body .month-field > .month-picker-button { min-width: 0 !important; padding-inline: 10px !important; overflow: hidden; }
+/* 거래월+기간 칸은 다른 칸보다 넓게, 텍스트·아이콘이 잘리지 않도록 */
+html body .month-field > .period-select { width: 106px !important; padding-left: 12px !important; }
+html body .month-field > .month-picker-button { min-width: 140px !important; padding-inline: 12px !important; overflow: visible; }
+html body .detail-view #filterFields > .month-field { flex: 1.6 1 280px !important; min-width: 280px !important; }
+html body .detail-view #filterFields > :not(.month-field):not(.filter-actions) { flex: 1 1 140px !important; min-width: 0 !important; }
+html body .dashboard-view .filter-fields { grid-template-columns: minmax(125px,1fr) minmax(170px,1.3fr) minmax(280px,1.7fr) minmax(125px,.9fr) minmax(150px,1fr) auto; }
+@media (max-width: 1180px) { html body .dashboard-view .filter-fields { grid-template-columns: minmax(110px,1fr) minmax(140px,1.2fr) minmax(280px,1.7fr) minmax(105px,.9fr) minmax(130px,1fr) auto; } }
+html body .filter-actions { display: none !important; }
+html body .dashboard-view .filter-fields, html body .detail-view .filter-fields { grid-template-columns: minmax(125px,1fr) minmax(170px,1.3fr) minmax(300px,1.9fr) minmax(125px,.9fr) minmax(150px,1fr); }
+@media (max-width: 1180px) { html body .dashboard-view .filter-fields { grid-template-columns: minmax(110px,1fr) minmax(140px,1.2fr) minmax(300px,1.9fr) minmax(105px,.9fr) minmax(130px,1fr); } }
+/* 표 제목 링크(단지명·지역명·동 이름): 거래유형 -text 색, 600, 밑줄은 hover 때만 */
+html body .table-button { color: var(--deal-trade-text) !important; font-weight: 600 !important; text-decoration: none !important; }
+html body[data-deal="jeonse"] .table-button { color: var(--deal-jeonse-text) !important; }
+html body[data-deal="wolse"] .table-button { color: var(--deal-wolse-text) !important; }
+html body .table-button:hover, html body .table-button:focus-visible { text-decoration: underline !important; text-decoration-color: currentColor !important; text-underline-offset: 3px; }

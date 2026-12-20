@@ -6,7 +6,7 @@ const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g
 const LAST_KEY='deunggi.last';
 const readLast=()=>{try{return JSON.parse(localStorage.getItem(LAST_KEY)||'null')||{}}catch(e){return {}}};
 const writeLast=patch=>{try{localStorage.setItem(LAST_KEY,JSON.stringify({...readLast(),...patch,saved_at:Date.now()}))}catch(e){}};
-{const q=new URLSearchParams(location.search),last=readLast();if(!q.has('deal')&&(last.deal==='jeonse'||last.deal==='wolse')){q.set('deal',last.deal);location.replace(location.pathname+'?'+q+(location.hash||last.page||''));throw new Error('redirecting to last deal type');}if(!location.hash&&last.page&&/^#[a-z]+$/.test(last.page))history.replaceState(null,'',location.pathname+location.search+last.page);}
+{const last=readLast();/* 거래유형은 ?deal= 이 없으면 항상 매매로 시작(마지막 방문 거래유형은 복원하지 않음). 페이지·필터 기억은 유지 */if(!location.hash&&last.page&&/^#[a-z]+$/.test(last.page))history.replaceState(null,'',location.pathname+location.search+last.page);}
 // 거래 유형: ?deal=trade|jeonse|wolse. 전세·월세는 data/rent/summary-<type>.json 을 읽는다.
 const DEAL_TYPES={trade:'매매',jeonse:'전세',wolse:'월세'};
 const dealType=(()=>{try{const v=new URLSearchParams(location.search).get('deal');return Object.hasOwn(DEAL_TYPES,v)?v:'trade'}catch(e){return 'trade'}})();
