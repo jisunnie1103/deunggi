@@ -45,6 +45,21 @@ class RentCollectorTests(unittest.TestCase):
             MolitApartmentRentCollector('k', fetch_bytes=fetch).fetch_month(lawd_cd='11680', deal_ymd='202611')
         self.assertEqual(len(calls), 1)
 
+    def test_remote_disconnect_is_retried(self):
+        import http.client
+        from unittest import mock
+        items = [ITEM.format(name='자이', ctype='신규', day=9, month=11, deposit='5,000', area='59.9', rent='120', pre='', rr='')]
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            if len(calls) == 1:
+                raise http.client.RemoteDisconnected('Remote end closed connection without response')
+            return page(items) if 'pageNo=1' in url else page([])
+        with mock.patch('time.sleep'):
+            rows, _ = MolitApartmentRentCollector('k', fetch_bytes=fetch).fetch_month(lawd_cd='11680', deal_ymd='202611')
+        self.assertEqual(len(rows), 1)
+        self.assertGreaterEqual(len(calls), 2)
+
     def test_collect_merge_split_end_to_end(self):
         registry = [{'lawd_cd': '11680', 'province_code': '11', 'province': '서울특별시', 'district': '강남구', 'full_name': '서울특별시 강남구'}]
         def fixture(month):

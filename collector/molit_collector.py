@@ -5,6 +5,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
 import threading
+import http.client
 import time
 from typing import Callable
 from urllib.error import HTTPError, URLError
@@ -138,7 +139,8 @@ class MolitApartmentTradeCollector:
                 if self.rate_limiter:
                     self.rate_limiter.cool_down(delay)
                 time.sleep(delay)
-            except (HTTPError, URLError, TimeoutError, MolitRequestError) as error:
+            # RemoteDisconnected/ConnectionReset 등: 해외 서버에서 간헐적으로 끊김 → 재시도
+            except (HTTPError, URLError, TimeoutError, MolitRequestError, ConnectionError, http.client.HTTPException) as error:
                 last_error = error
                 status = getattr(error, "code", None)
                 with self.stats.lock:
