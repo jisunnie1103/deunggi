@@ -224,7 +224,7 @@ const labelArea=sqm=>sqm?(areaUnit==='py'?`${Math.round(sqm/PY)}평`:`${Math.rou
 function complexLatest(code){const by=new Map();for(const t of priced()){if(t._aggregate||t.lawd_cd!==code)continue;const k=`${t.apartment_name}|${t.dong||''}`,cur=by.get(k);if(!cur||String(t.deal_date)>String(cur.last.deal_date))by.set(k,{last:t,n:(cur?.n||0)+1});else cur.n++;}return by;}
 function priceLabel(item,hit){const recent=!!hit,t=hit?.last;const el=document.createElement('button');el.type='button';el.className=`price-pin ${recent?'is-recent':'is-stale'}`;
  const price=recent?labelPrice(t.price_krw):(RENT?'':labelPrice(item.latest_trade_price));if(!recent&&RENT)return null;
- el.innerHTML=`<b>${price}</b><span class="pin-area">${recent?labelArea(t.area_sqm):''}${recent&&WOLSE&&t.deposit_krw?` · 보 ${eok(t.deposit_krw)}억`:''}</span><span class="pin-name">${esc(shortName(item.apartment_name))}</span>${recent&&hit.n>1?`<i class="pin-n">${hit.n}</i>`:''}`;
+ el.innerHTML=`<b>${price}</b><span class="pin-area">${recent?labelArea(t.area_sqm):''}${recent&&WOLSE&&t.deposit_krw?` · 보 ${eok(t.deposit_krw)}억`:''}</span><span class="pin-name">${esc(shortName(item.apartment_name))}</span>`;
  el.title=`${item.apartment_name} · ${recent?`${PRICE} ${labelPrice(t.price_krw)} · ${formatDate(t.deal_date)} · 기간 내 ${hit.n}건`:`최근 매매 ${formatDate(item.latest_trade_date)}`}`;
  el.addEventListener('click',()=>{if(!inScope(item.lawd_cd)){$('province').value=provinceOf(item.lawd_cd);syncRegions();}$('region').value=item.lawd_cd;apartment=item.apartment_name;query='';tradeStatus='all';page=1;location.hash='trades';});
  return new kakao.maps.CustomOverlay({position:new kakao.maps.LatLng(item.lat,item.lng),content:el,yAnchor:1.15,zIndex:recent?3:1});}
