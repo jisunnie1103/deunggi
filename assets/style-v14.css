@@ -582,3 +582,6 @@ html body label.has-unit-toggle .unit-toggle { top: -2px !important; right: 17px
   html body .cmp-bar .tabs button { height: 26px !important; }
   html body .cmp-bar + .market-kpis, html body .cmp-bar + section { margin-top: 0 !important; }
 }
+
+/* v39: 우측 수집 정보는 줄바꿈하지 않음 (1024px 근처에서 구분선이 홀로 남는 문제) */
+@media (min-width: 761px) { html body .page-heading #updated { flex-wrap: nowrap; white-space: nowrap; flex-shrink: 0; max-width: none; } }
