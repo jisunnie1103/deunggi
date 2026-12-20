@@ -616,3 +616,16 @@ html body label.has-unit-toggle .unit-toggle { top: -2px !important; right: 17px
   table.compare-table.rank-table td:nth-child(2)::before { content: none; }
   .rank-table th.rank-col, .rank-table td.rank-col { text-align: left !important; }
 }
+
+/* v41: 지역 순위 표 여백 확대 (761px 이상, 순위 패널만) */
+@media (min-width: 761px) {
+  html body .detail-view .panel:has(.rank-table) > .panel-head { padding-inline: 40px !important; }
+  html body .detail-view .table-wrap .rank-table th.rank-col, html body .detail-view .table-wrap .rank-table td.rank-col { width: 80px; padding-left: 40px !important; }
+  html body .rank-table th.num, html body .rank-table td.num { width: 170px; padding-left: 24px !important; padding-right: 24px !important; }
+  html body .detail-view .table-wrap .rank-table th:last-child:not(.num):not(.name-col):not(.rank-col), html body .detail-view .table-wrap .rank-table td:last-child:not(.num):not(.name-col):not(.rank-col) { padding-right: 40px !important; width: 156px; }
+  html body .rank-table tbody td { height: 63px; padding-top: 0 !important; padding-bottom: 0 !important; }
+}
+/* 갱신 비율 열이 있는 전세·월세 동 표는 숫자 열이 4개라 좁은 화면에서 이름 열이 눌리지 않게 줄인다 */
+@media (min-width: 761px) and (max-width: 1180px) {
+  html body .rank-table:has(th.num:nth-child(6)) th.num, html body .rank-table:has(th.num:nth-child(6)) td.num { width: 140px; }
+}
