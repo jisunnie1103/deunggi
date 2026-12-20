@@ -533,3 +533,21 @@ html body .check-field { position: relative; display: inline-flex !important; fl
   html body .dashboard-view .filter-fields, html body .detail-view .filter-fields { grid-template-columns: minmax(125px,1fr) minmax(170px,1.3fr) minmax(300px,1.9fr) minmax(125px,.9fr) auto; }
 }
 @media (min-width: 761px) and (max-width: 1180px) { html body .dashboard-view .filter-fields { grid-template-columns: minmax(110px,1fr) minmax(140px,1.2fr) minmax(300px,1.9fr) minmax(105px,.9fr) auto; } }
+
+/* v37: 좌측 순위 패널 요약 — 카드로 감싸고 들여쓰기 제거, 건수 강조 (상세 패널 KPI와 같은 언어) */
+html body .region-browser-summary { margin: 4px 16px 12px !important; padding: 16px 20px !important; background: var(--field); border: 0 !important; border-radius: var(--r-kpi); }
+html body .region-browser-summary .rs-meta { display: block; font-size: 13px !important; line-height: 18px; color: var(--ink-2) !important; }
+html body .region-browser-summary .nw { white-space: nowrap; }
+html body .region-browser-summary > strong { display: block; margin-top: 4px; font-size: 30px !important; line-height: 38px !important; font-weight: 700 !important; letter-spacing: -.5px; color: var(--ink) !important; }
+html body .region-browser-summary > strong small { margin-left: 4px; font-size: 15px !important; font-weight: 500 !important; color: var(--ink-3) !important; letter-spacing: 0; }
+html body .region-browser-summary > p { margin: 2px 0 0; font-size: 13px !important; line-height: 18px; color: var(--ink-3) !important; }
+
+/* v37: 기준 지역 별색 — 마지막 단위만 거래유형 text 톤, 상위 지역은 ink-2 */
+html body .place-accent { color: var(--deal-trade-text); font-weight: inherit; }
+html body[data-deal="jeonse"] .place-accent { color: var(--deal-jeonse-text); }
+html body[data-deal="wolse"] .place-accent { color: var(--deal-wolse-text); }
+html body .place-parent { color: var(--ink-2); font-weight: inherit; }
+
+/* v37: 큰 숫자 단위 통일 — 숫자 + 작은 단위 inline, 설명 줄에는 맥락만 */
+html body .share-gauge strong small { margin-left: 4px; font-size: 15px !important; font-weight: 500 !important; color: var(--ink-3) !important; letter-spacing: 0; }
+html body .map-insights .share-gauge strong { font-weight: 700 !important; }
