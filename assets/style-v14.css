@@ -459,3 +459,12 @@ html body .map-tools button, html body .map-tools .zoom-group { background: var(
 html body .map-tools .zoom-group button { background: transparent !important; box-shadow: none !important; }
 html body .map-tools button:hover, html body .map-tools .zoom-group button:hover { background: var(--hover-field) !important; }
 html body #filterToggle, html body .region-toggle, html body .insights-toggle { border: 0 !important; background: var(--card) !important; box-shadow: var(--shadow-pin) !important; color: var(--ink) !important; }
+
+/* v30: 표 좌우 여백 확대 — 카드 제목 시작선과 첫 열 시작선을 28px로 맞추고 셀 좌우 간격을 24px로 */
+@media (min-width: 761px) {
+  html body .detail-view .panel-head { padding-inline: 28px !important; }
+  html body .detail-view .table-wrap th, html body .detail-view .table-wrap td { padding-inline: 24px !important; }
+  html body .detail-view .table-wrap th:first-child, html body .detail-view .table-wrap td:first-child { padding-left: 28px !important; min-width: 220px; }
+  html body .detail-view .table-wrap th:last-child, html body .detail-view .table-wrap td:last-child { padding-right: 28px !important; }
+  html body .detail-view .toolbar { padding-inline: 28px; }
+}
