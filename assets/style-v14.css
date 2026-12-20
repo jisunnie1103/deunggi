@@ -448,3 +448,14 @@ html body .cmp-bar { display: flex; align-items: center; justify-content: space-
 .cmp-meta { font-size: 13px; color: var(--ink-3); }
 @media (max-width: 767px) { html body .cmp-bar { align-items: flex-start; flex-direction: column; } }
 html body .market-table tbody tr:hover td { background: var(--hover-field) !important; }
+
+/* 원형 아이콘 버튼 */
+/* 헤더 ⓘ: 외곽선 없이 채운 원(--field), 아이콘 --ink, hover --hover-field */
+html body .help-button { width: 36px !important; height: 36px !important; border: 0 !important; border-radius: 50% !important; background: var(--field) !important; color: var(--ink) !important; }
+html body .help-button .ui-icon { width: 18px; height: 18px; stroke: currentColor; }
+html body .help-button:hover, html body .help-button[aria-current=page] { background: var(--hover-field) !important; color: var(--ink) !important; border: 0 !important; }
+/* 지도 위 컨트롤: 지도 배경 위에서는 회색 채움이 묻히므로 흰 채움 + --shadow-pin, 외곽선 제거 */
+html body .map-tools button, html body .map-tools .zoom-group { background: var(--card) !important; color: var(--ink) !important; border: 0 !important; box-shadow: var(--shadow-pin) !important; }
+html body .map-tools .zoom-group button { background: transparent !important; box-shadow: none !important; }
+html body .map-tools button:hover, html body .map-tools .zoom-group button:hover { background: var(--hover-field) !important; }
+html body #filterToggle, html body .region-toggle, html body .insights-toggle { border: 0 !important; background: var(--card) !important; box-shadow: var(--shadow-pin) !important; color: var(--ink) !important; }
