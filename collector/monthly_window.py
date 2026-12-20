@@ -11,6 +11,7 @@ from datetime import datetime, timedelta, timezone
 from collector.fetch_nationwide import expand_months
 
 WINDOW = 6
+LAST_SCHEDULED_DAY = 14  # 예약 실행은 KST 5~14일 (cron 4~13일 18:00 UTC). 이 날까지도 미완이면 실패로 알린다.
 
 
 def default_window(today) -> str:
@@ -22,10 +23,11 @@ def default_window(today) -> str:
 
 def main() -> None:
     value = (sys.argv[1] if len(sys.argv) > 1 else "").strip()
+    today = datetime.now(timezone(timedelta(hours=9))).date()
     if not value:
-        value = default_window(datetime.now(timezone(timedelta(hours=9))).date())
+        value = default_window(today)
     months = expand_months(value)
-    print(f"months={value}\nfirst={months[0]}\nlast={months[-1]}")
+    print(f"months={value}\nfirst={months[0]}\nlast={months[-1]}\nlast_day={'true' if today.day >= LAST_SCHEDULED_DAY else 'false'}")
 
 
 if __name__ == "__main__":

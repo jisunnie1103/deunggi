@@ -1,17 +1,31 @@
 # 매달 국토교통부 실거래 데이터(매매 + 전월세, 최근 6개월)를 수집해 사이트에 반영한다.
 # 준비: 저장소 Settings → Secrets and variables → Actions 에 MOLIT_SERVICE_KEY(공공데이터포털 일반 인증키 Decoding) 등록
-# 수동 실행: Actions 탭 → "Monthly data update" → Run workflow (기간을 직접 넣을 수도 있음)
+# 수동 실행: Actions 탭 → "Monthly data update" → Run workflow (기간을 직접 넣거나, force 로 이미 발행된 달을 다시 받을 수도 있음)
+#
+# 동작 방식 (data.go.kr 가 해외(GitHub) IP 에서 간헐적으로 느리거나 막혀도 사람 손 없이 끝나도록):
+#  1. 매월 KST 5~14일 03:00 에 매일 실행한다. 이미 그 달 데이터가 발행되어 있으면 바로 성공 종료한다.
+#  2. 수집 진행분(시·군·구별 체크포인트)은 actions/cache 에 저장했다가 다음 실행에서 이어받는다.
+#  3. 한 번의 실행은 빨리 포기한다: 요청 12초 x 3회(한 곳 최대 약 40초), 연속 8곳 실패하면 진행분을 저장하고
+#     ::warning:: 과 함께 성공(exit 0)으로 끝낸다. 다음 날 실행이 이어서 받는다.
+#  4. 매매·전월세 모든 월이 전부 모이면 같은 실행에서 정적 파일 생성 → 테스트 → main 커밋.
+#  5. 마지막 예약일(KST 14일)까지도 전부 못 모으면 실패로 표시한다(알림). 이때 사이트에는 지난달 발행본이
+#     그대로 남는다(일부 지역만 새 데이터로 섞어 발행하지 않음: 요약·전국/시도 집계가 같은 기간 기준이라 섞으면 숫자가 어긋남).
 name: Monthly data update
 
 on:
   schedule:
-    - cron: '0 18 4 * *'   # 매월 4일 18:00 UTC = 매월 5일 03:00 KST
+    - cron: '0 18 4-13 * *'   # 매월 4~13일 18:00 UTC = 매월 5~14일 03:00 KST
   workflow_dispatch:
     inputs:
       months:
         description: '수집 기간 YYYYMM..YYYYMM (비우면 지난달까지 최근 6개월)'
         required: false
         default: ''
+      force:
+        description: '이미 발행된 기간이어도 다시 수집·발행'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -21,9 +35,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  update:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 5
+    outputs:
+      months: ${{ steps.window.outputs.months }}
+      first: ${{ steps.window.outputs.first }}
+      last: ${{ steps.window.outputs.last }}
+      last_day: ${{ steps.window.outputs.last_day }}
+      done: ${{ steps.published.outputs.done }}
     steps:
       - uses: actions/checkout@v4
 
@@ -39,52 +59,103 @@ jobs:
           python3 -m collector.monthly_window "${INPUT_MONTHS}" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
 
+      - name: Already published?
+        id: published
+        env:
+          FORCE: ${{ github.event.inputs.force }}
+        run: |
+          if [ "$FORCE" = "true" ]; then echo "done=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python3 -m collector.window_status published --months "${{ steps.window.outputs.months }}" >> "$GITHUB_OUTPUT"
+          if grep -q '^done=true' "$GITHUB_OUTPUT"; then echo "이미 ${{ steps.window.outputs.months }} 데이터가 발행되어 있어 종료합니다."; fi
+
+  update:
+    needs: plan
+    if: needs.plan.outputs.done != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Check API key
         env:
           MOLIT_SERVICE_KEY: ${{ secrets.MOLIT_SERVICE_KEY }}
         run: |
           if [ -z "$MOLIT_SERVICE_KEY" ]; then echo "::error::MOLIT_SERVICE_KEY secret이 없습니다. 저장소 Secrets에 등록해주세요."; exit 1; fi
 
-      - name: Collect 매매
-        env:
-          MOLIT_SERVICE_KEY: ${{ secrets.MOLIT_SERVICE_KEY }}
-        # 해외(GitHub) 서버에서는 일부 시·군·구 호출이 간헐적으로 실패함. 체크포인트로 실패한 곳만 다시 받는다.
-        run: |
-          for attempt in $(seq 1 12); do
-            python3 -m collector.fetch_nationwide --kind trade --months "${{ steps.window.outputs.months }}" --output-dir data --workers 2 --min-interval 0.4 && exit 0
-            echo "::warning::매매 수집 미완료, $attempt 번째 재시도 대기"; sleep 20
-          done
-          exit 1
+      # 지난 실행의 진행분 복원. 캐시 키는 불변이라 실행마다 새 키로 저장하고, 같은 기간의 가장 최근 것을 복원한다.
+      - name: Restore progress (checkpoints)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/checkpoints
+          key: molit-ckpt-${{ needs.plan.outputs.first }}-${{ needs.plan.outputs.last }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            molit-ckpt-${{ needs.plan.outputs.first }}-${{ needs.plan.outputs.last }}-
 
-      - name: Collect 전월세
+      - name: Collect (매매 → 전월세)
         env:
           MOLIT_SERVICE_KEY: ${{ secrets.MOLIT_SERVICE_KEY }}
-        # 해외(GitHub) 서버에서는 일부 시·군·구 호출이 간헐적으로 실패함. 체크포인트로 실패한 곳만 다시 받는다.
+        # 빨리 포기하는 설정: 요청 12초 x 3회(+대기 1·2초) = 한 곳 최대 약 40초, 연속 8곳 실패 시 중단(exit 75 → 경고만 남기고 성공),
+        # 100분 넘으면 중단. 같은 실행 안에서도 실패한 곳은 최대 2번까지 다시 시도한다.
         run: |
-          for attempt in $(seq 1 12); do
-            python3 -m collector.fetch_nationwide --kind rent --months "${{ steps.window.outputs.months }}" --output-dir data --workers 2 --min-interval 0.4 && exit 0
-            echo "::warning::전월세 수집 미완료, $attempt 번째 재시도 대기"; sleep 20
+          for kind in trade rent; do
+            rc=0
+            python3 -m collector.fetch_nationwide --kind "$kind" --months "${{ needs.plan.outputs.months }}" --output-dir data \
+              --workers 2 --min-interval 0.4 --request-timeout 12 --max-attempts 3 \
+              --max-consecutive-failures 8 --deadline-minutes 100 --passes 2 --allow-partial || rc=$?
+            if [ "$rc" -eq 75 ]; then
+              echo "::warning::$kind 수집을 중간에 멈췄습니다(연속 실패/시간 초과). 진행분은 저장되며 다음 예약 실행에서 이어받습니다."
+              break
+            elif [ "$rc" -ne 0 ]; then
+              exit "$rc"
+            fi
           done
+
+      - name: Save progress (checkpoints)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/checkpoints
+          key: molit-ckpt-${{ needs.plan.outputs.first }}-${{ needs.plan.outputs.last }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Check progress
+        id: progress
+        run: python3 -m collector.window_status progress --months "${{ needs.plan.outputs.months }}" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Not complete yet
+        if: steps.progress.outputs.complete != 'true' && needs.plan.outputs.last_day != 'true'
+        run: echo "::warning::아직 모든 시·군·구를 받지 못했습니다. 다음 예약 실행에서 이어받습니다(위 진행 현황 참고)."
+
+      - name: Not complete on the last scheduled day
+        if: steps.progress.outputs.complete != 'true' && needs.plan.outputs.last_day == 'true'
+        run: |
+          echo "::error::마지막 예약일까지 모든 시·군·구를 받지 못해 이번 달은 발행하지 않았습니다(사이트에는 지난 발행본 유지). Actions 에서 Run workflow 로 다시 실행하세요. 진행분은 캐시에 남아 있습니다."
           exit 1
 
       - name: Build static files
+        if: steps.progress.outputs.complete == 'true'
         run: |
           # 지난번 상세 파일을 지우고 새로 만든다 (단지 좌표 *-complexes.json 은 유지)
           python3 -c "import pathlib,re;[f.unlink() for f in pathlib.Path('data/districts').glob('*.json') if re.fullmatch(r'\d{5}(-\d{6})?\.json', f.name)]"
           rm -rf data/rent
-          python3 -m collector.split_static_data --input "data/molit_apt_trade_nationwide_${{ steps.window.outputs.first }}_${{ steps.window.outputs.last }}.json" --output-dir data
-          python3 -m collector.split_rent_data --input "data/molit_apt_rent_nationwide_${{ steps.window.outputs.first }}_${{ steps.window.outputs.last }}.json" --output-dir data
+          python3 -m collector.split_static_data --input "data/molit_apt_trade_nationwide_${{ needs.plan.outputs.first }}_${{ needs.plan.outputs.last }}.json" --output-dir data
+          python3 -m collector.split_rent_data --input "data/molit_apt_rent_nationwide_${{ needs.plan.outputs.first }}_${{ needs.plan.outputs.last }}.json" --output-dir data
 
       - name: Test
+        if: steps.progress.outputs.complete == 'true'
         run: |
           python3 -m unittest discover -s tests -p 'test_*.py'
           for f in tests/*.cjs; do node "$f"; done
 
       - name: Commit and push
+        if: steps.progress.outputs.complete == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/summary.json data/districts data/rent
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
-          git commit -m "data: monthly update ${{ steps.window.outputs.months }} (매매+전월세)"
+          git commit -m "data: monthly update ${{ needs.plan.outputs.months }} (매매+전월세)"
           git push

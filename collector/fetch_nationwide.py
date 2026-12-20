@@ -5,7 +5,7 @@ Run a range:     python3 -m collector.fetch_nationwide --months 202605..202610
 Rent (전월세):   python3 -m collector.fetch_nationwide --kind rent --months 202606..202611
 """
 from __future__ import annotations
-import argparse, csv, io, json, os, time, zipfile
+import argparse, csv, io, json, os, threading, time, zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
@@ -21,6 +21,8 @@ KINDS = {
     'trade': {'source': '국토교통부_아파트 매매 실거래가 자료 (data.go.kr 15126469)', 'raw': 'raw', 'checkpoint': 'nationwide_{month}.json', 'prefix': 'molit_apt_trade_nationwide', 'collector': MolitApartmentTradeCollector},
     'rent': {'source': '국토교통부_아파트 전월세 실거래가 자료 (data.go.kr 15126474)', 'raw': 'raw_rent', 'checkpoint': 'rent_{month}.json', 'prefix': 'molit_apt_rent_nationwide', 'collector': MolitApartmentRentCollector},
 }
+
+EXIT_ABORTED = 75  # --allow-partial: stopped early (circuit breaker / deadline / quota); progress is saved
 
 def now(): return datetime.now(timezone.utc).isoformat()
 def atomic_json(path, value):
@@ -70,11 +72,28 @@ def expand_months(value):
     if start > end: raise ValueError('month range start must not be after end')
     return [f'{index // 12:04d}{index % 12 + 1:02d}' for index in range(start, end + 1)]
 
-def collect_month(registry, deal_ymd, collector, checkpoint, refresh=False, workers=1, kind='trade'):
+def collect_month(registry, deal_ymd, collector, checkpoint, refresh=False, workers=1, kind='trade', max_consecutive_failures=None, deadline=None):
+    """Collect one month, resuming from the checkpoint. Stops gracefully (progress already saved) when
+    `max_consecutive_failures` districts fail in a row (circuit breaker) or the monotonic `deadline` passes."""
     previous = json.loads(checkpoint.read_text()) if checkpoint.exists() and not refresh else {}
     if previous.get('deal_ymd') != deal_ymd: previous = {'deal_ymd': deal_ymd, 'started_at': now(), 'districts': {}}
+    previous['district_total'] = len(registry)  # lets the workflow tell "complete" without re-downloading the registry
     results = previous['districts']
+    stop = threading.Event(); abort = {'reason': None}; lock = threading.Lock(); streak = {'failures': 0}
+    def note(result):
+        # Breaker state is updated in the worker as soon as a result exists, so queued districts see `stop` immediately.
+        with lock:
+            streak['failures'] = 0 if result['collection_status'] == 'complete' else streak['failures'] + 1
+            if stop.is_set(): return result
+            if max_consecutive_failures and streak['failures'] >= max_consecutive_failures:
+                abort['reason'] = f"{streak['failures']} consecutive failures (circuit breaker)"; stop.set()
+            elif deadline is not None and time.monotonic() >= deadline:
+                abort['reason'] = 'time budget reached'; stop.set()
+        return result
     def fetch_district(district):
+        if stop.is_set(): return None  # queued after the breaker/deadline tripped: leave for the next run
+        return note(fetch_one(district))
+    def fetch_one(district):
         try:
             fetched = collector.fetch_month(lawd_cd=district['lawd_cd'], deal_ymd=deal_ymd)
             trades, page_meta = fetched if isinstance(fetched, tuple) else (fetched, {'declared_total_count': len(fetched), 'rows': len(fetched), 'pages': 1})
@@ -84,14 +103,18 @@ def collect_month(registry, deal_ymd, collector, checkpoint, refresh=False, work
             return {**district, 'trades': [], 'count': 0, 'declared_total_count': None, 'rows': 0, 'pages': 0, 'collection_status': 'failed', 'collected_at': None, 'error': f'{type(error).__name__}: {error}'}
     pending = [d for d in registry if results.get(d['lawd_cd'], {}).get('collection_status') != 'complete']
     finished = len(registry) - len(pending)
+    atomic_json(checkpoint, previous)
     with ThreadPoolExecutor(max_workers=workers) as executor:
         jobs = {executor.submit(fetch_district, d): d for d in pending}
         for job in as_completed(jobs):
-            district = job.result(); results[district['lawd_cd']] = district; atomic_json(checkpoint, previous); finished += 1
+            district = job.result()
+            if district is None: continue
+            results[district['lawd_cd']] = district; atomic_json(checkpoint, previous); finished += 1
             print(f"[{finished}/{len(registry)}] {district['full_name']}: {district['count']} records" if district['collection_status']=='complete' else f"[{finished}/{len(registry)}] {district['full_name']}: failed ({district['error']}); retry on next run", flush=True)
+    for d in registry: results.setdefault(d['lawd_cd'], {**d, 'trades': [], 'count': 0, 'declared_total_count': None, 'rows': 0, 'pages': 0, 'collection_status': 'failed', 'collected_at': None, 'error': 'not attempted in this run'})
     districts = [results[d['lawd_cd']] for d in registry]; complete = sum(d['collection_status']=='complete' for d in districts)
     stats = collector.stats.snapshot() if hasattr(collector, 'stats') else {'api_calls': 0, 'retries': 0, 'http_errors': {}, 'result_codes': {}}
-    return {'source':KINDS[kind]['source'], 'kind':kind, 'scope':'전국 시·군·구', 'deal_ymd':deal_ymd, 'started_at':previous['started_at'], 'collected_at':now(), 'collection_status':'complete' if complete == len(districts) else 'partial', 'district_count':len(districts), 'collected_district_count':complete, 'count':sum(d['count'] for d in districts), 'declared_total_count':sum(d['declared_total_count'] or 0 for d in districts), 'requests':stats, 'districts':districts}
+    return {'source':KINDS[kind]['source'], 'kind':kind, 'scope':'전국 시·군·구', 'deal_ymd':deal_ymd, 'started_at':previous['started_at'], 'collected_at':now(), 'collection_status':'complete' if complete == len(districts) else 'partial', 'district_count':len(districts), 'collected_district_count':complete, 'count':sum(d['count'] for d in districts), 'declared_total_count':sum(d['declared_total_count'] or 0 for d in districts), 'requests':stats, 'abort_reason':abort['reason'], 'districts':districts}
 
 def write_month(output_dir, payload):
     kind = KINDS[payload.get('kind', 'trade')]
@@ -141,6 +164,12 @@ def registry_or_cached():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__); parser.add_argument('--deal-ymd'); parser.add_argument('--months'); parser.add_argument('--output-dir',default='data'); parser.add_argument('--refresh',action='store_true'); parser.add_argument('--workers',type=int,choices=range(1,5),default=4); parser.add_argument('--min-interval',type=float,default=.25); parser.add_argument('--merge-only',action='store_true'); parser.add_argument('--manifest-only',action='store_true'); parser.add_argument('--kind',choices=sorted(KINDS),default='trade',help='trade=매매, rent=전월세')
+    parser.add_argument('--request-timeout',type=float,default=30,help='seconds per HTTP request')
+    parser.add_argument('--max-attempts',type=int,default=4,help='attempts per request (backoff 1s,2s,4s...)')
+    parser.add_argument('--max-consecutive-failures',type=int,default=0,help='circuit breaker: stop after N districts fail in a row (0=off)')
+    parser.add_argument('--deadline-minutes',type=float,default=0,help='stop gracefully after this many minutes (0=off)')
+    parser.add_argument('--passes',type=int,default=1,help='retry still-failed districts up to N passes within one run')
+    parser.add_argument('--allow-partial',action='store_true',help=f'incomplete months are not an error: progress is kept in the checkpoint; exit {EXIT_ABORTED} if the circuit breaker/deadline stopped the run')
     args = parser.parse_args()
     try: months = expand_months(args.months) if args.months else [args.deal_ymd]
     except ValueError as error: parser.error(str(error))
@@ -159,13 +188,28 @@ def main():
             print(f"Updated manifest {month}; duplicates={manifest['duplicate_rows']}.")
         return
     load_dotenv(Path(__file__).resolve().parents[1]/'.env'); registry=registry_or_cached(); output_dir=Path(args.output_dir); limiter=GlobalRateLimiter(args.min_interval)
+    deadline = time.monotonic() + args.deadline_minutes * 60 if args.deadline_minutes else None
+    spec=KINDS[args.kind]; incomplete=False; aborted=None
     for month in months:
-        spec=KINDS[args.kind]; collector=spec['collector'](service_key_from_env(), rate_limiter=limiter); checkpoint=output_dir/'checkpoints'/spec['checkpoint'].format(month=month)
-        try: payload=collect_month(registry,month,collector,checkpoint,args.refresh,args.workers,args.kind)
+        collector=spec['collector'](service_key_from_env(), rate_limiter=limiter, max_attempts=args.max_attempts, request_timeout=args.request_timeout); checkpoint=output_dir/'checkpoints'/spec['checkpoint'].format(month=month)
+        try:
+            for index in range(max(1, args.passes)):
+                payload=collect_month(registry,month,collector,checkpoint,args.refresh and index == 0,args.workers,args.kind,args.max_consecutive_failures or None,deadline)
+                if payload['collection_status'] == 'complete' or payload['abort_reason']: break
         except MolitServiceKeyError as error: raise SystemExit(f'중단: {error}')
+        except MolitQuotaExceeded as error:
+            if not args.allow_partial: raise
+            print(f'::warning::MOLIT 일일 호출 한도 도달({error}). 진행분은 저장했으며 다음 실행에서 이어받습니다.', flush=True); raise SystemExit(EXIT_ABORTED)
         manifest=write_month(output_dir,payload)
         print(f"Saved {payload['count']} transactions; {payload['collected_district_count']}/{payload['district_count']} districts complete; calls={manifest['requests']['api_calls']}.")
-        if payload['collection_status'] != 'complete': raise SystemExit(1)
+        if payload['collection_status'] != 'complete':
+            if not args.allow_partial: raise SystemExit(1)
+            incomplete=True
+            if payload['abort_reason']: aborted=payload['abort_reason']; break
+    if aborted:
+        print(f"::warning::{args.kind} {month} 수집을 중단합니다: {aborted}. 진행분은 저장되었고 다음 예약 실행에서 이어받습니다.", flush=True); raise SystemExit(EXIT_ABORTED)
+    if incomplete:
+        print(f'::warning::{args.kind} 일부 시·군·구가 아직 미수집입니다. 다음 예약 실행에서 이어받습니다.', flush=True); return
     if len(months) > 1:
         merged, output = merge_months(output_dir, months, args.kind); print(f"Merged {merged['count']} transactions → {output}; duplicates={merged['duplicate_rows_removed']}.")
 

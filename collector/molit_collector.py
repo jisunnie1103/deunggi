@@ -73,6 +73,7 @@ class MolitApartmentTradeCollector:
     rate_limiter: GlobalRateLimiter | None = None
     stats: RequestStats = field(default_factory=RequestStats)
     max_attempts: int = 4
+    request_timeout: float = 30  # seconds per HTTP request (CI uses a lower value to fail fast)
     endpoint = ENDPOINT
 
     def fetch_month(self, *, lawd_cd: str, deal_ymd: str) -> tuple[list[dict], dict]:
@@ -162,7 +163,7 @@ class MolitApartmentTradeCollector:
     def _fetch(self, url: str) -> bytes:
         if self.fetch_bytes:
             return self.fetch_bytes(url)
-        with urlopen(url, timeout=30) as response:  # nosec B310: fixed government endpoint
+        with urlopen(url, timeout=self.request_timeout) as response:  # nosec B310: fixed government endpoint
             return response.read()
 
     @staticmethod
