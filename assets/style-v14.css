@@ -64,7 +64,7 @@ body[data-deal] .kpi .kpi-pct, body[data-deal] .quick-card .kpi-pct { color: var
 .map-tools > button, .map-tools .zoom-group, .map-tools > button.tool-text { border-radius: var(--r-control) !important; box-shadow: none !important; }
 .filters select, .month-picker-button, .month-control, .month-field > .period-select, .toolbar input, .toolbar select, .sort-label select,
 .search-field input, .unit-toggle, .month-calendar button, .month-calendar-grid > button, .filter-heading button, #filterToggle,
-.pagination button.page-btn, .outline-link, .detail-link, .reset, .chip, .tabs, .tabs button, .badge, .beta, .help-button, .map-metrics button, .map-search > button { border-radius: var(--r-control) !important; }
+.pagination button.page-btn, .outline-link, .detail-link, .reset, .chip, .tabs, .tabs button, .badge, .help-button, .map-metrics button, .map-search > button { border-radius: var(--r-control) !important; }
 .map-search, .map-metrics { border-radius: var(--r-control) !important; }
 .search-field input, .toolbar select { min-height: 40px !important; font-size: 16px !important; border: 1px solid var(--line-head) !important; }
 .search-field input:focus { box-shadow: none !important; border-color: var(--ink) !important; }
@@ -86,7 +86,6 @@ body[data-deal] .kpi .kpi-pct, body[data-deal] .quick-card .kpi-pct { color: var
 .chip { font-size: 14px !important; font-weight: 500 !important; }
 .badge { font-size: 12px !important; font-weight: 500 !important; height: 20px !important; padding: 0 6px !important; border-radius: var(--r-chip) !important; }
 .badge .ui-icon { display: none !important; }
-.beta { background: transparent !important; border: 1px solid var(--line-head) !important; color: var(--ink-3) !important; font-size: 12px !important; font-weight: 500 !important; padding: 0 4px !important; letter-spacing: 0 !important; border-radius: var(--r-chip) !important; }
 .brand { font-size: 20px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
 .brand-icon { background: var(--ink) !important; border-radius: var(--r-chip) !important; width: 28px !important; height: 28px !important; }
 .brand-icon svg { width: 20px !important; height: 20px !important; }
@@ -282,8 +281,6 @@ body[data-deal="wolse"] .price-pin, body[data-deal="wolse"] .map-legend { --pin:
 .market-table th button { background: transparent; color: inherit; font: inherit; font-weight: 500; padding: 0; cursor: pointer; }
 .market-table th button:hover { color: var(--ink); }
 .market-table th[aria-sort="ascending"] button, .market-table th[aria-sort="descending"] button { color: var(--ink); font-weight: 600; }
-.market-table th[aria-sort="ascending"] button::after { content: " ▲"; font-size: 10px; }
-.market-table th[aria-sort="descending"] button::after { content: " ▼"; font-size: 10px; }
 .market-table td.num, .market-table th.num { text-align: right; }
 .market-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
 @media (max-width: 900px) { .market-split { grid-template-columns: 1fr; } }
@@ -311,7 +308,7 @@ table td, .pagination, .insights-head, .map-insights table.trade-table tr, table
 .region-list-heading { border: 0 !important; padding: 8px 20px 4px !important; }
 
 .month-calendar button, .month-calendar-grid > button, .month-calendar-head > button { border-radius: var(--r-chip) !important; }
-.badge, .beta, .kpi-pct, .lag-month em { border-radius: var(--r-chip) !important; }
+.badge, .kpi-pct, .lag-month em { border-radius: var(--r-chip) !important; }
 .deal-switch a::before { border-radius: var(--r-chip) !important; }
 .map-insights .insights-scroll > .map-analytics, .map-insights .insights-scroll > .panel { border-radius: var(--r-card) !important; }
 .bar-track, .bar-track i, .lag-track, .status-stack { border-radius: var(--r-control) !important; }
@@ -352,7 +349,7 @@ body[data-deal="wolse"] .metric-bubble::before { background: var(--deal-wolse); 
 html body select, html body .filters select, html body .toolbar select, html body .month-field > .period-select { -webkit-appearance: none !important; appearance: none !important; background-image: var(--chev-select) !important; background-repeat: no-repeat !important; background-position: right 16px center !important; background-size: 12px 8px !important; padding-right: 40px !important; text-overflow: ellipsis; }
 html body .filters select, html body .dashboard-view .filters select, html body .toolbar select, html body .sort-label select, html body .month-field > .period-select, html body #monthCalendarYear { padding-left: 14px !important; padding-right: 40px !important; }
 .month-field > .period-select { width: 100px !important; }
-.badge, .tag, .beta { display: inline-flex !important; align-items: center; height: auto !important; padding: 4px 10px !important; border: 0 !important; border-radius: 999px !important; font-size: 13px !important; font-weight: 500 !important; line-height: 18px !important; white-space: nowrap; background: var(--tag-neutral-bg) !important; color: var(--tag-neutral-fg) !important; }
+.badge, .tag { display: inline-flex !important; align-items: center; height: auto !important; padding: 4px 10px !important; border: 0 !important; border-radius: 999px !important; font-size: 13px !important; font-weight: 500 !important; line-height: 18px !important; white-space: nowrap; background: var(--tag-neutral-bg) !important; color: var(--tag-neutral-fg) !important; }
 .badge.new, .tag { background: var(--tag-blue-bg) !important; color: var(--tag-blue-fg) !important; }
 .badge.reg { background: var(--tag-green-bg) !important; color: var(--tag-green-fg) !important; }
 .badge.cancel { background: var(--tag-red-bg) !important; color: var(--tag-red-fg) !important; }
@@ -406,3 +403,16 @@ html body .table-button { color: var(--deal-trade-text) !important; font-weight:
 html body[data-deal="jeonse"] .table-button { color: var(--deal-jeonse-text) !important; }
 html body[data-deal="wolse"] .table-button { color: var(--deal-wolse-text) !important; }
 html body .table-button:hover, html body .table-button:focus-visible { text-decoration: underline !important; text-decoration-color: currentColor !important; text-underline-offset: 3px; }
+
+/* 표 헤더 정렬 버튼 */
+.th-sort { display: inline-flex; align-items: center; gap: 4px; background: transparent !important; border: 0 !important; padding: 0 !important; margin: 0; font: inherit; font-weight: 500; color: inherit; cursor: pointer; white-space: nowrap; border-radius: var(--r-label); }
+th.num .th-sort { justify-content: flex-end; }
+.th-sort:hover { color: var(--ink); }
+.th-sort .sort-ico { flex: none; color: var(--out-line); }
+.th-sort .sort-ico.is-asc, .th-sort .sort-ico.is-desc { color: var(--ink); }
+th[aria-sort="ascending"] .th-sort, th[aria-sort="descending"] .th-sort { color: var(--ink); font-weight: 600; }
+.th-sort:hover .sort-ico.is-idle { color: var(--ink-3); }
+/* 주 행동 버튼(패널의 대표 이동 링크): 검정 알약, hover 시 살짝 밝게 */
+html body .outline-link.is-primary, html body .detail-link.is-primary { background: var(--ink) !important; color: var(--on-ink) !important; border: 0 !important; border-radius: 999px !important; font-weight: 600 !important; }
+html body .outline-link.is-primary span, html body .detail-link.is-primary span { color: var(--on-ink) !important; }
+html body .outline-link.is-primary:hover, html body .detail-link.is-primary:hover, html body .outline-link.is-primary:focus-visible { background: var(--ink-2) !important; color: var(--on-ink) !important; }

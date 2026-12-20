@@ -32,7 +32,6 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .brand { display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 27px; font-weight: 780; letter-spacing: -1.3px; white-space: nowrap; }
 .brand-icon { display: grid; place-items: center; width: 39px; height: 41px; border-radius: 12px; background: var(--blue); color: var(--card); box-shadow: 0 4px 10px color-mix(in srgb, var(--accent) 10%, transparent); }
 .brand-icon svg { width: 27px; height: 27px; }
-.beta { font-size: 15px; letter-spacing: .8px; background: var(--blue-soft); color: var(--blue); padding: 4px 5px; border-radius: 4px; }
 .brand-sub { font-size: 17px; color: var(--ink-2); margin: 11px 0 48px 59px; }
 .nav-caption { font-size: 16px; font-weight: 650; color: var(--ink-3); letter-spacing: .04em; margin: 0 17px 13px; }
 nav { display: grid; gap: 6px; }
@@ -179,7 +178,6 @@ footer { font-size: 16px; color: var(--ink-2); border-top: 1px solid var(--line)
   .workspace { margin-left: 220px; }
   .brand { font-size: 25px; gap: 8px; }
   .brand-sub { margin-left: 57px; }
-  .beta { display: none; }
   main { padding: 30px 26px; }
   .topbar { padding-inline: 26px; }
   .filter-note { display: none; }

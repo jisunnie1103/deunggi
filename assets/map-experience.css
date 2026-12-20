@@ -15,7 +15,6 @@ body { background: var(--card); padding: 0; margin: 0; }
 .brand { padding: 0; color: var(--ink); font-size: 28px; }
 .brand-icon { width: 36px; height: 39px; background: var(--field); color: var(--accent); border: 1px solid var(--field); box-shadow: none; border-radius: 10px; }
 .brand-icon svg path:last-child { stroke: var(--accent); }
-.beta { color: var(--accent); background: var(--field); font-size: 15px; }
 .app-header nav { display: flex; flex-direction: row; align-items: stretch; justify-content: center; height: 100%; gap: 10px; }
 .app-header nav a { display: flex; flex-direction: column; justify-content: center; gap: 7px; min-height: 100px; padding: 17px 14px; border-radius: 0; position: relative; font-size: 17px; font-weight: 550; color: var(--ink-2); white-space: nowrap; }
 .app-header nav a .ui-icon { width: 20px; height: 20px; }
@@ -603,7 +602,6 @@ main.dashboard-view { display: flex; flex-direction: column; min-height: 0; }
 .brand { font-size: 23px; gap: 8px; letter-spacing: -1px; }
 .brand-icon { width: 28px; height: 30px; border-radius: 8px; background: var(--hover-field); border: 1px solid var(--hover-field); }
 .brand-icon svg { width: 21px; height: 21px; }
-.beta { padding: 3px 5px; background: var(--hover-field); color: var(--accent); font-size: 14px; }
 .app-header nav { flex: 1; height: 60px; gap: 4px; justify-content: center; }
 .app-header nav a { flex-direction: row; min-height: 60px; padding: 0 17px; font-size: 16px; color: var(--ink-3); font-weight: 500; }
 .app-header nav a > span { display: none; }

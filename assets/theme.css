@@ -46,7 +46,6 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .brand { color: var(--ink); font-weight: 650; }
 .brand-icon { background: var(--ink) !important; border-color: var(--ink) !important; color: var(--card) !important; }
 .brand-icon path[stroke="var(--card)"] { stroke: var(--accent); }
-.beta { background: var(--accent-soft) !important; color: var(--accent-ink) !important; border-radius: 999px !important; padding: 3px 7px !important; font-weight: 700; }
 .app-header nav a { color: var(--ink-3) !important; }
 .app-header nav a:hover { color: var(--ink) !important; }
 .app-header nav a[aria-current=page] { color: var(--ink) !important; font-weight: 650 !important; }
@@ -232,7 +231,6 @@ input::placeholder { color: var(--ink-3) !important; opacity: 1; }
 .notice { border: 1px solid var(--accent-soft-line) !important; }
 .kpi:nth-child(2) { border-color: var(--accent-soft-line) !important; }
 .quick-card:first-child { border-color: var(--accent-soft-line) !important; }
-.beta { border: 1px solid var(--accent-soft-line) !important; }
 .region-row.is-selected, .region-row[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--brand-soft-line); background: var(--hover-field) !important; }
 .method-note { border: 1px solid var(--surface-line) !important; }
 .map-insights .tabs, .tabs { border: 1px solid var(--surface-line); }
