@@ -551,3 +551,34 @@ html body .place-parent { color: var(--ink-2); font-weight: inherit; }
 /* v37: 큰 숫자 단위 통일 — 숫자 + 작은 단위 inline, 설명 줄에는 맥락만 */
 html body .share-gauge strong small { margin-left: 4px; font-size: 15px !important; font-weight: 500 !important; color: var(--ink-3) !important; letter-spacing: 0; }
 html body .map-insights .share-gauge strong { font-weight: 700 !important; }
+
+/* v38: 페이지 헤더 한 줄 — 제목 │ 부제 / 수집일 │ 수집 현황 */
+html body .page-heading { align-items: center !important; flex-wrap: wrap; row-gap: 8px; }
+html body .page-heading > div:first-child { display: flex; align-items: baseline; flex-wrap: wrap; min-width: 0; }
+html body .page-heading > div:first-child #pageSubtitle { position: relative; margin: 0 0 0 25px !important; font-size: 14px !important; line-height: 20px !important; color: var(--ink-3) !important; }
+html body .page-heading > div:first-child #pageSubtitle::before { content: ""; position: absolute; left: -13px; top: 3px; width: 1px; height: 14px; background: var(--line); }
+html body .page-heading > div:first-child #pageSubtitle:empty::before { display: none; }
+html body .page-heading #updated { display: flex; align-items: center; flex-wrap: wrap; font-size: 13px; line-height: 20px; color: var(--ink-3); text-align: right; }
+html body .page-heading #updated .updated-date { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+html body .page-heading #updated .hd-sep { display: inline-block; width: 1px; height: 14px; margin: 0 12px; background: var(--line); }
+@media (max-width: 760px) {
+  html body .page-heading > div:first-child #pageSubtitle { margin-left: 0 !important; flex-basis: 100%; }
+  html body .page-heading > div:first-child #pageSubtitle::before { display: none; }
+  html body .page-heading #updated { text-align: left; flex-basis: 100%; }
+}
+
+/* v38: 면적 단위 토글 — 라벨 텍스트와 세로 중심, 아래 select 우측 끝과 정렬 (라벨 행 높이 불변: absolute) */
+html body label.has-unit-toggle .unit-toggle { top: -2px !important; right: 17px !important; height: 24px !important; }
+@media (max-width: 760px) { html body label.has-unit-toggle .unit-toggle { right: 12px !important; } }
+
+/* v38: 섹션 헤더(주요 지표) — 세그먼트가 행 높이를 키우지 않게 하고 제목을 타일 쪽으로 붙임 */
+@media (min-width: 761px) {
+  html body .cmp-bar { align-items: flex-end !important; flex-wrap: nowrap; margin: 8px 0 10px !important; }
+  html body .cmp-title { align-items: baseline; line-height: 20px; }
+  html body .cmp-bar .tabs { padding: 2px; }
+  html body .cmp-bar .tabs button { min-height: 26px !important; padding: 3px 12px !important; font-size: 13px !important; line-height: 20px; }
+}
+@media (min-width: 761px) {
+  html body .cmp-bar .tabs button { height: 26px !important; }
+  html body .cmp-bar + .market-kpis, html body .cmp-bar + section { margin-top: 0 !important; }
+}
