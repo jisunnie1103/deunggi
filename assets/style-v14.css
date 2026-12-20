@@ -519,3 +519,17 @@ body[data-deal="wolse"] .region-pin { --pin-fill: var(--deal-wolse-fill); }
 .region-pin.size-2 .rp-l2 { font-size: 13px; }
 .region-pin:hover, .region-pin:focus-visible { filter: brightness(1.12); }
 .region-pin:focus-visible { outline: 2px solid var(--focus) !important; outline-offset: 2px !important; }
+
+/* 집계 기준: '해제 제외' 체크박스 (체크=계약해제 제외, 해제=전체 거래) */
+html body .check-field { position: relative; display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 8px !important; align-self: end; min-height: 40px; padding: 0 4px !important; margin: 0; cursor: pointer; font-size: 14px !important; font-weight: 500 !important; color: var(--ink) !important; letter-spacing: 0 !important; white-space: nowrap; border: 0 !important; flex: 0 0 auto !important; min-width: 0 !important; width: auto !important; }
+.check-field input { position: absolute; opacity: 0; width: 18px; height: 18px; margin: 0; cursor: pointer; }
+.check-field .check-box { flex: none; width: 18px; height: 18px; border-radius: var(--r-label); border: 1.5px solid var(--line-head); background: var(--card); display: inline-grid; place-items: center; transition: background .12s, border-color .12s; }
+.check-field input:checked + .check-box { background: var(--ink); border-color: var(--ink); }
+.check-field input:checked + .check-box::after { content: ""; width: 9px; height: 5px; border-left: 2px solid var(--on-ink); border-bottom: 2px solid var(--on-ink); transform: translateY(-1px) rotate(-45deg); }
+.check-field:hover .check-box { border-color: var(--ink-3); }
+.check-field input:focus-visible + .check-box { outline: 2px solid var(--focus); outline-offset: 2px; }
+.check-field[hidden] { display: none !important; }
+@media (min-width: 761px) {
+  html body .dashboard-view .filter-fields, html body .detail-view .filter-fields { grid-template-columns: minmax(125px,1fr) minmax(170px,1.3fr) minmax(300px,1.9fr) minmax(125px,.9fr) auto; }
+}
+@media (min-width: 761px) and (max-width: 1180px) { html body .dashboard-view .filter-fields { grid-template-columns: minmax(110px,1fr) minmax(140px,1.2fr) minmax(300px,1.9fr) minmax(105px,.9fr) auto; } }
