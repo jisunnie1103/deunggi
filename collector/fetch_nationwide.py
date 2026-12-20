@@ -88,7 +88,7 @@ def collect_month(registry, deal_ymd, collector, checkpoint, refresh=False, work
         jobs = {executor.submit(fetch_district, d): d for d in pending}
         for job in as_completed(jobs):
             district = job.result(); results[district['lawd_cd']] = district; atomic_json(checkpoint, previous); finished += 1
-            print(f"[{finished}/{len(registry)}] {district['full_name']}: {district['count']} records" if district['collection_status']=='complete' else f"[{finished}/{len(registry)}] {district['full_name']}: failed; retry on next run", flush=True)
+            print(f"[{finished}/{len(registry)}] {district['full_name']}: {district['count']} records" if district['collection_status']=='complete' else f"[{finished}/{len(registry)}] {district['full_name']}: failed ({district['error']}); retry on next run", flush=True)
     districts = [results[d['lawd_cd']] for d in registry]; complete = sum(d['collection_status']=='complete' for d in districts)
     stats = collector.stats.snapshot() if hasattr(collector, 'stats') else {'api_calls': 0, 'retries': 0, 'http_errors': {}, 'result_codes': {}}
     return {'source':KINDS[kind]['source'], 'kind':kind, 'scope':'전국 시·군·구', 'deal_ymd':deal_ymd, 'started_at':previous['started_at'], 'collected_at':now(), 'collection_status':'complete' if complete == len(districts) else 'partial', 'district_count':len(districts), 'collected_district_count':complete, 'count':sum(d['count'] for d in districts), 'declared_total_count':sum(d['declared_total_count'] or 0 for d in districts), 'requests':stats, 'districts':districts}
