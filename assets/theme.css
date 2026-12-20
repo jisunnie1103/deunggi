@@ -581,3 +581,21 @@ body[data-deal] .kpi:nth-child(4) .kpi-value:not(.green) .kpi-pct { background: 
 .rank-table tr.is-thin { opacity: .55; }
 .rank-thin { font-size: 12px; color: #A39B8F; }
 .panel-head .rank-sort { align-self: center; }
+
+/* 지도 단지 가격 라벨 */
+.price-pin { --pin: var(--deal-trade); position: relative; display: grid; justify-items: center; gap: 1px; min-width: 52px; padding: 5px 8px 6px; border: 1.5px solid var(--pin); border-radius: 8px; background: var(--pin); color: #fff; font: inherit; line-height: 1.15; text-align: center; cursor: pointer; box-shadow: 0 2px 6px rgba(28,26,23,.22); white-space: nowrap; }
+body[data-deal="jeonse"] .price-pin { --pin: var(--deal-jeonse); }
+body[data-deal="wolse"] .price-pin { --pin: var(--deal-wolse); }
+.price-pin::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 10px; height: 10px; margin-left: -5px; background: inherit; border: inherit; border-top: 0; border-left: 0; transform: rotate(45deg); border-radius: 0 0 2px 0; }
+.price-pin b { font-size: 15px; font-weight: 750; letter-spacing: -.02em; }
+.price-pin .pin-area { font-size: 11px; opacity: .9; }
+.price-pin .pin-area:empty { display: none; }
+.price-pin .pin-name { max-width: 96px; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; font-weight: 600; }
+.price-pin .pin-n { position: absolute; top: -8px; right: -8px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #1C1A17; color: #fff; font-size: 10px; font-style: normal; font-weight: 700; line-height: 17px; }
+.price-pin.is-stale { background: #fff; color: #4A453E; border-color: #B9AFA2; box-shadow: 0 1px 3px rgba(28,26,23,.15); }
+.price-pin.is-stale b { font-size: 13px; }
+.price-pin:hover, .price-pin:focus-visible { z-index: 9; outline: 2px solid #1C1A17; outline-offset: 1px; }
+.pins-compact .price-pin .pin-area, .pins-compact .price-pin .pin-n { display: none; }
+.pins-compact .price-pin { padding: 3px 6px 4px; min-width: 0; }
+.pins-compact .price-pin b { font-size: 13px; }
+.pins-compact .price-pin .pin-name { font-size: 10.5px; max-width: 72px; }
