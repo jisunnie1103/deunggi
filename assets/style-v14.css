@@ -495,3 +495,13 @@ html body .lag-track i.pend, html body .status-bars .bar-row:nth-child(3) .bar-t
 .lag-foot .dot.reg { background: var(--status-registered) !important; }
 .lag-foot .dot.cancel { background: var(--status-cancelled) !important; }
 .lag-foot .dot.pend { background: var(--status-pending) !important; margin-left: 8px; }
+
+/* 지역 고르기 빈 상태: 칩이 주인공, 설명은 한 줄 보조 텍스트 */
+html body .pick-region p { margin: 0 0 12px !important; font-size: 13px !important; font-weight: 400 !important; line-height: 18px; color: var(--ink-3) !important; }
+html body .pick-region .pick-region-list .chip { min-height: 40px; padding: 0 16px; font-size: 14px !important; font-weight: 600 !important; color: var(--ink) !important; background: var(--deal-trade-tint) !important; border: 1px solid transparent !important; border-radius: 999px !important; }
+html body[data-deal="jeonse"] .pick-region .pick-region-list .chip { background: var(--deal-jeonse-tint) !important; }
+html body[data-deal="wolse"] .pick-region .pick-region-list .chip { background: var(--deal-wolse-tint) !important; }
+html body .pick-region .pick-region-list .chip small { font-size: 12px; font-weight: 400; color: var(--ink-3) !important; margin-left: 4px; }
+html body .pick-region .pick-region-list .chip:hover, html body .pick-region .pick-region-list .chip:focus-visible { border-color: var(--deal-trade-fill) !important; color: var(--ink) !important; }
+html body[data-deal="jeonse"] .pick-region .pick-region-list .chip:hover, html body[data-deal="jeonse"] .pick-region .pick-region-list .chip:focus-visible { border-color: var(--deal-jeonse-fill) !important; }
+html body[data-deal="wolse"] .pick-region .pick-region-list .chip:hover, html body[data-deal="wolse"] .pick-region .pick-region-list .chip:focus-visible { border-color: var(--deal-wolse-fill) !important; }
