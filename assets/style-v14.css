@@ -671,3 +671,7 @@ html body .price-pin.is-selected .pin-glyph, html body .price-pin:hover .pin-gly
 .map-legend .lg-box { background: var(--pin-fill); border-color: var(--pin-fill); }
 .map-legend .lg-box.is-selected { background: var(--ink); border-color: var(--ink); }
 .map-legend .lg-box.is-none { background: var(--card); border-color: var(--out-line); }
+
+/* v42.1: 겹침 처리 — compact 는 값만, is-hidden 은 compact 로도 겹칠 때만 */
+.metric-bubble.is-compact .mb-name { display: none; }
+html body .metric-bubble.is-hidden { visibility: hidden; pointer-events: none; }

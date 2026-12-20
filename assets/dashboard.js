@@ -200,6 +200,24 @@ const clusterOpts=()=>({styles:[{width:'96px',height:'30px',background:bubbleFil
 // 구 버블 라벨 밀도: 이 레벨 이하에서는 '구 이름 + 값', 그보다 멀리 축소하면 겹치므로 값만 보여 준다
 const BUBBLE_NAME_MAX_LEVEL=10;
 const syncBubbleDensity=()=>{const el=$('map');if(el&&map)el.classList.toggle('bubbles-compact',map.getLevel()>BUBBLE_NAME_MAX_LEVEL);};
+// 겹침 처리(v35 동 라벨과 같은 방식): 값이 큰 버블부터 자리를 잡고, 겹치면 이름을 뺀 값만(compact)으로 줄이고, 그래도 겹칠 때만 숨긴다.
+let bubbleLayoutRaf=0;
+const scheduleBubbleLayout=()=>{cancelAnimationFrame(bubbleLayoutRaf);bubbleLayoutRaf=requestAnimationFrame(layoutBubbles);};
+function layoutBubbles(){
+ if(!map||!districtLayer||!window.kakao?.maps)return;const proj=map.getProjection();if(!proj?.containerPointFromCoords)return;
+ const ovs=(districtLayer.__ovs||[]).filter(o=>{const c=o.getContent();return c&&c.isConnected;}).sort((a,b)=>(b.__v||0)-(a.__v||0));
+ const globalCompact=map.getLevel()>BUBBLE_NAME_MAX_LEVEL,boxes=[];
+ const clash=(x,y,w,h)=>boxes.some(b=>x<b.x+b.w&&x+w>b.x&&y<b.y+b.h&&y+h>b.y);
+ for(const o of ovs){const el=o.getContent();el.classList.remove('is-hidden');el.classList.remove('is-compact');
+  const pt=proj.containerPointFromCoords(o.getPosition());
+  const fit=compact=>{el.classList.toggle('is-compact',compact);const w=el.offsetWidth+2,h=el.offsetHeight+6,x=pt.x-w/2,y=pt.y-h;if(clash(x,y,w,h))return false;boxes.push({x,y,w,h});return true;};
+  if(el.classList.contains('is-dot')){continue;}
+  if(!globalCompact&&fit(false))continue;
+  if(fit(true))continue;
+  el.classList.add('is-compact','is-hidden');}
+ // 크기가 바뀐 버블은 앵커 기준 위치를 다시 잡는다
+ ovs.forEach(o=>{try{o.setPosition(o.getPosition());}catch(e){}});
+}
 function dongBrowser(code){const d=districts.find(x=>x.lawd_cd===code);if(!loadedDistricts.has(code))return `<div class="empty">${esc(d?.district||'')} 동별 거래를 불러오는 중입니다.</div>`;const ds=rankSort(dongGroups(code),'ppy');if(!ds.length)return '<div class="empty">선택 조건에 해당하는 거래가 없습니다.</div>';return ds.map((g,i)=>`<button type="button" class="region-row dong-row ${g.count<MIN_SAMPLE&&regionSort!=='count'?'is-thin':''}" data-dong="${esc(g.dong)}" data-gu="${code}"><span class="region-rank">${String(i+1).padStart(2,'0')}</span><span class="region-row-text"><strong>${esc(g.dong)}</strong><small>중위 ${money(g.median)}${g.median==null?'':UNIT1} · 평당 ${ppyText(g.ppy)}${g.count<MIN_SAMPLE?' · 표본 적음':''}</small></span><span class="region-row-count">${count(g.count)}<small>건</small></span><span class="region-row-arrow" aria-hidden="true">›</span></button>`).join('');}
 // 지역 순위 페이지: 시·도 > 시·군·구 > 동
 function rankingPage(){
@@ -287,7 +305,9 @@ function drawDistricts(){
  try{kakao.maps.event.addListener(districtLayer,'clustered',paintClusters);}catch(e){}
  districtLayer.addMarkers(overlays);
  try{if(districtLayer._clusters)paintClusters(districtLayer._clusters);}catch(e){}
- syncBubbleDensity();if(!map.__density){map.__density=true;kakao.maps.event.addListener(map,'zoom_changed',syncBubbleDensity);}
+ districtLayer.__ovs=overlays;syncBubbleDensity();if(!map.__density){map.__density=true;kakao.maps.event.addListener(map,'zoom_changed',()=>{syncBubbleDensity();scheduleBubbleLayout();});kakao.maps.event.addListener(map,'idle',scheduleBubbleLayout);}
+ try{kakao.maps.event.addListener(districtLayer,'clustered',scheduleBubbleLayout);}catch(e){}
+ scheduleBubbleLayout();
  const key=document.querySelector('.map-key span');if(key)key.textContent=`시·군·구별 ${info.label}`;
  mapMessage(`${info.label} 기준으로 지도 표시 · 큰 버블일수록 값이 큼`);clearTimeout(window.__metricMsg);window.__metricMsg=setTimeout(()=>mapMessage(''),3500);
 }
