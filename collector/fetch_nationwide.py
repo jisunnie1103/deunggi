@@ -2,6 +2,7 @@
 
 Run one month: python3 -m collector.fetch_nationwide --deal-ymd 202610
 Run a range:     python3 -m collector.fetch_nationwide --months 202605..202610
+Rent (전월세):   python3 -m collector.fetch_nationwide --kind rent --months 202606..202611
 """
 from __future__ import annotations
 import argparse, csv, io, json, os, time, zipfile
@@ -12,9 +13,14 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from collector.browser_export import write_seoul_export
 from collector.fetch_molit import service_key_from_env
-from collector.molit_collector import GlobalRateLimiter, MolitApartmentTradeCollector, MolitQuotaExceeded
+from collector.molit_collector import GlobalRateLimiter, MolitApartmentRentCollector, MolitApartmentTradeCollector, MolitQuotaExceeded, MolitServiceKeyError
 
 CODE_URL = 'https://www.code.go.kr/etc/codeFullDown.do'
+# 거래 종류별 출처·파일 이름. 매매는 기존 경로를 그대로 유지한다.
+KINDS = {
+    'trade': {'source': '국토교통부_아파트 매매 실거래가 자료 (data.go.kr 15126469)', 'raw': 'raw', 'checkpoint': 'nationwide_{month}.json', 'prefix': 'molit_apt_trade_nationwide', 'collector': MolitApartmentTradeCollector},
+    'rent': {'source': '국토교통부_아파트 전월세 실거래가 자료 (data.go.kr 15126474)', 'raw': 'raw_rent', 'checkpoint': 'rent_{month}.json', 'prefix': 'molit_apt_rent_nationwide', 'collector': MolitApartmentRentCollector},
+}
 
 def now(): return datetime.now(timezone.utc).isoformat()
 def atomic_json(path, value):
@@ -49,7 +55,10 @@ def download_registry() -> list[dict]:
         except UnicodeDecodeError: pass
     raise ValueError('Could not decode official district registry')
 
+RENT_KEY_FIELDS = ('lawd_cd','apartment_name','deal_date','deposit_krw','monthly_rent_krw','area_sqm','floor','dong','jibun','contract_term','contract_type')
+
 def trade_key(trade):
+    if 'deposit_krw' in trade: return tuple(trade.get(key) for key in RENT_KEY_FIELDS)
     return tuple(trade.get(key) for key in ('lawd_cd','apartment_name','deal_date','price_krw','area_sqm','floor','dong','jibun','cancellation_date','cancellation_type'))
 
 def expand_months(value):
@@ -61,7 +70,7 @@ def expand_months(value):
     if start > end: raise ValueError('month range start must not be after end')
     return [f'{index // 12:04d}{index % 12 + 1:02d}' for index in range(start, end + 1)]
 
-def collect_month(registry, deal_ymd, collector, checkpoint, refresh=False, workers=1):
+def collect_month(registry, deal_ymd, collector, checkpoint, refresh=False, workers=1, kind='trade'):
     previous = json.loads(checkpoint.read_text()) if checkpoint.exists() and not refresh else {}
     if previous.get('deal_ymd') != deal_ymd: previous = {'deal_ymd': deal_ymd, 'started_at': now(), 'districts': {}}
     results = previous['districts']
@@ -70,7 +79,7 @@ def collect_month(registry, deal_ymd, collector, checkpoint, refresh=False, work
             fetched = collector.fetch_month(lawd_cd=district['lawd_cd'], deal_ymd=deal_ymd)
             trades, page_meta = fetched if isinstance(fetched, tuple) else (fetched, {'declared_total_count': len(fetched), 'rows': len(fetched), 'pages': 1})
             return {**district, 'trades': trades, 'count': len(trades), **page_meta, 'collection_status': 'complete', 'collected_at': now(), 'error': None}
-        except MolitQuotaExceeded: raise
+        except (MolitQuotaExceeded, MolitServiceKeyError): raise
         except Exception as error:
             return {**district, 'trades': [], 'count': 0, 'declared_total_count': None, 'rows': 0, 'pages': 0, 'collection_status': 'failed', 'collected_at': None, 'error': f'{type(error).__name__}: {error}'}
     pending = [d for d in registry if results.get(d['lawd_cd'], {}).get('collection_status') != 'complete']
@@ -82,13 +91,14 @@ def collect_month(registry, deal_ymd, collector, checkpoint, refresh=False, work
             print(f"[{finished}/{len(registry)}] {district['full_name']}: {district['count']} records" if district['collection_status']=='complete' else f"[{finished}/{len(registry)}] {district['full_name']}: failed; retry on next run", flush=True)
     districts = [results[d['lawd_cd']] for d in registry]; complete = sum(d['collection_status']=='complete' for d in districts)
     stats = collector.stats.snapshot() if hasattr(collector, 'stats') else {'api_calls': 0, 'retries': 0, 'http_errors': {}, 'result_codes': {}}
-    return {'source':'국토교통부_아파트 매매 실거래가 자료 (data.go.kr 15126469)', 'scope':'전국 시·군·구', 'deal_ymd':deal_ymd, 'started_at':previous['started_at'], 'collected_at':now(), 'collection_status':'complete' if complete == len(districts) else 'partial', 'district_count':len(districts), 'collected_district_count':complete, 'count':sum(d['count'] for d in districts), 'declared_total_count':sum(d['declared_total_count'] or 0 for d in districts), 'requests':stats, 'districts':districts}
+    return {'source':KINDS[kind]['source'], 'kind':kind, 'scope':'전국 시·군·구', 'deal_ymd':deal_ymd, 'started_at':previous['started_at'], 'collected_at':now(), 'collection_status':'complete' if complete == len(districts) else 'partial', 'district_count':len(districts), 'collected_district_count':complete, 'count':sum(d['count'] for d in districts), 'declared_total_count':sum(d['declared_total_count'] or 0 for d in districts), 'requests':stats, 'districts':districts}
 
 def write_month(output_dir, payload):
-    month_dir = output_dir / 'raw' / payload['deal_ymd']; month_dir.mkdir(parents=True, exist_ok=True)
+    kind = KINDS[payload.get('kind', 'trade')]
+    month_dir = output_dir / kind['raw'] / payload['deal_ymd']; month_dir.mkdir(parents=True, exist_ok=True)
     atomic_json(month_dir / 'nationwide.json', payload)
     manifest = write_manifest(month_dir, payload)
-    write_seoul_export(payload, output_dir / f'molit_apt_trade_nationwide_{payload["deal_ymd"]}.json')
+    write_seoul_export(payload, output_dir / f'{kind["prefix"]}_{payload["deal_ymd"]}.json')
     return manifest
 
 def write_manifest(month_dir, payload):
@@ -99,8 +109,9 @@ def write_manifest(month_dir, payload):
     atomic_json(month_dir / 'manifest.json', manifest)
     return manifest
 
-def merge_months(output_dir, months):
-    payloads = [json.loads((output_dir/'raw'/month/'nationwide.json').read_text()) for month in months]
+def merge_months(output_dir, months, kind='trade'):
+    spec = KINDS[kind]
+    payloads = [json.loads((output_dir/spec['raw']/month/'nationwide.json').read_text()) for month in months]
     if any(p['collection_status'] != 'complete' for p in payloads): raise RuntimeError('Cannot merge incomplete months')
     by_code = {}
     seen, duplicates = set(), 0
@@ -110,13 +121,14 @@ def merge_months(output_dir, months):
             target.setdefault('trades', [])
             for trade in district['trades']:
                 key = trade_key(trade)
-                if key in seen: duplicates += 1; continue
+                # 전월세 자료에는 동·호 구분이 없어 같은 층·같은 조건의 다른 세대 계약이 똑같은 행으로 온다. 원본 건수를 지킨다.
+                if kind == 'trade' and key in seen: duplicates += 1; continue
                 seen.add(key); target['trades'].append(trade)
     districts = []
     for code in sorted(by_code):
         district = by_code[code]; district['count'] = len(district['trades']); district['collection_status'] = 'complete'; districts.append(district)
-    merged = {'source':'국토교통부_아파트 매매 실거래가 자료 (data.go.kr 15126469)', 'scope':'전국 시·군·구', 'deal_ymds':months, 'deal_ymd':months[-1], 'merged_at':now(), 'collection_status':'complete', 'district_count':len(districts), 'collected_district_count':len(districts), 'count':sum(d['count'] for d in districts), 'duplicate_rows_removed':duplicates, 'month_manifests':[f'raw/{m}/manifest.json' for m in months], 'districts':districts}
-    output = output_dir / f'molit_apt_trade_nationwide_{months[0]}_{months[-1]}.json'; write_seoul_export(merged, output)
+    merged = {'source':spec['source'], 'kind':kind, 'scope':'전국 시·군·구', 'deal_ymds':months, 'deal_ymd':months[-1], 'merged_at':now(), 'collection_status':'complete', 'district_count':len(districts), 'collected_district_count':len(districts), 'count':sum(d['count'] for d in districts), 'duplicate_rows_removed':duplicates, 'month_manifests':[f'{spec["raw"]}/{m}/manifest.json' for m in months], 'districts':districts}
+    output = output_dir / f'{spec["prefix"]}_{months[0]}_{months[-1]}.json'; write_seoul_export(merged, output)
     return merged, output
 
 def registry_or_cached():
@@ -128,7 +140,7 @@ def registry_or_cached():
         print(f"지역 코드 사이트 연결 실패 · 동봉된 공식 목록({saved['retrieved_on']})으로 수집을 계속합니다.", flush=True); return registry
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__); parser.add_argument('--deal-ymd'); parser.add_argument('--months'); parser.add_argument('--output-dir',default='data'); parser.add_argument('--refresh',action='store_true'); parser.add_argument('--workers',type=int,choices=range(1,5),default=4); parser.add_argument('--min-interval',type=float,default=.25); parser.add_argument('--merge-only',action='store_true'); parser.add_argument('--manifest-only',action='store_true')
+    parser = argparse.ArgumentParser(description=__doc__); parser.add_argument('--deal-ymd'); parser.add_argument('--months'); parser.add_argument('--output-dir',default='data'); parser.add_argument('--refresh',action='store_true'); parser.add_argument('--workers',type=int,choices=range(1,5),default=4); parser.add_argument('--min-interval',type=float,default=.25); parser.add_argument('--merge-only',action='store_true'); parser.add_argument('--manifest-only',action='store_true'); parser.add_argument('--kind',choices=sorted(KINDS),default='trade',help='trade=매매, rent=전월세')
     args = parser.parse_args()
     try: months = expand_months(args.months) if args.months else [args.deal_ymd]
     except ValueError as error: parser.error(str(error))
@@ -136,21 +148,25 @@ def main():
     for month in months: MolitApartmentTradeCollector._validate('11110', month); datetime.strptime(month, '%Y%m')
     output_dir=Path(args.output_dir)
     if args.merge_only:
-        merged, output = merge_months(output_dir, months)
+        merged, output = merge_months(output_dir, months, args.kind)
         print(f"Merged {merged['count']} transactions → {output}; duplicates={merged['duplicate_rows_removed']}.")
         return
     if args.manifest_only:
         for month in months:
-            payload = json.loads((output_dir / 'raw' / month / 'nationwide.json').read_text())
-            manifest = write_manifest(output_dir / 'raw' / month, payload)
+            raw_dir = output_dir / KINDS[args.kind]['raw'] / month
+            payload = json.loads((raw_dir / 'nationwide.json').read_text())
+            manifest = write_manifest(raw_dir, payload)
             print(f"Updated manifest {month}; duplicates={manifest['duplicate_rows']}.")
         return
     load_dotenv(Path(__file__).resolve().parents[1]/'.env'); registry=registry_or_cached(); output_dir=Path(args.output_dir); limiter=GlobalRateLimiter(args.min_interval)
     for month in months:
-        collector=MolitApartmentTradeCollector(service_key_from_env(), rate_limiter=limiter); checkpoint=output_dir/'checkpoints'/f'nationwide_{month}.json'; payload=collect_month(registry,month,collector,checkpoint,args.refresh,args.workers); manifest=write_month(output_dir,payload)
+        spec=KINDS[args.kind]; collector=spec['collector'](service_key_from_env(), rate_limiter=limiter); checkpoint=output_dir/'checkpoints'/spec['checkpoint'].format(month=month)
+        try: payload=collect_month(registry,month,collector,checkpoint,args.refresh,args.workers,args.kind)
+        except MolitServiceKeyError as error: raise SystemExit(f'중단: {error}')
+        manifest=write_month(output_dir,payload)
         print(f"Saved {payload['count']} transactions; {payload['collected_district_count']}/{payload['district_count']} districts complete; calls={manifest['requests']['api_calls']}.")
         if payload['collection_status'] != 'complete': raise SystemExit(1)
     if len(months) > 1:
-        merged, output = merge_months(output_dir, months); print(f"Merged {merged['count']} transactions → {output}; duplicates={merged['duplicate_rows_removed']}.")
+        merged, output = merge_months(output_dir, months, args.kind); print(f"Merged {merged['count']} transactions → {output}; duplicates={merged['duplicate_rows_removed']}.")
 
 if __name__ == '__main__': main()

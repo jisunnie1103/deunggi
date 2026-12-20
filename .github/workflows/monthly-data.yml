@@ -1,0 +1,78 @@
+# 매달 국토교통부 실거래 데이터(매매 + 전월세, 최근 6개월)를 수집해 사이트에 반영한다.
+# 준비: 저장소 Settings → Secrets and variables → Actions 에 MOLIT_SERVICE_KEY(공공데이터포털 일반 인증키 Decoding) 등록
+# 수동 실행: Actions 탭 → "Monthly data update" → Run workflow (기간을 직접 넣을 수도 있음)
+name: Monthly data update
+
+on:
+  schedule:
+    - cron: '0 18 4 * *'   # 매월 4일 18:00 UTC = 매월 5일 03:00 KST
+  workflow_dispatch:
+    inputs:
+      months:
+        description: '수집 기간 YYYYMM..YYYYMM (비우면 지난달까지 최근 6개월)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monthly-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Decide month window
+        id: window
+        env:
+          INPUT_MONTHS: ${{ github.event.inputs.months }}
+        run: |
+          python3 -m collector.monthly_window "${INPUT_MONTHS}" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
+      - name: Check API key
+        env:
+          MOLIT_SERVICE_KEY: ${{ secrets.MOLIT_SERVICE_KEY }}
+        run: |
+          if [ -z "$MOLIT_SERVICE_KEY" ]; then echo "::error::MOLIT_SERVICE_KEY secret이 없습니다. 저장소 Secrets에 등록해주세요."; exit 1; fi
+
+      - name: Collect 매매
+        env:
+          MOLIT_SERVICE_KEY: ${{ secrets.MOLIT_SERVICE_KEY }}
+        run: python3 -m collector.fetch_nationwide --kind trade --months "${{ steps.window.outputs.months }}" --output-dir data
+
+      - name: Collect 전월세
+        env:
+          MOLIT_SERVICE_KEY: ${{ secrets.MOLIT_SERVICE_KEY }}
+        run: python3 -m collector.fetch_nationwide --kind rent --months "${{ steps.window.outputs.months }}" --output-dir data
+
+      - name: Build static files
+        run: |
+          # 지난번 상세 파일을 지우고 새로 만든다 (단지 좌표 *-complexes.json 은 유지)
+          python3 -c "import pathlib,re;[f.unlink() for f in pathlib.Path('data/districts').glob('*.json') if re.fullmatch(r'\d{5}(-\d{6})?\.json', f.name)]"
+          rm -rf data/rent
+          python3 -m collector.split_static_data --input "data/molit_apt_trade_nationwide_${{ steps.window.outputs.first }}_${{ steps.window.outputs.last }}.json" --output-dir data
+          python3 -m collector.split_rent_data --input "data/molit_apt_rent_nationwide_${{ steps.window.outputs.first }}_${{ steps.window.outputs.last }}.json" --output-dir data
+
+      - name: Test
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py'
+          for f in tests/*.cjs; do node "$f"; done
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/summary.json data/districts data/rent
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "data: monthly update ${{ steps.window.outputs.months }} (매매+전월세)"
+          git push

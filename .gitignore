@@ -15,3 +15,8 @@ data/checkpoints/
 
 # 발표 자료 등 공개하지 않는 파일
 *.pptx
+
+# 전월세: 월별 원본과 전국 병합 파일은 로컬 전용, 사이트에는 data/rent/ 만 배포
+data/raw_rent/
+data/molit_apt_rent_nationwide_*.json
+data/molit_apt_rent_nationwide_*.js

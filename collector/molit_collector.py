@@ -1,4 +1,4 @@
-"""국토교통부 아파트 매매 실거래가 OpenAPI 수집기."""
+"""국토교통부 아파트 매매·전월세 실거래가 OpenAPI 수집기."""
 from __future__ import annotations
 
 from collections import Counter
@@ -13,6 +13,8 @@ from urllib.request import urlopen
 from xml.etree import ElementTree as ET
 
 ENDPOINT = "https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev"
+# 아파트 전월세 실거래가 자료 (data.go.kr 15126474). 매매와 별도로 활용신청해야 같은 키로 호출할 수 있다.
+RENT_ENDPOINT = "https://apis.data.go.kr/1613000/RTMSDataSvcAptRent/getRTMSDataSvcAptRent"
 
 
 class MolitRequestError(RuntimeError):
@@ -21,6 +23,10 @@ class MolitRequestError(RuntimeError):
 
 class MolitQuotaExceeded(RuntimeError):
     """data.go.kr result code 22: stop rather than masking a daily quota block."""
+
+
+class MolitServiceKeyError(RuntimeError):
+    """The key is not registered for this API (활용신청 미승인): stop immediately."""
 
 
 @dataclass
@@ -66,6 +72,7 @@ class MolitApartmentTradeCollector:
     rate_limiter: GlobalRateLimiter | None = None
     stats: RequestStats = field(default_factory=RequestStats)
     max_attempts: int = 4
+    endpoint = ENDPOINT
 
     def fetch_month(self, *, lawd_cd: str, deal_ymd: str) -> tuple[list[dict], dict]:
         """Fetch one municipality/month, retaining declared total and page metadata."""
@@ -100,6 +107,10 @@ class MolitApartmentTradeCollector:
             try:
                 root = ET.fromstring(self._fetch(url))
                 code = self._text(root, "header/resultCode")
+                auth = self._text(root, "cmmMsgHeader/returnReasonCode")
+                if auth:
+                    # data.go.kr gateway errors (e.g. 30 = SERVICE_KEY_IS_NOT_REGISTERED_ERROR) are not retryable.
+                    raise MolitServiceKeyError(f"data.go.kr 인증 오류 {auth}: {self._text(root, 'cmmMsgHeader/errMsg')} · 이 API의 활용신청 승인 여부를 확인하세요.")
                 if code and code != "000":
                     with self.stats.lock:
                         self.stats.result_codes[code] += 1
@@ -110,8 +121,23 @@ class MolitApartmentTradeCollector:
                         raise MolitRequestError(f"MOLIT API error 23: {message}")
                     raise RuntimeError(f"MOLIT API error {code}: {message}")
                 return root
-            except MolitQuotaExceeded:
+            except (MolitQuotaExceeded, MolitServiceKeyError):
                 raise
+            except HTTPError as error:
+                body = error.read() if hasattr(error, "read") else b""
+                if b"SERVICE_KEY_IS_NOT_REGISTERED" in body or b"returnReasonCode>30" in body:
+                    raise MolitServiceKeyError("data.go.kr 인증 오류 30: 등록되지 않은 서비스키 · 이 API의 활용신청 승인 여부를 확인하세요.") from error
+                last_error = error
+                with self.stats.lock:
+                    self.stats.http_errors[str(error.code)] += 1
+                if attempt + 1 == self.max_attempts:
+                    break
+                delay = 2 ** attempt
+                with self.stats.lock:
+                    self.stats.retries += 1
+                if self.rate_limiter:
+                    self.rate_limiter.cool_down(delay)
+                time.sleep(delay)
             except (HTTPError, URLError, TimeoutError, MolitRequestError) as error:
                 last_error = error
                 status = getattr(error, "code", None)
@@ -129,7 +155,7 @@ class MolitApartmentTradeCollector:
         raise MolitRequestError(f"MOLIT request exhausted after {self.max_attempts} attempts: {last_error}")
 
     def _url(self, lawd_cd: str, deal_ymd: str, page: int) -> str:
-        return f"{ENDPOINT}?{urlencode({'serviceKey': self.service_key, 'LAWD_CD': lawd_cd, 'DEAL_YMD': deal_ymd, 'numOfRows': 1000, 'pageNo': page})}"
+        return f"{self.endpoint}?{urlencode({'serviceKey': self.service_key, 'LAWD_CD': lawd_cd, 'DEAL_YMD': deal_ymd, 'numOfRows': 1000, 'pageNo': page})}"
 
     def _fetch(self, url: str) -> bytes:
         if self.fetch_bytes:
@@ -187,3 +213,26 @@ class MolitApartmentTradeCollector:
             return date(int(y), int(m), int(d)).isoformat()
         except ValueError:
             return None
+
+
+class MolitApartmentRentCollector(MolitApartmentTradeCollector):
+    """아파트 전월세 실거래가. 월세액이 0이면 전세, 0보다 크면 월세로 분류한다."""
+    endpoint = RENT_ENDPOINT
+
+    @classmethod
+    def _normalize(cls, item: ET.Element, lawd_cd: str) -> dict:
+        year, month, day = (cls._int(cls._text(item, key)) for key in ("dealYear", "dealMonth", "dealDay"))
+        deposit = cls._int(cls._text(item, "deposit")) * 10_000
+        monthly = cls._int(cls._text(item, "monthlyRent")) * 10_000
+        pre_deposit, pre_monthly = cls._text(item, "preDeposit"), cls._text(item, "preMonthlyRent")
+        renewal = cls._text(item, "useRRRight")
+        return {"lawd_cd": lawd_cd, "apartment_name": cls._text(item, "aptNm"), "deal_date": date(year, month, day).isoformat(),
+                "rent_type": "wolse" if monthly > 0 else "jeonse",
+                "deposit_krw": deposit, "monthly_rent_krw": monthly,
+                "area_sqm": float(cls._text(item, "excluUseAr") or 0), "floor": cls._int(cls._text(item, "floor")),
+                "build_year": cls._int(cls._text(item, "buildYear")), "dong": cls._text(item, "umdNm"), "jibun": cls._text(item, "jibun"),
+                "contract_term": cls._text(item, "contractTerm") or None,
+                "contract_type": cls._text(item, "contractType") or None,
+                "renewal_right_used": (renewal == "사용") if renewal else None,
+                "prev_deposit_krw": cls._int(pre_deposit) * 10_000 if pre_deposit else None,
+                "prev_monthly_rent_krw": cls._int(pre_monthly) * 10_000 if pre_monthly else None}

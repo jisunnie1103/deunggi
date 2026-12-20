@@ -542,3 +542,23 @@ label.has-unit-toggle { position: relative; }
   .dashboard-view > .filters.is-open .filter-fields { padding-bottom: 28px !important; }
   .dashboard-view > .filters.is-open .filter-fields.has-more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent); }
 }
+
+/* 거래 유형 전환 (매매·전세·월세) — GNB의 1차 선택. 유형마다 색을 달리해 지금 보는 자료를 바로 알 수 있게 함 */
+:root { --deal-trade: #8A4A12; --deal-jeonse: #1D6F63; --deal-wolse: #5A4A9E; }
+.deal-switch { display: inline-flex; padding: 4px; gap: 2px; border-radius: 12px; background: #F1ECE4; border: 1px solid #E4DCCF; }
+.deal-switch a { min-width: 58px; padding: 8px 16px; border-radius: 9px; font-size: 15px; font-weight: 700; color: #6B6358; text-align: center; text-decoration: none; white-space: nowrap; line-height: 1.2; transition: background .15s, color .15s; }
+.deal-switch a:hover { color: #2B2722; background: rgba(255,255,255,.6); }
+.deal-switch a[aria-current="page"] { color: #fff; box-shadow: 0 1px 3px rgba(43,39,34,.18); }
+.deal-switch a[data-deal="trade"][aria-current="page"] { background: var(--deal-trade); }
+.deal-switch a[data-deal="jeonse"][aria-current="page"] { background: var(--deal-jeonse); }
+.deal-switch a[data-deal="wolse"][aria-current="page"] { background: var(--deal-wolse); }
+.deal-switch a:focus-visible { outline: 2px solid #2B2722; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .deal-switch { padding: 3px; border-radius: 10px; }
+  .deal-switch a { min-width: 0; padding: 6px 11px; font-size: 14px; border-radius: 8px; }
+}
+/* 전세·월세에는 등기·계약해제 자료가 없어 메뉴를 숨김 */
+body[data-deal] .app-header nav a[data-page="status"] { display: none !important; }
+/* 전세·월세의 네 번째 지표(신규 계약·보증금)는 계약해제 빨강을 쓰지 않음 */
+body[data-deal] .kpi:nth-child(4) .kpi-icon { color: var(--accent-ink); }
+body[data-deal] .kpi:nth-child(4) .kpi-value:not(.green) .kpi-pct { background: var(--surface, #F1ECE4); color: var(--ink, #4A453E); }
