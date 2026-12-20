@@ -219,25 +219,35 @@ tbody tr:hover td { background: var(--hover-field) !important; }
 .price-pin, .map-legend { --pin: var(--deal-trade); --pin-fill: var(--deal-trade-fill); --pin-text: var(--deal-trade-text); }
 body[data-deal="jeonse"] .price-pin, body[data-deal="jeonse"] .map-legend { --pin: var(--deal-jeonse); --pin-fill: var(--deal-jeonse-fill); --pin-text: var(--deal-jeonse-text); }
 body[data-deal="wolse"] .price-pin, body[data-deal="wolse"] .map-legend { --pin: var(--deal-wolse); --pin-fill: var(--deal-wolse-fill); --pin-text: var(--deal-wolse-text); }
-.price-pin { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 6px 0 3px; white-space: nowrap; background: var(--card); color: var(--ink); border: 1px solid var(--pin); border-radius: var(--r-label); font: inherit; font-size: 12px; font-weight: 500; line-height: 18px; letter-spacing: 0; cursor: pointer; box-shadow: none; font-variant-numeric: tabular-nums; }
+.price-pin { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; height: 46px; padding: 5px 9px 5px 7px; white-space: nowrap; background: var(--card); color: var(--ink); border: 1px solid var(--pin); border-radius: var(--r-chip); font: inherit; font-size: 12px; font-weight: 500; line-height: 17px; letter-spacing: 0; cursor: pointer; box-shadow: var(--shadow-pin); font-variant-numeric: tabular-nums; transform: translateY(-6px); text-align: left; }
+.price-pin::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 8px; height: 8px; margin-left: -4px; background: inherit; border: solid var(--pin); border-width: 0 1px 1px 0; transform: rotate(45deg); border-bottom-right-radius: 2px; }
+.pin-l1 { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; line-height: 18px; }
+.pin-l2 { padding-left: 22px; font-size: 12px; line-height: 17px; }
 .pin-glyph { display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: var(--r-chip); background: var(--pin-fill, var(--deal-trade-fill)); color: var(--on-ink); font-style: normal; font-size: 12px; font-weight: 600; line-height: 1; }
-.price-pin .pin-name { max-width: 88px; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
-.price-pin .pin-area { color: var(--ink-2); }
+.price-pin .pin-name { max-width: 120px; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+.price-pin .pin-area, .price-pin .pin-sep { color: var(--ink-2); }
 .price-pin .pin-price { font-size: 12px; font-weight: 600; color: var(--pin-text); }
-.price-pin.is-selected, .price-pin:hover, .price-pin:focus-visible { background: var(--pin-fill); border-color: var(--pin-fill); box-shadow: 0 1px 2px var(--shadow-sel); }
-.price-pin.is-selected .pin-name, .price-pin.is-selected .pin-area, .price-pin.is-selected .pin-price,
-.price-pin:hover .pin-name, .price-pin:hover .pin-area, .price-pin:hover .pin-price, .price-pin:focus-visible .pin-name, .price-pin:focus-visible .pin-price, .price-pin:focus-visible .pin-area { color: var(--on-ink); }
+.price-pin.is-selected, .price-pin:hover, .price-pin:focus-visible { background: var(--pin-fill); border-color: var(--pin-fill); }
+.price-pin.is-selected .pin-name, .price-pin.is-selected .pin-area, .price-pin.is-selected .pin-sep, .price-pin.is-selected .pin-price,
+.price-pin:hover .pin-name, .price-pin:hover .pin-area, .price-pin:hover .pin-sep, .price-pin:hover .pin-price, .price-pin:focus-visible .pin-name, .price-pin:focus-visible .pin-price, .price-pin:focus-visible .pin-area, .price-pin:focus-visible .pin-sep { color: var(--on-ink); }
 .price-pin.is-selected .pin-glyph, .price-pin:hover .pin-glyph, .price-pin:focus-visible .pin-glyph { background: var(--on-ink); color: var(--pin-fill); }
 .price-pin:focus-visible { outline: 2px solid var(--focus) !important; outline-offset: 2px !important; }
 .price-pin.is-stale { border-color: var(--out-line); }
+.price-pin.is-stale::after { border-color: var(--out-line); }
 .price-pin.is-stale .pin-glyph { background: var(--out-line); }
-.price-pin.is-stale .pin-name, .price-pin.is-stale .pin-area, .price-pin.is-stale .pin-price { color: var(--faded); }
+.price-pin.is-stale .pin-name, .price-pin.is-stale .pin-area, .price-pin.is-stale .pin-sep, .price-pin.is-stale .pin-price { color: var(--faded); }
 .price-pin.is-stale.is-selected, .price-pin.is-stale:hover, .price-pin.is-stale:focus-visible { background: var(--pin-fill); border-color: var(--pin-fill); }
-.price-pin.is-stale.is-selected .pin-name, .price-pin.is-stale.is-selected .pin-area, .price-pin.is-stale.is-selected .pin-price,
+.price-pin.is-stale.is-selected::after, .price-pin.is-stale:hover::after, .price-pin.is-stale:focus-visible::after { border-color: var(--pin-fill); }
+.price-pin.is-stale.is-selected .pin-name, .price-pin.is-stale.is-selected .pin-area, .price-pin.is-stale.is-selected .pin-sep, .price-pin.is-stale.is-selected .pin-price,
 .price-pin.is-stale:hover .pin-name, .price-pin.is-stale:hover .pin-price, .price-pin.is-stale:focus-visible .pin-name, .price-pin.is-stale:focus-visible .pin-price { color: var(--on-ink); }
 .price-pin.is-stale.is-selected .pin-glyph, .price-pin.is-stale:hover .pin-glyph, .price-pin.is-stale:focus-visible .pin-glyph { background: var(--on-ink); color: var(--pin-fill); }
-.pins-compact .price-pin .pin-area { display: none; }
-.pins-compact .price-pin .pin-name { max-width: 64px; }
+.price-pin.is-selected::after, .price-pin:hover::after, .price-pin:focus-visible::after { border-color: var(--pin-fill); }
+/* 레벨 5 축약: 1줄(유형 칩 + 가격만) */
+.pins-compact .price-pin { flex-direction: row; align-items: center; gap: 4px; height: 26px; padding: 3px 8px 3px 4px; }
+.pins-compact .price-pin .pin-l1 { display: contents; }
+.pins-compact .price-pin .pin-name, .pins-compact .price-pin .pin-area, .pins-compact .price-pin .pin-sep { display: none; }
+.pins-compact .price-pin .pin-l1 .pin-glyph { order: 0; }
+.pins-compact .price-pin .pin-l2 { order: 1; padding-left: 0; }
 
 /* 범례 박스 (지도 좌하단) */
 .map-legend { border-radius: var(--r-group) !important; position: absolute; z-index: 460; left: 16px; bottom: 148px; display: grid; gap: 4px; padding: 8px 10px; background: var(--card); border: 1px solid var(--line-head); border-radius: var(--r-card); font-size: 12px; line-height: 18px; color: var(--ink-2); }
@@ -307,7 +317,7 @@ table td, .pagination, .insights-head, .map-insights table.trade-table tr, table
 .bar-track, .bar-track i, .lag-track, .status-stack { border-radius: var(--r-control) !important; }
 .tabs, .tabs button { border-radius: var(--r-control) !important; }
 .rank-provinces .outline-link, .rank-crumb button, .rank-crumb b { border-radius: var(--r-control) !important; }
-.search-field input, .toolbar select, .filters select, .month-picker-button, .month-field > .period-select { border-radius: var(--r-control) !important; padding-left: 14px !important; }
+.search-field input, .toolbar select, .filters select, .month-picker-button, .month-field > .period-select { border-radius: var(--r-control) !important; }
 .unit-toggle { border-radius: var(--r-control) !important; }
 .market-chart .trend-chart { width: 100%; height: 240px; }
 .kpi-value .kpi-delta { font-size: 24px; line-height: 32px; font-weight: 600; margin: 0; }
@@ -332,3 +342,54 @@ body[data-deal="wolse"] .metric-bubble::before { background: var(--deal-wolse); 
 /* 돋보기 버튼 */
 .table-button { display: inline-flex; align-items: center; gap: 6px; }
 .btn-ico { flex: none; }
+
+/* ── v22: 검색 입력 아이콘 간격, 셀렉트 화살표, 파스텔 태그, 캔버스 ── */
+.search-field input { padding-left: 46px !important; padding-right: 16px !important; }
+.search-field .ui-icon { left: 16px; width: 18px; height: 18px; }
+.dashboard-view .map-search, .map-search { gap: 10px; padding-left: 16px; }
+.map-search > .ui-icon { flex: none; }
+.map-search input { padding: 0 !important; }
+html body select, html body .filters select, html body .toolbar select, html body .month-field > .period-select { -webkit-appearance: none !important; appearance: none !important; background-image: var(--chev-select) !important; background-repeat: no-repeat !important; background-position: right 16px center !important; background-size: 12px 8px !important; padding-right: 40px !important; text-overflow: ellipsis; }
+html body .filters select, html body .dashboard-view .filters select, html body .toolbar select, html body .sort-label select, html body .month-field > .period-select, html body #monthCalendarYear { padding-left: 14px !important; padding-right: 40px !important; }
+.month-field > .period-select { width: 100px !important; }
+.badge, .tag, .beta { display: inline-flex !important; align-items: center; height: auto !important; padding: 4px 10px !important; border: 0 !important; border-radius: 999px !important; font-size: 13px !important; font-weight: 500 !important; line-height: 18px !important; white-space: nowrap; background: var(--tag-neutral-bg) !important; color: var(--tag-neutral-fg) !important; }
+.badge.new, .tag { background: var(--tag-blue-bg) !important; color: var(--tag-blue-fg) !important; }
+.badge.reg { background: var(--tag-green-bg) !important; color: var(--tag-green-fg) !important; }
+.badge.cancel { background: var(--tag-red-bg) !important; color: var(--tag-red-fg) !important; }
+.badge.pending { background: var(--tag-yellow-bg) !important; color: var(--tag-yellow-fg) !important; }
+.badge.neutral { background: var(--tag-neutral-bg) !important; color: var(--tag-neutral-fg) !important; }
+
+/* ── v22: 시장 통계 — 스코어카드 패턴(KPI 타일 + 증감, 비교 기간 세그먼트, 추이 카드) ── */
+.cmp-bar { display: flex; justify-content: flex-end; margin: 0 0 12px; }
+.cmp-bar .tabs { display: inline-flex; gap: 2px; padding: 3px; background: var(--field); }
+.cmp-bar .tabs button { font-size: 14px; padding: 6px 14px; min-height: 32px; }
+.cmp-note { font-size: 13px; color: var(--ink-3); }
+.market-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.market-kpis .kpi { padding: 20px; background: var(--card); border: 0 !important; }
+.kpi-trend { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; font-size: 14px; font-weight: 400; line-height: 20px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; vertical-align: 3px; }
+.trend-ico { flex: none; color: var(--ink-3); }
+.trend-ico.is-good { color: var(--delta-good); } .trend-ico.is-warn { color: var(--delta-warn); } .trend-ico.is-bad { color: var(--delta-bad); }
+.trend-sfx { margin-left: 2px; }
+@media (max-width: 1199px) { .market-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .market-kpis { grid-template-columns: minmax(0, 1fr); } }
+.market-trends { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+@media (max-width: 899px) { .market-trends { grid-template-columns: minmax(0, 1fr); } }
+.market-trends .trend-card { margin: 0; padding: 20px; }
+.trend-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+.trend-head h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink); }
+.trend-cur { font-size: 14px; color: var(--ink-3); }
+.trend-card .trend-chart { width: 100%; height: auto; display: block; }
+.trend-card .chart-grid { stroke: var(--kpi-line); stroke-width: 1; fill: none; }
+.trend-card .chart-tick { font-size: 12px; fill: var(--ink-3); }
+.trend-card { --series: var(--deal-trade-fill); }
+body[data-deal="jeonse"] .trend-card { --series: var(--deal-jeonse-fill); }
+body[data-deal="wolse"] .trend-card { --series: var(--deal-wolse-fill); }
+.tl-s0 { stop-color: var(--series); stop-opacity: .3; } .tl-s1 { stop-color: var(--series); stop-opacity: .04; }
+.tl-cur { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.tl-dot { fill: var(--series); }
+.tl-prev { fill: none; stroke: var(--faded); stroke-width: 1; stroke-dasharray: 4 4; }
+.trend-legend { display: flex; justify-content: center; gap: 16px; margin-top: 8px; font-size: 12px; color: var(--ink-3); }
+.trend-legend .lg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.trend-legend .lg-dot.cur { background: var(--series); } .trend-legend .lg-dot.prev { background: var(--faded); }
+html body .month-field > .period-select { width: 84px !important; }
+html body .month-field > .month-picker-button { min-width: 0 !important; padding-inline: 10px !important; overflow: hidden; }

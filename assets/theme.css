@@ -1,6 +1,6 @@
 /* ===== 색 토큰 (한 곳에서만 정의). 값 교체는 이 블록만 고치면 된다. 팔레트 v2.0 (design/color-palette-v2.0.md), 거래유형 세트 1 임시 적용 ===== */
 :root {
-  --canvas: #FAFAFA; --card: #FFFFFF; --field: #F1F2F3; --hover-field: var(--canvas);
+  --canvas: #F3F4F5; --card: #FFFFFF; --field: #F1F2F3; --hover-field: var(--canvas);
   --line: #E6E7E9; --line-head: #D2D4D7; --kpi-line: #ECEDEF;
   --ink: #1F2022; --ink-2: #3C3F43; --ink-3: #5C5F63; --on-ink: #FFFFFF;
   --faded: #6E7074; --out-line: #A4A4A4;
@@ -8,13 +8,21 @@
   --focus: #2F73C6;
   --up: #B94E38; --up-tint: #FBEEEA; --down: #2A6AB8; --down-tint: #EBF4FE;
   /* 거래유형: --deal-X 원색 면(막대·테두리·차트 선), -fill AA 면(흰 글자), -text 글자, -tint 배경 */
-  /* 세트 1 (적용): 블루 · 민트 · 라벤더 */
+  /* 세트 1 (확정): 블루 · 민트 · 라벤더 */
   --deal-trade: #61A6F6; --deal-trade-fill: #2F73C6; --deal-trade-text: #2A6AB8; --deal-trade-tint: #EBF4FE;
   --deal-jeonse: #4FBFA8; --deal-jeonse-fill: #1F7A68; --deal-jeonse-text: #1F7A68; --deal-jeonse-tint: #E8F6F2;
   --deal-wolse: #9B8CF0; --deal-wolse-fill: #6A5CD0; --deal-wolse-text: #5E50C4; --deal-wolse-tint: #F0EEFD;
-  /* 세트 2 (블루 · 그린 · 바이올렛): 전세 #78C98C / #35824C / #2D7A45 / #EBF7EE, 월세 #B48CF0 / #8454CC / #6B3FB8 / #F4EEFD (매매는 세트 1과 동일) */
-  /* 세트 3 (블루 · 세이지 · 더스티 릴락): 전세 #8DBBA0 / #4F7A65 / #44705B / #EAF2EE, 월세 #A99BD6 / #7468B0 / #65599E / #EFEDF8 (매매는 세트 1과 동일) */
   --shadow-sel: rgba(31,32,34,.25);
+  --shadow-pin: 0 1px 2px rgb(31 32 34 / .08), 0 2px 8px rgb(31 32 34 / .06);
+  /* 태그(파스텔 알약): 배경/글자 쌍, 글자색은 배경 위 AA(4.5:1) 이상 */
+  --tag-blue-bg: #E3EFFD; --tag-blue-fg: #1B5499;
+  --tag-green-bg: #DFF3E8; --tag-green-fg: #1A6A43;
+  --tag-red-bg: #FBE7E2; --tag-red-fg: #9A3623;
+  --tag-yellow-bg: #FFF1CC; --tag-yellow-fg: #664500;
+  --delta-good: #1A6A43; --delta-warn: #B7791F; --delta-bad: var(--up);
+  --tag-neutral-bg: #E8EAEC; --tag-neutral-fg: #3C3F43;
+  /* 셀렉트 화살표(배경 이미지는 currentColor 불가 → ink-3 #5C5F63 직접 인코딩, 이 블록의 예외) */
+  --chev-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%235C5F63' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E");
   /* 모서리: 큰 카드·패널 20 / 내부 그룹·행 12 / KPI 16 / 버튼·입력·세그먼트 알약 / 글리프·아이콘 칩 8 / 지도 라벨 6 */
   --r-card: 20px; --r-group: 12px; --r-kpi: 16px; --r-control: 999px; --r-chip: 8px; --r-label: 6px;
 }
@@ -24,7 +32,7 @@
   --brand: var(--ink); --brand-ink: var(--ink); --brand-soft: var(--field); --on-brand: var(--on-ink);
   --accent-ink: var(--ink-2); --accent-soft: var(--field);
   --status-registered: var(--ink-2); --status-pending: var(--faded); --status-cancelled: var(--up);
-  --shadow-float: none; --shadow-pin: none;
+  --shadow-float: none;
   --blue: var(--brand); --blue-soft: var(--brand-soft); --muted: var(--ink-3); --bg: var(--canvas); --green: var(--status-registered);
   color: var(--ink); background: var(--canvas);
 }
