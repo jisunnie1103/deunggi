@@ -505,3 +505,17 @@ html body .pick-region .pick-region-list .chip small { font-size: 12px; font-wei
 html body .pick-region .pick-region-list .chip:hover, html body .pick-region .pick-region-list .chip:focus-visible { border-color: var(--deal-trade-fill) !important; color: var(--ink) !important; }
 html body[data-deal="jeonse"] .pick-region .pick-region-list .chip:hover, html body[data-deal="jeonse"] .pick-region .pick-region-list .chip:focus-visible { border-color: var(--deal-jeonse-fill) !important; }
 html body[data-deal="wolse"] .pick-region .pick-region-list .chip:hover, html body[data-deal="wolse"] .pick-region .pick-region-list .chip:focus-visible { border-color: var(--deal-wolse-fill) !important; }
+
+/* 동·구 라벨(줌 레벨 6 이상): 거래유형 fill 색 2줄 pill, 단지 라벨과 같은 그림자·꼬리 */
+.region-pin { --pin-fill: var(--deal-trade-fill); }
+body[data-deal="jeonse"] .region-pin { --pin-fill: var(--deal-jeonse-fill); }
+body[data-deal="wolse"] .region-pin { --pin-fill: var(--deal-wolse-fill); }
+.region-pin { position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 44px; padding: 6px 12px; white-space: nowrap; background: var(--pin-fill); color: var(--on-ink); border: 0; border-radius: var(--r-group); box-shadow: var(--shadow-pin); font: inherit; cursor: pointer; transform: translateY(-6px); font-variant-numeric: tabular-nums; }
+.region-pin::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; margin-left: -4px; background: var(--pin-fill); transform: rotate(45deg); border-bottom-right-radius: 2px; }
+.region-pin .rp-l1 { font-size: 13px; font-weight: 600; line-height: 18px; }
+.region-pin .rp-l2 { font-size: 12px; font-weight: 500; line-height: 16px; opacity: .92; }
+.region-pin.size-2 { min-height: 52px; padding: 8px 16px; }
+.region-pin.size-2 .rp-l1 { font-size: 15px; line-height: 20px; }
+.region-pin.size-2 .rp-l2 { font-size: 13px; }
+.region-pin:hover, .region-pin:focus-visible { filter: brightness(1.12); }
+.region-pin:focus-visible { outline: 2px solid var(--focus) !important; outline-offset: 2px !important; }

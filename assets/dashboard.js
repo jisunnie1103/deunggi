@@ -265,7 +265,6 @@ function priceLayer(complexes,code){const latest=complexLatest(code),ovs=[];cons
    vis=vis.filter(o=>{const c=o.getContent(),pt=proj.containerPointFromCoords(o.getPosition()),cw=t=>[...t].reduce((n,ch)=>n+(ch.charCodeAt(0)>255?1:.56),0),q=s=>c.querySelector(s)?.textContent||'',compact=lv>PIN_FULL,w=compact?Math.ceil(12*cw(q('.pin-price'))+36):Math.ceil(Math.max(22+Math.min(120,13*cw(q('.pin-name'))),12*cw(q('.pin-area')+' / '+q('.pin-price'))+22)+18),h=(compact?26:46)+8,x=pt.x-w/2,y=pt.y-h;if(boxes.some(b=>x<b.x+b.w&&x+w>b.x&&y<b.y+b.h&&y+h>b.y))return false;boxes.push({x,y,w,h});return true;});}}catch(e){}
   const show=new Set(vis);ovs.forEach(o=>o.setMap(show.has(o)?map:null));};sync();kakao.maps.event.addListener(map,'zoom_changed',sync);
  return {count:ovs.length,recent:ovs.filter(o=>o.getContent().classList.contains('is-recent')).length,dots:complexes};}
-function complexMarker(item){const marker=new kakao.maps.Marker({position:new kakao.maps.LatLng(item.lat,item.lng),title:item.apartment_name});const html=`<div class="complex-info"><strong>${esc(item.apartment_name)}</strong><span>${count(item.trade_count)}건 · 최근 ${esc(formatDate(item.latest_trade_date))}</span><span>${RENT?'최근 매매가 ':''}${eok(item.latest_trade_price)}억원</span><button type="button" data-apt="${esc(item.apartment_name)}" data-gu="${esc(item.lawd_cd)}">${SEARCH_ICO}거래 보기</button></div>`;kakao.maps.event.addListener(marker,'click',()=>new kakao.maps.InfoWindow({content:html,removable:true}).open(map,marker));return marker;}
 
 const shortCount=v=>v>=10000?(v/10000).toFixed(v>=100000?0:1).replace(/\.0$/,'')+'만':count(v);
 const metricInfo={volume:{label:'매매 거래량',unit:'건',val:g=>g.count||0,fmt:v=>count(v)+'건',short:shortCount},price:{label:'실거래 중위가',unit:'억',val:g=>g.median||0,fmt:v=>v?money(v)+UNIT1:'-',short:v=>v?money(v)+UNIT1:'-'},cancel:{label:RENT?'갱신 계약 건수':'계약해제 건수',unit:'건',val:g=>(RENT?g.renew:g.cancel)||0,fmt:v=>count(v)+'건',short:shortCount}};
@@ -290,12 +289,30 @@ function setMetric(v){metric=v;document.querySelectorAll('[data-metric]').forEac
 let mapSizeObserver=null;
 function relayoutMap(){if(!map||typeof map.relayout!=='function')return;const c=map.getCenter?map.getCenter():null;map.relayout();if(c&&map.setCenter)map.setCenter(c);}
 function watchMapSize(el){try{mapSizeObserver?.disconnect();if(!('ResizeObserver' in window))return;let t=0;mapSizeObserver=new ResizeObserver(()=>{cancelAnimationFrame(t);t=requestAnimationFrame(relayoutMap);});mapSizeObserver.observe(el);}catch(e){}}
+// 줌 레벨별 라벨: ≤5 단지 라벨, 6~7 동 라벨(동 단위 집계), ≥8 구 라벨(구 전체 집계). 동·구 라벨은 현재 거래유형 fill 색 2줄 pill
+const REGION_DONG_MIN=6,REGION_GU_MIN=8;
+function regionLabelLayer(complexes,code){
+ const ts=priced().filter(t=>!t._aggregate&&t.lawd_cd===code);if(!ts.length||!complexes.length)return {count:0};
+ const medP=a=>med(a.map(t=>t.price_krw)),fmtP=v=>v==null?'—':WOLSE?`${Math.round(v/1e4).toLocaleString('ko-KR')}만`:`${eok(v)}억`;
+ const names=new Map(),byDong=new Map();for(const t of ts){const k=t.dong||'동 미상';if(!byDong.has(k))byDong.set(k,[]);byDong.get(k).push(t);}
+ const cByDong=new Map();for(const c of complexes){if(c.lat==null||c.lng==null)continue;const k=c.dong||'동 미상';if(!cByDong.has(k))cByDong.set(k,[]);cByDong.get(k).push(c);}
+ const avg=cs=>[cs.reduce((n,c)=>n+c.lat,0)/cs.length,cs.reduce((n,c)=>n+c.lng,0)/cs.length];
+ const maxN=Math.max(...[...byDong.values()].map(a=>a.length));
+ const make=(name,list,pos,kind)=>{const n=list.length,big=n>=Math.max(15,maxN*.5)||kind==='gu';const el=document.createElement('button');el.type='button';el.className=`region-pin is-${kind} ${big?'size-2':'size-1'}`;el.innerHTML=`<span class="rp-l1">${esc(name)} ${count(n)}건</span><span class="rp-l2">${fmtP(medP(list))}</span>`;el.setAttribute('aria-label',`${name} ${DEAL} ${count(n)}건 중위 ${fmtP(medP(list))}. 누르면 확대`);el.title=`${name} · ${DEAL} ${count(n)}건 · 중위 ${fmtP(medP(list))}`;
+  const ov=new kakao.maps.CustomOverlay({position:new kakao.maps.LatLng(pos[0],pos[1]),content:el,yAnchor:1,zIndex:big?4:2});ov.__n=n;ov.__name=name;
+  el.addEventListener('click',()=>{const lv=map.getLevel();try{map.setCenter(ov.getPosition());}catch(e){}map.setLevel(Math.max(kind==='gu'?REGION_DONG_MIN:PIN_MAX-1,lv-2),{anchor:ov.getPosition()});});return ov;};
+ const dongs=[...byDong].map(([k,list])=>{const cs=cByDong.get(k)||[];if(!cs.length)return null;const traded=new Set(list.map(t=>t.apartment_name)),hit=cs.filter(c=>traded.has(c.apartment_name));return make(k,list,avg(hit.length?hit:cs),'dong');}).filter(Boolean);
+ const allPts=complexes.filter(c=>c.lat!=null&&c.lng!=null),gu=allPts.length?make(complexes[0].district||regionName(),ts,avg(allPts),'gu'):null;
+ const sync=()=>{const lv=map.getLevel();let vis=[];if(lv>=REGION_GU_MIN)vis=gu?[gu]:[];else if(lv>=REGION_DONG_MIN)vis=dongs.slice();
+  try{const proj=map.getProjection();if(vis.length>1&&proj&&proj.containerPointFromCoords){const boxes=[];vis.sort((a,b)=>b.__n-a.__n);vis=vis.filter(o=>{const c=o.getContent(),pt=proj.containerPointFromCoords(o.getPosition()),w=Math.ceil([...(c.querySelector('.rp-l1')?.textContent||'')].reduce((n,ch)=>n+(ch.charCodeAt(0)>255?14:7.5),0)+28),h=52,x=pt.x-w/2,y=pt.y-h;if(boxes.some(b=>x<b.x+b.w&&x+w>b.x&&y<b.y+b.h&&y+h>b.y))return false;boxes.push({x,y,w,h});return true;});}}catch(e){}
+  const show=new Set(vis);dongs.concat(gu?[gu]:[]).forEach(o=>o.setMap(show.has(o)?map:null));};
+ sync();kakao.maps.event.addListener(map,'zoom_changed',sync);return {count:dongs.length};}
 async function initMap(){
  const el=$('map');if(!el)return;if(!window.kakao?.maps){el.innerHTML='<div class="fallback-map"><p>Kakao 지도를 불러오지 못했습니다. 도메인 등록과 네트워크 연결을 확인해주세요.</p></div>';return;}
  map=new kakao.maps.Map(el,{center:new kakao.maps.LatLng(37.55,127.0),level:9});watchMapSize(el);try{kakao.maps.event.addListener(map,'idle',saveMapView)}catch(e){}
  const code=$('region').value;
  if(code!=='all'){
-  try{const [complexes]=await Promise.all([ensureComplexes(code),ensureDistrict(code)]);if(complexes.length)map.setBounds(kakaoBounds(complexes.map(c=>[c.lat,c.lng])));const layer=priceLayer(complexes,code);const markers=complexes.map(complexMarker);const cl=new kakao.maps.MarkerClusterer({map,averageCenter:true,minLevel:PIN_MAX+1,markers,...clusterOpts()});const toggleDots=()=>{const on=map.getLevel()>PIN_MAX;cl.clear();if(on)cl.addMarkers(markers);};toggleDots();kakao.maps.event.addListener(map,'zoom_changed',toggleDots);mapMessage(`기간 내 ${DEAL} 단지 ${count(layer.recent)}곳 · 가격은 최근 거래 1건 기준${RENT?'':' · 회색 라벨은 기간 내 거래 없음'}`);}
+  try{const [complexes]=await Promise.all([ensureComplexes(code),ensureDistrict(code)]);if(complexes.length)map.setBounds(kakaoBounds(complexes.map(c=>[c.lat,c.lng])));const layer=priceLayer(complexes,code);regionLabelLayer(complexes,code);mapMessage(`기간 내 ${DEAL} 단지 ${count(layer.recent)}곳 · 가격은 최근 거래 1건 기준${RENT?'':' · 회색 라벨은 기간 내 거래 없음'}`);}
   catch(error){console.error(error);mapMessage('단지 좌표 파일을 불러오지 못했습니다.');}
  }else{drawDistricts();fitScope();restoreMapView();}
  drawPosition();
