@@ -573,3 +573,11 @@ body[data-deal] .kpi:nth-child(4) .kpi-value:not(.green) .kpi-pct { background: 
 .dong-row.is-thin { opacity: .55; }
 .region-list-heading { flex-wrap: wrap; }
 .region-list-heading > span:first-child { flex: 1 0 auto; white-space: nowrap; }
+/* 지역 순위 페이지 */
+.rank-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; font-size: 15px; color: #A39B8F; }
+.rank-crumb button { padding: 6px 12px; border: 1px solid var(--surface-line, #E4DCCF); border-radius: 999px; background: #fff; font: inherit; font-weight: 600; color: #4A453E; cursor: pointer; }
+.rank-crumb button[aria-current="step"], .rank-crumb b { padding: 6px 12px; border-radius: 999px; background: #1C1A17; color: #fff; border-color: #1C1A17; font-weight: 700; }
+.rank-provinces { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 8px; }
+.rank-table tr.is-thin { opacity: .55; }
+.rank-thin { font-size: 12px; color: #A39B8F; }
+.panel-head .rank-sort { align-self: center; }
