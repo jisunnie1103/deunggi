@@ -464,7 +464,8 @@ html body #filterToggle, html body .region-toggle, html body .insights-toggle { 
 @media (min-width: 761px) {
   html body .detail-view .panel-head { padding-inline: 28px !important; }
   html body .detail-view .table-wrap th, html body .detail-view .table-wrap td { padding-inline: 24px !important; }
-  html body .detail-view .table-wrap th:first-child, html body .detail-view .table-wrap td:first-child { padding-left: 28px !important; min-width: 220px; }
+  html body .detail-view .table-wrap th:first-child, html body .detail-view .table-wrap td:first-child { padding-left: 28px !important; }
+  html body .detail-view .table-wrap table:not(.rank-table) th:first-child, html body .detail-view .table-wrap table:not(.rank-table) td:first-child { min-width: 220px; }
   html body .detail-view .table-wrap th:last-child, html body .detail-view .table-wrap td:last-child { padding-right: 28px !important; }
   html body .detail-view .toolbar { padding-inline: 28px; }
 }
@@ -585,3 +586,33 @@ html body label.has-unit-toggle .unit-toggle { top: -2px !important; right: 17px
 
 /* v39: 우측 수집 정보는 줄바꿈하지 않음 (1024px 근처에서 구분선이 홀로 남는 문제) */
 @media (min-width: 761px) { html body .page-heading #updated { flex-wrap: nowrap; white-space: nowrap; flex-shrink: 0; max-width: none; } }
+
+/* v40: 지역 순위 표 — 순위(64px 좌정렬) / 이름(남는 폭) / 숫자(고정폭 우정렬) / 마지막 열 */
+.rank-no { display: inline-grid; place-items: center; min-width: 24px; height: 24px; font-size: 13px; font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.rank-no.is-top { border-radius: var(--r-control); background: var(--ink); color: var(--on-ink); font-weight: 600; }
+@media (min-width: 761px) {
+  html body .rank-table { table-layout: fixed; width: 100%; }
+  html body .rank-table th.rank-col, html body .rank-table td.rank-col { width: 64px; text-align: left !important; padding-left: 28px !important; padding-right: 0 !important; box-sizing: content-box; }
+  html body .rank-table th.name-col, html body .rank-table td.name-col { min-width: 160px; text-align: left; }
+  html body .rank-table th.num, html body .rank-table td.num { width: 150px; text-align: right !important; font-variant-numeric: tabular-nums; }
+  html body .rank-table th:last-child:not(.num):not(.name-col):not(.rank-col), html body .rank-table td:last-child:not(.num):not(.name-col):not(.rank-col) { width: 120px; text-align: right; padding-right: 28px !important; }
+  html body .rank-table td:last-child .table-button { justify-content: flex-end; }
+}
+@media (max-width: 760px) {
+  /* 모바일 카드: 1행 = 순위 · 이름 · 이동, 2행 = 거래/중위가/평당 (theme.css 의 카드 라벨은 이름이 첫 열인 표용이라 순위 표는 따로 정의) */
+  table.compare-table.rank-table tr { grid-template-columns: 32px repeat(3, minmax(0,1fr)); grid-template-areas: none; align-items: center; gap: 8px 8px; }
+  table.compare-table.rank-table td:nth-child(1) { grid-area: auto; grid-column: 1; grid-row: 1; font-size: 15px; }
+  table.compare-table.rank-table td:nth-child(2) { grid-area: auto; grid-column: 2 / span 2; grid-row: 1; font-size: 16px; }
+  table.compare-table.rank-table td:last-child { grid-area: auto; grid-column: 4; grid-row: 1; text-align: right !important; }
+  table.compare-table.rank-table td:nth-child(n+3):not(:last-child) { grid-row: 2; }
+  table.compare-table.rank-table td:nth-child(3) { grid-column: 2; }
+  table.compare-table.rank-table td:nth-child(4):not(:last-child) { grid-column: 3; }
+  table.compare-table.rank-table td:nth-child(5):not(:last-child) { grid-column: 4; }
+  table.compare-table.rank-table td:nth-child(n+3):not(:last-child)::before { display: block; font-size: 12px; color: var(--ink-3); }
+  table.compare-table.rank-table td:nth-child(3)::before { content: "거래 건수"; }
+  table.compare-table.rank-table td:nth-child(4)::before { content: "중위값"; }
+  table.compare-table.rank-table td:nth-child(5):not(:last-child)::before { content: "평당"; }
+  table.compare-table.rank-table td:last-child::before { content: none !important; }
+  table.compare-table.rank-table td:nth-child(2)::before { content: none; }
+  .rank-table th.rank-col, .rank-table td.rank-col { text-align: left !important; }
+}
