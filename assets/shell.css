@@ -313,3 +313,32 @@ body:not(.is-map) #content>*+*{margin-top:16px}
  .rank-section .rank-table td.name-col{flex:1 1 60%}
  .rank-section .rank-table td[data-label]::before{content:attr(data-label) " ";font-size:13px;color:var(--ink-3)}
 }
+
+/* 등기·계약해제 */
+.view-doc .kpis.status-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.status-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:start}
+.status-side{display:grid;gap:16px;min-width:0}
+.status-side .panel,.status-grid>.panel{margin:0}
+.cancel-table{width:100%;border-collapse:collapse;font-size:14px}
+.cancel-table th,.cancel-table td{padding:10px 12px!important;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:normal}
+.cancel-table th.num,.cancel-table td.num{text-align:right;white-space:nowrap}
+.cancel-table .c-name{word-break:keep-all;overflow-wrap:anywhere}
+.cancel-panel .pagination{padding:0 16px}
+.top-cancel{margin:0;padding-left:20px;display:grid;gap:10px}
+.top-cancel a{font-weight:600;color:var(--ink)}
+.top-cancel span,.top-cancel b{display:block;font-size:13px}
+.top-cancel span{color:var(--ink-3)}
+@media (max-width:1023px){
+ .view-doc .kpis.status-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .status-grid{display:flex;flex-direction:column;align-items:stretch}
+ .status-side{order:-1}
+}
+@media (max-width:767px){
+ .cancel-panel .table-wrap{overflow:visible}
+ .cancel-table,.cancel-table tbody{display:block;min-width:0!important}
+ .cancel-table thead{display:none}
+ .cancel-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+ .cancel-table td{padding:0!important;border:0}
+ .cancel-table .c-method{text-align:right;color:var(--ink-3);font-size:13px}
+}
+.lag-month span,.lag-month em{white-space:nowrap}

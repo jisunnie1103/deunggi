@@ -143,6 +143,7 @@ jobs:
           rm -rf data/rent
           python3 -m collector.split_static_data --input "data/molit_apt_trade_nationwide_${{ needs.plan.outputs.first }}_${{ needs.plan.outputs.last }}.json" --output-dir data
           python3 -m collector.split_rent_data --input "data/molit_apt_rent_nationwide_${{ needs.plan.outputs.first }}_${{ needs.plan.outputs.last }}.json" --output-dir data
+          python3 -m collector.build_status_summary
 
       - name: Test
         if: steps.progress.outputs.complete == 'true'
@@ -155,7 +156,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/summary.json data/districts data/rent
+          git add data/summary.json data/status.json data/districts data/rent
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "data: monthly update ${{ needs.plan.outputs.months }} (매매+전월세)"
           git push
