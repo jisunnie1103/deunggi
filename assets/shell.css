@@ -342,3 +342,31 @@ body:not(.is-map) #content>*+*{margin-top:16px}
  .cancel-table .c-method{text-align:right;color:var(--ink-3);font-size:13px}
 }
 .lag-month span,.lag-month em{white-space:nowrap}
+
+/* 단지 상세 · 비교함 */
+.back-link{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2)}
+.complex-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.complex-head h2{margin:0;font-size:24px}
+.complex-head p{margin:4px 0 0;color:var(--ink-3)}
+.complex-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.complex-actions>button{min-height:44px}
+.complex-actions>button:disabled{opacity:.5;cursor:not-allowed}
+.area-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.area-tabs button{min-height:44px;padding:0 14px;border:1px solid var(--line-head);border-radius:var(--r-control);background:var(--card);font:inherit;font-size:14px;cursor:pointer}
+.area-tabs button[aria-pressed=true]{background:var(--ink);color:var(--on-ink)}
+.complex-grid{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+.complex-main{display:grid;gap:16px;min-width:0}
+.complex-main .panel,.complex-grid>.panel{margin:0}
+.near-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.near-list a{font-weight:600;color:var(--ink)}
+.near-list span,.near-list b,.near-list small{display:block;font-size:13px}
+.near-list span,.near-list small{color:var(--ink-3);font-weight:400}
+.near-list b{font-size:15px}
+.cmp-apt-table{width:100%;border-collapse:collapse}
+.cmp-apt-table th,.cmp-apt-table td{padding:12px!important;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:normal;min-width:140px}
+.cmp-apt-table tr>:first-child{position:sticky;left:0;background:var(--card);min-width:96px;max-width:130px}
+.cmp-apt-table small{display:block;font-size:13px;color:var(--ink-3);font-weight:400}
+.cmp-apt-table thead button{margin-top:6px;min-height:44px}
+@media (max-width:1023px){.complex-grid{display:flex;flex-direction:column;align-items:stretch}}
+@media (max-width:767px){.cmp-apt-table th,.cmp-apt-table td{min-width:128px}.cmp-apt-table tr>:first-child{min-width:88px}}
+@media (max-width:767px){.app-header nav a[aria-disabled=true]{flex-direction:column;justify-content:center;gap:0;line-height:1.15}.app-header:not(.is-expanded) a[aria-disabled=true] small{display:block;font-size:13px}}
