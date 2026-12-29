@@ -66,15 +66,27 @@ const isPhone=()=>window.innerWidth<768;
 function mapInsets(){
  const box=$('mapLayer').getBoundingClientRect(),vis=el=>el&&el.offsetParent!==null&&getComputedStyle(el).visibility!=='hidden'&&!el.inert?el.getBoundingClientRect():null;
  const bar=vis($('toolbar')),kpi=vis($('kpiRow')),panel=vis(document.querySelector('#tradePanel.float'))||vis($('regionBrowser')),info=vis($('mapInsights'));
- let top=(bar?bar.bottom-box.top:0),right=isPhone()?56:76,bottom=isPhone()?64:80,left=isPhone()?16:28;
- if(isPhone()){const sheet=info||panel;if(sheet)bottom=box.bottom-sheet.top+56;top+=24;}
- else{if(kpi)top=Math.max(top,kpi.bottom-box.top);top+=44;if(panel)left=panel.right-box.left+52;if(info)right=box.right-info.left+52;if(!panel)left=64;}
- const legend=!isPhone()&&vis($('mapLegend'));if(legend)bottom=Math.max(bottom,box.bottom-legend.top+24);
+ const metrics=vis(document.querySelector('.map-metrics'));
+ let top=Math.max(bar?bar.bottom-box.top:0,metrics?metrics.bottom-box.top:0),right=isPhone()?56:76,bottom=isPhone()?64:80,left=isPhone()?16:28;
+ if(isPhone()){const sheet=info||panel;if(sheet)bottom=box.bottom-sheet.top+24;top+=12;}
+ else{if(kpi)bottom=Math.max(bottom,box.bottom-kpi.top+24);top+=44;if(panel)left=panel.right-box.left+52;if(info)right=box.right-info.left+52;if(!panel)left=64;}
+ /* 세로 범례는 좌하단 모서리: 아래 또는 왼쪽 중 지도가 더 크게 남는 쪽을 비운다 */
+ const legend=!isPhone()&&vis($('mapLegend'));
+ if(legend){const up=Math.max(bottom,box.bottom-legend.top+24),side=Math.max(left,legend.right-box.left+40),room=(l,b)=>Math.min(box.width-l-right,box.height-top-b);if(room(side,bottom)>=room(left,up))left=side;else bottom=up;}
  const clamp=(a,b,size,min)=>{const over=a+b-(size-min);if(over>0){const k=(size-min)/(a+b);return [Math.max(0,a*k),Math.max(0,b*k)];}return [a,b];};
  [left,right]=clamp(left,right,box.width,200);[top,bottom]=clamp(top,bottom,box.height,160);
  return {top:Math.round(top),right:Math.round(right),bottom:Math.round(bottom),left:Math.round(left)};
 }
-function setBoundsInset(points){const p=mapInsets();map.setBounds(kakaoBounds(points),p.top,p.right,p.bottom,p.left);}
+function setBoundsInset(points){
+ const p=mapInsets(),bounds=kakaoBounds(points);map.setBounds(bounds,p.top,p.right,p.bottom,p.left);
+ /* 휴대폰: 도구막대·지표 토글 때문에 여백 안에 다 안 들어가면, 토글 아래 전체 영역의 가운데로 맞춘다 */
+ if(!isPhone()||!map.getProjection||!map.getCenter||!bounds.getSouthWest)return;
+ const h=$('mapLayer').getBoundingClientRect().height,y=c=>map.getProjection().containerPointFromCoords(c).y,south=y(bounds.getSouthWest()),north=y(bounds.getNorthEast());
+ if(south-north<=h-p.top-p.bottom)return;
+ /* panBy 는 애니메이션이라 직후의 relayout 에 취소된다 → 중심을 바로 지정 */
+ const proj=map.getProjection(),c=proj.containerPointFromCoords(map.getCenter());
+ map.setCenter(proj.coordsFromContainerPoint(new kakao.maps.Point(c.x,c.y+(south+north)/2-(p.top-12+h)/2)));
+}
 function panToVisible(latlng){const p=mapInsets();map.setCenter(latlng);map.panBy((p.right-p.left)/2,(p.bottom-p.top)/2);}
 function fitScope(){
  if(!map)return;
@@ -610,7 +622,9 @@ function route(){
  if(!info){setLayout('about');$('content').innerHTML='<div class="empty">찾을 수 없는 화면입니다.<br><a href="#dashboard">대시보드로 돌아가기 →</a></div>';return}
  const navKey=key==='complex'?'trades':key;document.querySelectorAll('[data-page]').forEach(a=>{if(a.dataset.page===navKey)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  {const cur=document.querySelector('.app-header nav a[aria-current=page]');if(cur&&isPhone()&&cur.scrollIntoView)cur.scrollIntoView({block:'nearest',inline:'center'});}
- syncMonthPicker();document.body.dataset.page=key;$('pageTitle').textContent=info[1];$('pageSubtitle').textContent=info[2];setLayout(key);syncToolbar(key);
+ syncMonthPicker();document.body.dataset.page=key;
+ /* h1 은 화면당 하나: 홈은 서비스명, 그 외는 화면 제목 */
+ retag($('wordmarkBox'),key==='dashboard'?'H1':'DIV');retag($('pageTitle'),key==='dashboard'?'P':'H1').textContent=info[1];$('pageSubtitle').textContent=info[2];setLayout(key);syncToolbar(key);
  syncBadge();
  if(key!=='about'&&!availableMonths().includes(monthKey())){clearLayers();$('content').innerHTML=`<section class="panel month-empty"><div class="empty"><h2>${esc(monthLabel())} 자료가 아직 없습니다.</h2><p>현재 수집된 거래월: ${availableMonths().map(m=>`${m.slice(0,4)}년 ${m.slice(4)}월`).join(', ')}<br>자료가 없는 거래월은 통계를 표시하지 않습니다.</p><button type="button" class="detail-link" data-latest-month>최근 수집 거래월 보기</button></div></section>`;return;}
  renderPage(key);
@@ -620,6 +634,9 @@ function route(){
  if(key==='market'&&hashParams().get('view')==='rank'&&rankFocusFor!==location.hash){rankFocusFor=location.hash;requestAnimationFrame(()=>{const h=$('rankTitle');if(h){h.scrollIntoView({block:'start'});window.scrollBy(0,-160);h.focus({preventScroll:true});}});}else if(key!=='market')rankFocusFor='';
 }
 let rankFocusFor='';
+function retag(el,tag){if(!el||!el.tagName||el.tagName===tag)return el;const next=document.createElement(tag);[...el.attributes].forEach(a=>next.setAttribute(a.name,a.value));next.append(...el.childNodes);el.replaceWith(next);return next;}
+/* 서비스명 클릭: 거래유형은 유지하고 홈·전국 지도로 */
+function goHome(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(!data)return;$('province').value='all';$('region').value='all';syncRegions();page=1;apartment='';query='';insightsOpen=false;rankOverride=false;sheetState=0;fitKey='';closeMonthPicker();closePops();if(location.hash==='#dashboard')route();else location.hash='dashboard';saveLast();}
 function renderPage(key){$('content').innerHTML=key==='dashboard'?dashboard():key==='market'?marketPage():key==='status'?statusPage()+footnote():key==='trades'?tradesPage():key==='complex'?complexPage():key==='compare-apt'?comparePage():about();}
 function setInsights(open,focus=false){
  insightsOpen=open;if(!open)rankOverride=false;const panel=$('mapInsights'),toggle=$('insightsToggle');if(!panel||!toggle)return;
@@ -671,5 +688,6 @@ function saveMapView(){if(!map||$('region').value!=='all')return;try{const c=map
 {const chk=document.getElementById('basisCheck'),sel=document.getElementById('basis');if(chk&&sel)chk.addEventListener('change',()=>{sel.value=chk.checked?'valid':'all';});}
 function setupDealSwitch(){document.querySelectorAll('.deal-switch a[data-deal]').forEach(a=>{const on=a.dataset.deal===dealType;a.setAttribute('aria-current',on?'page':'false');a.addEventListener('click',e=>{e.preventDefault();if(on||a.getAttribute('aria-disabled')==='true')return;const params=new URLSearchParams(location.search);if(a.dataset.deal==='trade')params.delete('deal');else params.set('deal',a.dataset.deal);const q=params.toString();const hash=['status'].includes(location.hash.slice(1).split('?')[0])?'#dashboard':location.hash;writeLast({deal:a.dataset.deal});try{sessionStorage.setItem('deunggi.carry',JSON.stringify({province:$('province')?.value,region:$('region')?.value,month:$('month')?.value,period:$('period')?.value,area:$('area')?.value}))}catch(err){}location.href=location.pathname+(q?'?'+q:'')+hash;});});if(!RENT)return;document.body.dataset.deal=dealType;document.title=document.title.replace('실거래',`${DEAL} 실거래`);document.querySelectorAll('.app-header nav a[data-page="status"]').forEach(a=>{a.setAttribute('aria-disabled','true');a.title='전월세 자료에는 등기·해제 정보가 없습니다';a.insertAdjacentHTML('beforeend','<small class="nav-text no-relabel">매매만</small>');a.addEventListener('click',e=>e.preventDefault());});const basis=$('basis');if(basis){basis.value='all';const label=document.querySelector('.check-field');if(label)label.hidden=true;}relabel(document.body);new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1)relabel(n);else if(n.nodeType===3&&n.parentElement)relabel(n.parentElement);}}).observe(document.body,{childList:true,subtree:true});}
 setupDealSwitch();
+$('wordmark')?.addEventListener('click',goHome);
 (window.DEUNGGI_KAKAO_READY||Promise.resolve()).then(load).catch(load);
 })();
