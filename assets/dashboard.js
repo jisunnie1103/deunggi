@@ -69,6 +69,7 @@ function mapInsets(){
  let top=(bar?bar.bottom-box.top:0),right=isPhone()?56:76,bottom=isPhone()?64:80,left=isPhone()?16:28;
  if(isPhone()){const sheet=info||panel;if(sheet)bottom=box.bottom-sheet.top+56;top+=24;}
  else{if(kpi)top=Math.max(top,kpi.bottom-box.top);top+=44;if(panel)left=panel.right-box.left+52;if(info)right=box.right-info.left+52;if(!panel)left=64;}
+ const legend=!isPhone()&&vis($('mapLegend'));if(legend)bottom=Math.max(bottom,box.bottom-legend.top+24);
  const clamp=(a,b,size,min)=>{const over=a+b-(size-min);if(over>0){const k=(size-min)/(a+b);return [Math.max(0,a*k),Math.max(0,b*k)];}return [a,b];};
  [left,right]=clamp(left,right,box.width,200);[top,bottom]=clamp(top,bottom,box.height,160);
  return {top:Math.round(top),right:Math.round(right),bottom:Math.round(bottom),left:Math.round(left)};
@@ -597,7 +598,7 @@ function syncToolbar(key){
 const isMapView=key=>key==='dashboard'||(key==='trades'&&tradesOnMap());
 function setLayout(key){
  const onMap=isMapView(key);document.body.classList.toggle('is-map',onMap);$('mapLayer').classList.toggle('is-off',!onMap);$('mapLayer').inert=!onMap;$('main').className=onMap?'view-map':'view-doc';
- $('toolbar').hidden=key==='about';
+
 }
 function route(){
  if(/^#(prices|volume)(\?|$)/.test(location.hash))goHash('#market');

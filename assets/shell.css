@@ -370,3 +370,6 @@ body:not(.is-map) #content>*+*{margin-top:16px}
 @media (max-width:1023px){.complex-grid{display:flex;flex-direction:column;align-items:stretch}}
 @media (max-width:767px){.cmp-apt-table th,.cmp-apt-table td{min-width:128px}.cmp-apt-table tr>:first-child{min-width:88px}}
 @media (max-width:767px){.app-header nav a[aria-disabled=true]{flex-direction:column;justify-content:center;gap:0;line-height:1.15}.app-header:not(.is-expanded) a[aria-disabled=true] small{display:block;font-size:13px}}
+body[data-page=about] :is(#mapSearch,#filters){display:none}
+@media (min-width:768px){.kpi-row,.homeview.rank-open .kpi-row{right:72px}.kpi-cards{min-width:0}.home-kpi{min-width:0;height:auto;min-height:72px}.home-kpi-value{flex-wrap:wrap}.kpi-toggle{flex:none}}
+@container trade (max-width:520px){.float-table .c-name{grid-row:1}.float-table .c-price{grid-row:1}.float-table .c-deal,.float-table .c-area{grid-row:2}.float-table .c-deal small{display:inline;margin-left:6px}.float-table .c-pin{grid-row:1/3}}
