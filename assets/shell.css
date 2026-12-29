@@ -288,6 +288,28 @@ body:not(.is-map) #content>*+*{margin-top:16px}
  .trade-head-row{flex-wrap:wrap}
  body:not(.is-map) #tradePanel .table-wrap{overflow:visible}
 }
-.page-heading .updated span,.page-heading .updated b{white-space:nowrap}
+.page-heading .updated{flex-wrap:wrap;min-width:0;white-space:nowrap}
 #tradePanel .trade-table td.c-name{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;min-width:150px}
 @container trade (max-width:520px){.float-table .c-area{grid-column:3;grid-row:3}}
+
+/* 시장 통계 */
+.view-doc .kpis.market-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.market-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.market-grid>*{grid-column:1/-1;margin:0}
+.market-grid .market-trends{grid-column:1/9;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0}
+.market-grid .market-chart:not(.trend-card){grid-column:1/9}
+.market-grid .market-area{grid-column:9/-1}
+.rank-section{scroll-margin-top:96px}
+@media (max-width:1023px){.view-doc .kpis.market-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.market-grid .market-trends,.market-grid .market-chart:not(.trend-card),.market-grid .market-area{grid-column:1/-1}}
+@media (max-width:767px){
+ .market-grid .market-trends{grid-template-columns:1fr}
+ .view-doc .rank-section .table-wrap{overflow:visible}
+ .view-doc .rank-section .rank-table,.rank-section .rank-table tbody,.rank-section .rank-table thead{display:block;width:100%;min-width:0}
+ .rank-section .rank-table thead tr{display:flex;flex-wrap:wrap;gap:4px}
+ .rank-section .rank-table thead th{display:block;padding:2px 6px!important;width:auto!important}
+ .rank-section .rank-table thead th:first-child,.rank-section .rank-table thead th:last-child{display:none}
+ .rank-section .rank-table tbody tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+ .rank-section .rank-table tbody td{display:block;width:auto!important;padding:0!important;border:0!important;text-align:left!important}
+ .rank-section .rank-table td.name-col{flex:1 1 60%}
+ .rank-section .rank-table td[data-label]::before{content:attr(data-label) " ";font-size:13px;color:var(--ink-3)}
+}
